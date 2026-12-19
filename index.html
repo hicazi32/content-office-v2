@@ -618,7 +618,7 @@
 
     var camera = new THREE.PerspectiveCamera(46, 1, 0.1, 160);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.42));
     scene.add(new THREE.HemisphereLight(0xffd9dc, 0x140306, 0.30));
     var key = new THREE.DirectionalLight(0xffffff, 0.95); key.position.set(9, 16, 12); scene.add(key);
     var rim = new THREE.DirectionalLight(0xe01b2b, 0.45); rim.position.set(-12, 8, -10); scene.add(rim);
@@ -642,8 +642,8 @@
       cup:    new THREE.MeshStandardMaterial({color:0xf0eef0, roughness:0.55}),
       pot:    new THREE.MeshStandardMaterial({color:0x241a18, roughness:0.9}),
       leaf:   new THREE.MeshStandardMaterial({color:0x2c4a32, roughness:0.85}),
-      rugA:   new THREE.MeshStandardMaterial({color:0x1b0b0e, roughness:0.98}),
-      rugB:   new THREE.MeshStandardMaterial({color:0x250e12, roughness:0.98}),
+      rugA:   new THREE.MeshStandardMaterial({color:0x100608, roughness:1}),
+      rugB:   new THREE.MeshStandardMaterial({color:0x170a0d, roughness:1}),
       shelf:  new THREE.MeshStandardMaterial({color:0x2a2a31, roughness:0.7, metalness:0.3}),
       board:  new THREE.MeshStandardMaterial({color:0xd9d7d2, roughness:0.6}),
       book1:  new THREE.MeshStandardMaterial({color:0x8c1a24, roughness:0.8}),
@@ -666,6 +666,11 @@
       return m;
     }
     wall(26, 8, 0.4, 0, 4, -12.9);
+    for (var wi = 0; wi < 9; wi++){
+      var panelStrip = new THREE.Mesh(new THREE.BoxGeometry(0.06, 6.4, 0.08),
+        new THREE.MeshStandardMaterial({color:0x1a1a20, roughness:0.9}));
+      panelStrip.position.set(-11 + wi * 2.75, 3.6, -12.66); scene.add(panelStrip);
+    }
     wall(26, 8, 0.4, -12.9, 4, 0, Math.PI/2);
 
     /* red strip along the wall tops */
@@ -694,9 +699,9 @@
     sign.position.set(-2.2, 5.0, -12.68); scene.add(sign);
 
     /* rug under the desks */
-    var rug = new THREE.Mesh(new THREE.PlaneGeometry(17.5, 14), MAT.rugA);
+    var rug = new THREE.Mesh(new THREE.PlaneGeometry(16.5, 13), MAT.rugA);
     rug.rotation.x = -Math.PI/2; rug.position.set(0, 0.016, 0); scene.add(rug);
-    var rugIn = new THREE.Mesh(new THREE.PlaneGeometry(15.2, 11.8), MAT.rugB);
+    var rugIn = new THREE.Mesh(new THREE.PlaneGeometry(14.4, 11), MAT.rugB);
     rugIn.rotation.x = -Math.PI/2; rugIn.position.set(0, 0.02, 0); scene.add(rugIn);
 
     /* skirting boards */
@@ -706,12 +711,12 @@
     skirt2.position.set(-12.66, 0.15, 0); skirt2.rotation.y = Math.PI/2; scene.add(skirt2);
 
     /* ceiling light panels + one soft light for depth */
-    var ceilMat = new THREE.MeshBasicMaterial({color:0xf4eef0});
+    var ceilMat = new THREE.MeshBasicMaterial({color:0xd9d2d4});
     [-7, 0, 7].forEach(function(z){
-      var pnl = new THREE.Mesh(new THREE.BoxGeometry(9, 0.12, 1.5), ceilMat);
+      var pnl = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.1, 1.0), ceilMat);
       pnl.position.set(-1.5, 7.55, z); scene.add(pnl);
       var halo = new THREE.Mesh(new THREE.PlaneGeometry(10.5, 3),
-        new THREE.MeshBasicMaterial({color:0xffe6e9, transparent:true, opacity:0.06, depthWrite:false}));
+        new THREE.MeshBasicMaterial({color:0xffe6e9, transparent:true, opacity:0.035, depthWrite:false}));
       halo.rotation.x = Math.PI/2; halo.position.set(-1.5, 7.42, z); scene.add(halo);
     });
     var ceilLight = new THREE.PointLight(0xfff2f4, 0.5, 30, 2);
