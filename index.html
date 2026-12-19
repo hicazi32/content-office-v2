@@ -963,7 +963,7 @@
       if (Object.keys(pointers).length === 2){
         var k = Object.keys(pointers);
         var a = pointers[k[0]], b = pointers[k[1]];
-        pinchStart = Math.hypot(a.x-b.x, a.y-b.y); radiusStart = radius;
+        pinchStart = Math.hypot(a.x-b.x, a.y-b.y); radiusStart = radius; dragged = true;
       }
     }
     function onMove(e){
@@ -972,6 +972,7 @@
       var keys = Object.keys(pointers);
       if (keys.length === 2){
         var a = pointers[keys[0]], b = pointers[keys[1]];
+        dragged = true;
         var dist = Math.hypot(a.x-b.x, a.y-b.y);
         if (pinchStart > 0){
           radius = Math.max(9, Math.min(46, radiusStart * (pinchStart / Math.max(1, dist))));
