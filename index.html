@@ -622,9 +622,9 @@
     renderer.shadowMap.autoUpdate = false;
     if ("PCFSoftShadowMap" in THREE) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.12));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.15));
     scene.add(new THREE.HemisphereLight(0xffd2d8, 0x0a0204, 0.10));
-    var key = new THREE.DirectionalLight(0xffeef1, 1.25);
+    var key = new THREE.DirectionalLight(0xffeef1, 1.45);
     key.position.set(7, 15, 10);
     key.castShadow = true;
     key.shadow.mapSize.set(512, 512);
@@ -633,7 +633,7 @@
     key.shadow.camera.near = 1; key.shadow.camera.far = 60;
     key.shadow.bias = -0.0007;
     scene.add(key);
-    var rim = new THREE.DirectionalLight(0xff1f33, 0.95); rim.position.set(-14, 7, -12); scene.add(rim);
+    var rim = new THREE.DirectionalLight(0xff1f33, 1.1); rim.position.set(-14, 7, -12); scene.add(rim);
     var fill = new THREE.DirectionalLight(0x8fa0c0, 0.18); fill.position.set(-8, 4, 14); scene.add(fill);
 
     var MAT = {
@@ -1183,6 +1183,7 @@
     applyCamera();
     resize();
     requestAnimationFrame(tick);
+    window.__office = {renderer:renderer, scene:scene, camera:camera, desks:desks, key:key};
 
     return {
       update: function(list){
