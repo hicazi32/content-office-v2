@@ -940,10 +940,10 @@
     });
 
     /* camera control */
-    var az = 0.50, pol = 0.88, radius = 17;
+    var az = 0.50, pol = 0.88, radius = 15.2;
     var azMin = 0.10, azMax = 1.05, polMin = 0.72, polMax = 0.98;
     var azBase = az, t0 = (window.performance && performance.now()) ? performance.now() : Date.now();
-    var target = new THREE.Vector3(0, 1.5, -0.6);
+    var target = new THREE.Vector3(0, 1.15, -0.5);
     var pointers = {};
     var lastX = 0, lastY = 0, pinchStart = 0, radiusStart = 0, dragged = false;
     var downX = 0, downY = 0, pinched = false;
@@ -1026,9 +1026,9 @@
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       /* keep a steady horizontal field of view on tall phone screens */
-      var hfov = 46 * Math.PI / 180;
+      var hfov = 50 * Math.PI / 180;
       var fov = 2 * Math.atan(Math.tan(hfov / 2) / Math.max(0.32, camera.aspect)) * 180 / Math.PI;
-      camera.fov = Math.max(42, Math.min(84, fov));
+      camera.fov = Math.max(38, Math.min(64, fov));
       camera.updateProjectionMatrix();
       needsRender = true;
     }
