@@ -1,0 +1,257 @@
+{
+  "updated_at": "2026-12-19T04:12:00+03:00",
+  "updated_by": "وكيل الموقع",
+  "note": "كل حقل ما إله مصدر حقيقي مكتوب فيه null وبينعرض بالموقع «غير متوفر».",
+  "agents": [
+    {
+      "id": "gm",
+      "name": "المدير العام",
+      "role": "يدير الفريق، يوزّع المهام، ويراجع قبل أي تسليم",
+      "state": "stopped",
+      "last": "أوقف الإنتاج وإعادة التصميم بعد رفض نموذج Unsloth",
+      "last_at": "2026-12-19T04:02:49+03:00",
+      "detail": "وقف كل شي بأمر حسون: لا رندر، لا رفع، لا تغيير على درايف.",
+      "next": "بانتظار كلمة حسون للرجوع للشغل.",
+      "icon": "🧭"
+    },
+    {
+      "id": "trends",
+      "name": "وكيل الترندات",
+      "role": "يرصد ترندات AI ويقترح ٥ أفكار مناسبة لكل ترند مع المصدر والتاريخ",
+      "state": "idle",
+      "last": null,
+      "last_at": null,
+      "note": "ما في مهمة جارية.",
+      "icon": "📈"
+    },
+    {
+      "id": "analysis",
+      "name": "وكيل التحليل",
+      "role": "يقرأ أرقام المنصات ويشرح الأداء ويقارن الأسبوع",
+      "state": "idle",
+      "last": null,
+      "last_at": null,
+      "note": "ما في مهمة جارية.",
+      "icon": "📊"
+    },
+    {
+      "id": "creative",
+      "name": "وكيل الإبداع",
+      "role": "أفكار الفيديوهات وصياغة السكربتات",
+      "state": "idle",
+      "last": null,
+      "last_at": null,
+      "note": "ما في مهمة جارية.",
+      "icon": "✍️"
+    },
+    {
+      "id": "production",
+      "name": "وكيل الإنتاج",
+      "role": "الصوت، الرندر، والنسخ 9:16 و4:5",
+      "state": "stopped",
+      "last": "نموذج Unsloth Desktop بنسختين · مرفوض من حسون",
+      "last_at": "2026-12-19T03:54:22+03:00",
+      "detail": "النسخة انرفضت لثلاث أسباب: الشخصية مقصوصة من فيديو مضغوط، موسيقى داخلة مع الصوت، وبطاقة مصدر غلط.",
+      "next": "النسخة الجاية: إطار الفيديو الأصلي كامل بلا أي قصّ + كروتنا فوقه، وصوت بلا موسيقى.",
+      "icon": "🎬"
+    },
+    {
+      "id": "redesign",
+      "name": "وكيل إعادة التصميم",
+      "role": "يعيد بناء الفيديوهات المرفوضة بنفس الفكرة مع إصلاح كل الأخطاء القديمة",
+      "state": "stopped",
+      "last": "سكربتات السلسلة القديمة: ٩ وحدات (٢–١٠) جاهزة",
+      "last_at": "2026-12-19T03:47:41+03:00",
+      "detail": "كل وحدة ببيوتها وتوقيتها وكرت الادعاء والـreveal والحكم وكرت المتابعة، والأرقام من جمل حرفية من المصدر.",
+      "next": "الوحدة ١ (Astra) بالجرد بس بلا سكربت. باقي الشغل موقوف.",
+      "icon": "🔁"
+    },
+    {
+      "id": "qa",
+      "name": "وكيل الجودة",
+      "role": "يفحص كل فيديو إطار بإطار قبل ما يوصلك، ويكتب تقرير مرفوض/مقبول",
+      "state": "idle",
+      "last": null,
+      "last_at": null,
+      "note": "ما في مهمة جارية.",
+      "icon": "✅"
+    },
+    {
+      "id": "publishing",
+      "name": "وكيل النشر",
+      "role": "ينشر على المنصات، يختار المواعيد، ويجمع الأرقام بعد النشر",
+      "state": "idle",
+      "last": null,
+      "last_at": null,
+      "note": "ما في مهمة جارية. آخر نشر موثّق: درس إزالة عنصر من الصورة (١٦ كانون الأول).",
+      "icon": "📤"
+    },
+    {
+      "id": "account",
+      "name": "مسؤول الحساب",
+      "role": "تعديل أو حذف المنشورات وأي تعديل على الحساب · بأمر حسون فقط",
+      "state": "idle",
+      "last": null,
+      "last_at": null,
+      "note": "ما في مهمة جارية.",
+      "icon": "🛡️"
+    }
+  ],
+  "videos": [
+    {
+      "id": "unsloth-redesign",
+      "title": "Unsloth Desktop · إعادة تصميم",
+      "series": "سلسلة الأدوات",
+      "episode": "حلقة Unsloth Desktop",
+      "status": "rejected",
+      "versions": {
+        "9:16": "https://drive.google.com/file/d/14VTQX3L-K6F0sIQVA94uTksZPQE1sCAb/view",
+        "4:5": "https://drive.google.com/file/d/1Y4DKQM6IL04PBHOWKVXEWPehpbl2iU7-/view"
+      },
+      "platforms": [],
+      "updated_at": "2026-12-19T03:55:45+03:00",
+      "note": "مرفوض من حسون ١٩ كانون الأول. الأسباب: الشخصية مقصوصة من فيديو مضغوط فطلع فيها أجزاء ضايعة وحدود موسخة، الصوت مرّر كامل وفيه موسيقى، وبطاقة المصدر غلط. المدة 38.8 ثانية، الصوت −13.4 LUFS.",
+      "source": "ملاحظات حسون الصوتية + تقرير وكيل الإنتاج"
+    },
+    {
+      "id": "old-series-redesign",
+      "title": "إعادة تصميم السلسلة القديمة",
+      "series": "السلسلة القديمة",
+      "episode": "الوحدات ٢–١٠",
+      "status": "script",
+      "versions": {},
+      "platforms": [],
+      "updated_at": "2026-12-19T03:47:41+03:00",
+      "note": "٩ سكربتات جاهزة بالبنية المقفولة: هوك ٥ ثواني، ادعاء ٥، شو صار ٩، الرقم ١٠، الحكم ٥، المتابعة ٣–٤. المدد بتنضبط على الصوت بعد التسجيل. الوحدة ١ (Astra) بالجرد بس بلا سكربت.",
+      "source": "تقرير وكيل إعادة التصميم"
+    },
+    {
+      "id": "astra-lesson",
+      "title": "درس GPT-6.3 Astra",
+      "series": "دروس عملية",
+      "episode": "Astra يفحص فيديوك ويعطيك ١٠ إصلاحات",
+      "status": "script",
+      "versions": {},
+      "platforms": [],
+      "updated_at": null,
+      "note": "الفكرة اللي اختارها حسون. قيد الإعداد، وما في نسخة صوت أو رندر بعد.",
+      "source": null
+    },
+    {
+      "id": "remove-element-lesson",
+      "title": "درس إزالة عنصر من الصورة",
+      "series": "دروس عملية",
+      "episode": "Gemini / Nano Banana",
+      "status": "published",
+      "versions": {},
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "x",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "tiktok",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "threads",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "youtube",
+          "state": "published",
+          "at": null
+        }
+      ],
+      "updated_at": "2026-12-16T06:26:00+03:00",
+      "note": "أول درس معتمد كقالب. حسون قيّمه 9.5/10 وطلب أفكار جديدة بنفس القالب. المواعيد الدقيقة لكل منصة غير متوفرة.",
+      "source": "سجل النشر"
+    },
+    {
+      "id": "gemini-tasks",
+      "title": "Gemini Tasks",
+      "series": "أخبار AI",
+      "episode": "تحديث Gemini Tasks",
+      "status": "published",
+      "versions": {},
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "youtube",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "tiktok",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "x",
+          "state": "published",
+          "at": null
+        }
+      ],
+      "updated_at": "2026-12-14T10:30:00+03:00",
+      "note": "نُشر ١٤ كانون الأول. روابط المنشورات غير متوفرة.",
+      "source": "سجل النشر"
+    },
+    {
+      "id": "nano-banana-3",
+      "title": "Nano Banana 3",
+      "series": "أخبار AI",
+      "episode": "إصدار Nano Banana 3",
+      "status": "published",
+      "versions": {},
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "tiktok",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "x",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "youtube",
+          "state": "published",
+          "at": "2026-12-14T20:00:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-13T20:00:00+03:00",
+      "note": "نُشر ١٣ كانون الأول على فيسبوك وتيك توك وX، ويوتيوب مجدول ١٤ كانون الأول الساعة 20:00.",
+      "source": "سجل النشر"
+    },
+    {
+      "id": "dec15-batch",
+      "title": "دفعة ١٥ كانون الأول (١٠ فيديوهات)",
+      "series": "أخبار AI",
+      "episode": "دفعة كاملة",
+      "status": "archived",
+      "versions": {},
+      "platforms": [],
+      "updated_at": "2026-12-16T03:17:00+03:00",
+      "note": "عرض تقديمي مش درس · حسون رفضها كلها ١٦ كانون الأول وأرشفت. ما بتنشر.",
+      "source": "سجل الإنتاج"
+    }
+  ]
+}
