@@ -889,18 +889,18 @@
       });
 
       /* lamp: base on the desk, slim pole, arm, cone shade pointing down at the desk */
-      var lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.19, 0.06, 16), MAT.metal);
+      var lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.17, 0.06, 14), MAT.metal);
       lampBase.position.set(1.34, 1.16, 0.5); g.add(lampBase);
-      var rod = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.042, 1.1, 10), MAT.metal);
+      var rod = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.034, 1.1, 8), MAT.metal);
       rod.position.set(1.34, 1.72, 0.5); g.add(rod);
-      var arm = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.66, 8), MAT.metal);
+      var arm = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.66, 8), MAT.metal);
       arm.rotation.z = Math.PI/2; arm.position.set(1.02, 2.27, 0.5); g.add(arm);
-      var shade = new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.42, 22, 1, false), MAT.shade.clone());
-      shade.position.set(0.72, 2.13, 0.5); shade.rotation.x = Math.PI; g.add(shade);
-      var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), MAT.bulbOff.clone());
-      bulb.position.set(0.72, 1.99, 0.5); g.add(bulb);
+      var shade = new THREE.Mesh(new THREE.ConeGeometry(0.30, 0.30, 20, 1, false), MAT.shade.clone());
+      shade.position.set(0.72, 2.16, 0.5); shade.rotation.x = Math.PI; g.add(shade);
+      var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 10), MAT.bulbOff.clone());
+      bulb.position.set(0.72, 2.04, 0.5); g.add(bulb);
       var glow = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, color:0xffffff, transparent:true, opacity:0, depthWrite:false, depthTest:false}));
-      glow.scale.set(6.0, 6.0, 1); glow.position.copy(bulb.position); g.add(glow);
+      glow.scale.set(4.4, 4.4, 1); glow.position.copy(bulb.position); g.add(glow);
       glow.renderOrder = 5;
       var beam = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1.95, 20, 1, true),
         new THREE.MeshBasicMaterial({color:0xff2b3c, transparent:true, opacity:0, depthWrite:false, side:THREE.DoubleSide}));
@@ -946,10 +946,10 @@
     });
 
     /* camera control */
-    var az = 0.50, pol = 0.88, radius = 24;
+    var az = 0.50, pol = 0.88, radius = 17;
     var azMin = 0.10, azMax = 1.05, polMin = 0.72, polMax = 0.98;
     var azBase = az, t0 = (window.performance && performance.now()) ? performance.now() : Date.now();
-    var target = new THREE.Vector3(0, 1.35, -0.8);
+    var target = new THREE.Vector3(0, 1.5, -0.6);
     var pointers = {};
     var lastX = 0, lastY = 0, pinchStart = 0, radiusStart = 0, dragged = false;
     var autoSpin = true;
@@ -982,7 +982,7 @@
         dragged = true;
         var dist = Math.hypot(a.x-b.x, a.y-b.y);
         if (pinchStart > 0){
-          radius = Math.max(9, Math.min(46, radiusStart * (pinchStart / Math.max(1, dist))));
+          radius = Math.max(8, Math.min(34, radiusStart * (pinchStart / Math.max(1, dist))));
         }
       } else {
         var dx = e.clientX - lastX, dy = e.clientY - lastY;
