@@ -355,15 +355,22 @@
     return d.getDate() + "/" + (d.getMonth()+1) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
   }
 
+  function plural(n, one, two, few, many){
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return n + " " + few;
+    return n + " " + many;
+  }
+
   function relTime(iso){
     var d = new Date(iso);
     if (isNaN(d.getTime())) return "غير متوفر";
     var s = (Date.now() - d.getTime()) / 1000;
     if (s < 0) s = 0;
     if (s < 60) return "الآن";
-    if (s < 3600) return "قبل " + Math.round(s/60) + " دقيقة";
-    if (s < 86400) return "قبل " + Math.round(s/3600) + " ساعة";
-    if (s < 86400*30) return "قبل " + Math.round(s/86400) + " يوم";
+    if (s < 3600) return "قبل " + plural(Math.round(s/60), "دقيقة", "دقيقتين", "دقائق", "دقيقة");
+    if (s < 86400) return "قبل " + plural(Math.round(s/3600), "ساعة", "ساعتين", "ساعات", "ساعة");
+    if (s < 86400*30) return "قبل " + plural(Math.round(s/86400), "يوم", "يومين", "أيام", "يوم");
     return fmtDateTime(iso);
   }
 
