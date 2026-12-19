@@ -931,9 +931,9 @@
       el.className = "lbl" + (a.state === "working" ? " on" : "");
       el.setAttribute("data-id", a.id);
       el.innerHTML = '<span class="ld"></span>' + esc(a.name);
-      el.addEventListener("click", function(){
-        var card = document.getElementById("agent-" + a.id);
-        if (card) card.scrollIntoView({behavior:"smooth", block:"center"});
+      el.addEventListener("click", function(e){
+        e.stopPropagation();
+        document.dispatchEvent(new CustomEvent("openagent", {detail:a.id}));
       });
       labelsEl.appendChild(el);
       d.label = el;
