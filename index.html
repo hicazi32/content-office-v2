@@ -609,7 +609,7 @@
       $("stage").innerHTML = '<div class="nogl">جهازك ما بيدعم WebGL. القائمة تحت فيها كل الوكلاء.</div>';
       return null;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     if ("outputEncoding" in renderer) renderer.outputEncoding = THREE.sRGBEncoding;
 
     var scene = new THREE.Scene();
@@ -645,7 +645,7 @@
       skin:   new THREE.MeshLambertMaterial({color:0xc79a72}),
       screen: new THREE.MeshLambertMaterial({color:0x0c0c10}),
       wall:   new THREE.MeshLambertMaterial({color:0x101014}),
-      floor:  new THREE.MeshLambertMaterial({color:0x0a0a0d}),
+      floor:  new THREE.MeshLambertMaterial({color:0x060609}),
       shade:  new THREE.MeshBasicMaterial({color:0x26262d, side:THREE.DoubleSide}),
       bulbOff:new THREE.MeshLambertMaterial({color:0x4a4a52, emissive:0x000000}),
       redOn:  new THREE.MeshLambertMaterial({color:0xff2b3c, emissive:0xe01b2b, emissiveIntensity:1.6}),
@@ -655,8 +655,8 @@
       cup:    new THREE.MeshLambertMaterial({color:0xf0eef0}),
       pot:    new THREE.MeshLambertMaterial({color:0x241a18}),
       leaf:   new THREE.MeshLambertMaterial({color:0x2c4a32}),
-      rugA:   new THREE.MeshLambertMaterial({color:0x100608}),
-      rugB:   new THREE.MeshLambertMaterial({color:0x170a0d}),
+      rugA:   new THREE.MeshLambertMaterial({color:0x0b0406}),
+      rugB:   new THREE.MeshLambertMaterial({color:0x100609}),
       shelf:  new THREE.MeshLambertMaterial({color:0x2a2a31}),
       board:  new THREE.MeshLambertMaterial({color:0xd9d7d2}),
       book1:  new THREE.MeshLambertMaterial({color:0x8c1a24}),
@@ -965,7 +965,7 @@
       var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 10), MAT.bulbOff.clone());
       bulb.position.set(sgn*0.72, 2.04, 0.5); g.add(bulb);
       var glow = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, color:0xffffff, transparent:true, opacity:0, depthWrite:false, depthTest:false}));
-      glow.scale.set(4.4, 4.4, 1); glow.position.copy(bulb.position); g.add(glow);
+      glow.scale.set(5.2, 5.2, 1); glow.position.copy(bulb.position); g.add(glow);
       glow.renderOrder = 5;
       var beam = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1.95, 20, 1, true),
         new THREE.MeshBasicMaterial({color:0xff2b3c, transparent:true, opacity:0, depthWrite:false, side:THREE.DoubleSide}));
@@ -1146,7 +1146,7 @@
         if (d.on){
           d.glow.material.opacity = 0.72 + pulse * 0.28;
           d.pool.material.opacity = 0.72 + pulse * 0.24;
-          d.wash.material.opacity = 0.45 + pulse * 0.3;
+          d.wash.material.opacity = 0.62 + pulse * 0.3;
         }
       }
     }
@@ -1195,11 +1195,11 @@
           var on = (a.state === "working");
           d.on = on;
           d.bulb.material = on ? MAT.redOn : MAT.bulbOff;
-          d.shade.material.color.setHex(on ? 0xff2b3c : 0x26262d);
+          d.shade.material.color.setHex(on ? 0xff3346 : 0x26262d);
           d.glow.material.opacity = on ? 1 : 0;
           d.beam.material.opacity = on ? 0.22 : 0;
           d.pool.material.opacity = on ? 0.95 : 0;
-          d.wash.material.opacity = on ? 0.6 : 0;
+          d.wash.material.opacity = on ? 0.8 : 0;
           d.label.className = "lbl" + (on ? " on" : "");
           d.label.innerHTML = '<span class="ld"></span>' + esc(a.name);
         });
