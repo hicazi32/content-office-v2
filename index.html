@@ -1134,6 +1134,8 @@
     for (var i = 0; i < agents.length; i++) if (agents[i].id === id) a = agents[i];
     if (!a) return;
     $("sheetBody").innerHTML = agentCard(a);
+    var det = $("sheetBody").querySelector("details");
+    if (det) det.setAttribute("open", "open");
     $("sheet").classList.add("open");
     document.body.style.overflow = "hidden";
   }
