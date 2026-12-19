@@ -70,10 +70,10 @@
 
   /* ===== 3D stage ===== */
   .stage{
-    position:relative;margin-top:10px;border-radius:20px;overflow:hidden;
-    height:min(54vh,430px);min-height:300px;
-    background:#07070a;border:1px solid var(--line);
-    box-shadow:0 18px 40px rgba(0,0,0,.55), inset 0 0 60px rgba(224,27,43,.06);
+    position:relative;margin:0 -14px;border-radius:0;overflow:hidden;
+    height:calc(100dvh - 156px);min-height:380px;
+    background:#07070a;border:0;
+    box-shadow:inset 0 0 80px rgba(224,27,43,.08);
   }
   .stage{isolation:isolate}
   .stage canvas{display:block;width:100%;height:100%;touch-action:none;position:relative;z-index:0}
@@ -276,9 +276,6 @@
       <div class="hint" id="hint">اسحب بإصبعك للف المكتب</div>
     </div>
 
-    <div class="summary" id="agentSummary"></div>
-    <div class="sec"><h2>الوكلاء</h2><span id="agentsCount"></span></div>
-    <div id="agentList"></div>
   </section>
 
   <!-- ================= VIDEOS ================= -->
@@ -466,14 +463,17 @@
     var counts = {working:0, idle:0, stopped:0, unknown:0};
     agents.forEach(function(a){ counts[a.state] = (counts[a.state] || 0) + 1; });
 
-    $("agentSummary").innerHTML =
+    var sumEl = $("agentSummary");
+    if (sumEl) sumEl.innerHTML =
       '<div class="stat red"><b>' + counts.working + '</b><span>يعمل الآن</span></div>' +
       '<div class="stat"><b>' + counts.idle + '</b><span>لا شغل جاري</span></div>' +
       '<div class="stat"><b>' + counts.stopped + '</b><span>متوقف</span></div>';
 
-    $("agentsCount").textContent = agents.length ? agents.length + " وكلاء" : "";
+    var cntEl = $("agentsCount");
+    if (cntEl) cntEl.textContent = agents.length ? agents.length + " وكلاء" : "";
     $("tabNAgents").textContent = agents.length ? agents.length : "";
-    $("agentList").innerHTML = agents.length
+    var listEl = $("agentList");
+    if (listEl) listEl.innerHTML = agents.length
       ? agents.map(agentCard).join("")
       : '<div class="empty">ما في بيانات وكلاء بعد.</div>';
   }
@@ -778,7 +778,14 @@
     gx.fillStyle = grad; gx.fillRect(0,0,96,96);
     var glowTex = new THREE.CanvasTexture(gc);
 
-    function makeDesk(){
+    var SHIRTS = [0x2f6f8f, 0x8a3a2a, 0x3f6b3a, 0x7a3560, 0x9a7b2a, 0x35507a, 0x6a4a2a, 0x2f5f5a, 0x8a4a3a, 0x4a4a8a];
+    var SKINS  = [0xc79a72, 0x8d5a3b, 0xe2b892, 0xa9714a, 0x6f4529];
+    var HAIRS  = [0x14141a, 0x2b1d16, 0x3a2a1e, 0x0e0e12, 0x4a3524];
+
+    function makeDesk(i){
+      var shirtMat = new THREE.MeshStandardMaterial({color:SHIRTS[i % SHIRTS.length], roughness:0.85});
+      var skinMat  = new THREE.MeshStandardMaterial({color:SKINS[i % SKINS.length], roughness:0.78});
+      var hairMat  = new THREE.MeshStandardMaterial({color:HAIRS[i % HAIRS.length], roughness:0.9});
       var g = new THREE.Group();
       var top = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.16, 1.8), MAT.desk);
       top.position.y = 1.05; g.add(top);
@@ -858,26 +865,26 @@
       shadow.rotation.x = -Math.PI/2; shadow.position.set(0, 0.028, -0.7); g.add(shadow);
 
       /* agent, seated facing the screen */
-      var hips = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.22, 0.34), MAT.body);
+      var hips = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.22, 0.34), MAT.dark);
       hips.position.set(0, 0.76, -1.44); g.add(hips);
       [-0.13, 0.13].forEach(function(x){
-        var thigh = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.17, 0.52), MAT.body);
+        var thigh = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.17, 0.52), MAT.dark);
         thigh.position.set(x, 0.74, -1.2); g.add(thigh);
-        var shin = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.56, 0.17), MAT.body);
+        var shin = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.56, 0.17), MAT.dark);
         shin.position.set(x, 0.42, -0.98); g.add(shin);
         var foot = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, 0.26), MAT.dark);
         foot.position.set(x, 0.09, -0.9); g.add(foot);
       });
-      var torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.23, 0.42, 4, 10), MAT.body);
+      var torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.23, 0.42, 4, 10), shirtMat);
       torso.position.set(0, 1.12, -1.46); g.add(torso);
-      var head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 18, 14), MAT.skin);
+      var head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 18, 14), skinMat);
       head.position.set(0, 1.56, -1.44); g.add(head);
-      var hair = new THREE.Mesh(new THREE.SphereGeometry(0.215, 16, 12, 0, Math.PI*2, 0, Math.PI*0.58), MAT.dark);
+      var hair = new THREE.Mesh(new THREE.SphereGeometry(0.215, 16, 12, 0, Math.PI*2, 0, Math.PI*0.58), hairMat);
       hair.position.set(0, 1.58, -1.46); g.add(hair);
       [-0.27, 0.27].forEach(function(x){
-        var arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.44, 3, 8), MAT.body);
+        var arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.44, 3, 8), shirtMat);
         arm.position.set(x, 1.05, -1.22); arm.rotation.x = -0.75; g.add(arm);
-        var hand = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), MAT.skin);
+        var hand = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), skinMat);
         hand.position.set(x*0.9, 0.92, -0.98); g.add(hand);
       });
 
@@ -917,7 +924,7 @@
 
     agents.slice(0, 12).forEach(function(a, i){
       var col = i % 3, row = Math.floor(i / 3);
-      var d = makeDesk();
+      var d = makeDesk(i);
       d.group.position.set(cols[col], 0, rows[row]);
       d.group.rotation.y = 0;
       scene.add(d.group);
@@ -1022,6 +1029,10 @@
       var w = canvas.clientWidth || 320, h = canvas.clientHeight || 320;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
+      /* keep a steady horizontal field of view on tall phone screens */
+      var hfov = 46 * Math.PI / 180;
+      var fov = 2 * Math.atan(Math.tan(hfov / 2) / Math.max(0.32, camera.aspect)) * 180 / Math.PI;
+      camera.fov = Math.max(42, Math.min(84, fov));
       camera.updateProjectionMatrix();
       needsRender = true;
     }
