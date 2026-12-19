@@ -710,17 +710,11 @@
     var skirt2 = new THREE.Mesh(new THREE.BoxGeometry(26, 0.3, 0.1), MAT.shelf);
     skirt2.position.set(-12.66, 0.15, 0); skirt2.rotation.y = Math.PI/2; scene.add(skirt2);
 
-    /* ceiling light panels + one soft light for depth */
-    var ceilMat = new THREE.MeshBasicMaterial({color:0xd9d2d4});
-    [-7, 0, 7].forEach(function(z){
-      var pnl = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.1, 1.0), ceilMat);
-      pnl.position.set(-1.5, 7.55, z); scene.add(pnl);
-      var halo = new THREE.Mesh(new THREE.PlaneGeometry(10.5, 3),
-        new THREE.MeshBasicMaterial({color:0xffe6e9, transparent:true, opacity:0.035, depthWrite:false}));
-      halo.rotation.x = Math.PI/2; halo.position.set(-1.5, 7.42, z); scene.add(halo);
-    });
-    var ceilLight = new THREE.PointLight(0xfff2f4, 0.5, 30, 2);
-    ceilLight.position.set(-1, 7, 0); scene.add(ceilLight);
+    /* soft overhead light for depth (no ceiling plane: the camera looks in from above) */
+    var ceilLight = new THREE.PointLight(0xfff2f4, 0.55, 34, 2);
+    ceilLight.position.set(-1, 7.4, 0); scene.add(ceilLight);
+    var ceilLight2 = new THREE.PointLight(0xffd7dc, 0.3, 26, 2);
+    ceilLight2.position.set(6, 6.5, 7); scene.add(ceilLight2);
 
     /* shelves with books on the back wall */
     function shelfRow(y, x0, w){
