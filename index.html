@@ -1185,26 +1185,28 @@
     requestAnimationFrame(tick);
     window.__office = {renderer:renderer, scene:scene, camera:camera, desks:desks, key:key};
 
-    return {
-      update: function(list){
-        var byId = {};
-        list.forEach(function(a){ byId[a.id] = a; });
-        desks.forEach(function(d){
-          var a = byId[d.agent.id] || d.agent;
-          d.agent = a;
-          var on = (a.state === "working");
-          d.on = on;
-          d.bulb.material = on ? MAT.redOn : MAT.bulbOff;
-          d.shade.material.color.setHex(on ? 0xff3346 : 0x26262d);
-          d.glow.material.opacity = on ? 1 : 0;
-          d.beam.material.opacity = on ? 0.22 : 0;
-          d.pool.material.opacity = on ? 0.95 : 0;
-          d.wash.material.opacity = on ? 0.8 : 0;
-          d.label.className = "lbl" + (on ? " on" : "");
-          d.label.innerHTML = '<span class="ld"></span>' + esc(a.name);
-        });
-        needsRender = true;
-      }
+    function applyStates(list){
+      var byId = {};
+      list.forEach(function(a){ byId[a.id] = a; });
+      desks.forEach(function(d){
+        var a = byId[d.agent.id] || d.agent;
+        d.agent = a;
+        var on = (a.state === "working");
+        d.on = on;
+        d.bulb.material = on ? MAT.redOn : MAT.bulbOff;
+        d.shade.material.color.setHex(on ? 0xff3346 : 0x26262d);
+        d.glow.material.opacity = on ? 1 : 0;
+        d.beam.material.opacity = on ? 0.20 : 0;
+        d.pool.material.opacity = on ? 0.95 : 0;
+        d.wash.material.opacity = on ? 0.8 : 0;
+        d.label.className = "lbl" + (on ? " on" : "");
+        d.label.innerHTML = '<span class="ld"></span>' + esc(a.name);
+      });
+      needsRender = true;
+    }
+    applyStates(agents);
+
+    return { update: applyStates
     };
   }
 
