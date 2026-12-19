@@ -609,7 +609,7 @@
       screen: new THREE.MeshStandardMaterial({color:0x0c0c10, roughness:0.3, metalness:0.5}),
       wall:   new THREE.MeshStandardMaterial({color:0x101014, roughness:0.95}),
       floor:  new THREE.MeshStandardMaterial({color:0x0a0a0d, roughness:0.9}),
-      shade:  new THREE.MeshStandardMaterial({color:0x1e1e24, roughness:0.5, metalness:0.55, side:THREE.DoubleSide}),
+      shade:  new THREE.MeshBasicMaterial({color:0x26262d, side:THREE.DoubleSide}),
       bulbOff:new THREE.MeshStandardMaterial({color:0x4a4a52, emissive:0x000000, roughness:0.55, metalness:0.2}),
       redOn:  new THREE.MeshStandardMaterial({color:0xff2b3c, emissive:0xe01b2b, emissiveIntensity:1.6, roughness:0.4}),
       redOff: new THREE.MeshStandardMaterial({color:0x2a1013, emissive:0x1a0508, emissiveIntensity:0.6, roughness:0.5})
@@ -720,8 +720,9 @@
       shade.position.set(0.72, 2.13, 0.5); shade.rotation.x = Math.PI; g.add(shade);
       var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), MAT.bulbOff.clone());
       bulb.position.set(0.72, 1.99, 0.5); g.add(bulb);
-      var glow = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, color:0xffffff, transparent:true, opacity:0, depthWrite:false}));
-      glow.scale.set(3.6, 3.6, 1); glow.position.copy(bulb.position); g.add(glow);
+      var glow = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, color:0xffffff, transparent:true, opacity:0, depthWrite:false, depthTest:false}));
+      glow.scale.set(4.2, 4.2, 1); glow.position.copy(bulb.position); g.add(glow);
+      glow.renderOrder = 5;
       var beam = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1.95, 20, 1, true),
         new THREE.MeshBasicMaterial({color:0xff2b3c, transparent:true, opacity:0, depthWrite:false, side:THREE.DoubleSide}));
       beam.position.set(0.72, 1.02, 0.5); g.add(beam);
@@ -878,9 +879,7 @@
           d.agent = a;
           var on = (a.state === "working");
           d.bulb.material = on ? MAT.redOn : MAT.bulbOff;
-          d.shade.material.color.setHex(on ? 0xff3b48 : 0x1e1e24);
-          d.shade.material.emissive.setHex(on ? 0xd81324 : 0x000000);
-          d.shade.material.emissiveIntensity = on ? 1.15 : 0;
+          d.shade.material.color.setHex(on ? 0xff2b3c : 0x26262d);
           d.glow.material.opacity = on ? 1 : 0;
           d.beam.material.opacity = on ? 0.13 : 0;
           d.pool.material.opacity = on ? 0.55 : 0;
