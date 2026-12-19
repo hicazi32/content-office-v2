@@ -13,6 +13,12 @@
 ```json
 {
   "updated_at": "2026-12-19T04:12:00+03:00",
+  "publish": {
+    "paused": true,
+    "since": "2026-12-19T04:02:00+03:00",
+    "by": "حسون",
+    "reason": "سبب الوقف بجملة"
+  },
   "agents": [
     {
       "id": "production",
@@ -39,7 +45,7 @@
         "4:5": "https://..."
       },
       "platforms": [
-        {"id": "facebook|instagram|tiktok|youtube|x|threads", "state": "published", "at": "ISO time or null"}
+        {"id": "facebook|instagram|tiktok|youtube|x|threads", "state": "scheduled | published | paused", "at": "ISO time or null"}
       ],
       "updated_at": "ISO time or null",
       "note": "ملاحظة",
@@ -53,6 +59,8 @@
 
 1. ما في رقم أو رابط حقيقي؟ خليه `null` وبينعرض «غير متوفر». لا أرقام مكتوبة باليد.
 2. `updated_at` لازم يتغيّر مع كل تحديث، وإذا صار أقدم من 12 ساعة الموقع بيكتب «البيانات قديمة».
+2أ. `publish.paused`: إذا `true` الموقع بيعرض شريط «النشر موقوف» بنفس السطر فوق (الوقت من `since` والاسم من `by`). إذا `false` أو الحقل مش موجود، الشريط بيختفي. الشريط مكتوب من الملف، مش نص ثابت بالكود.
+2ب. طول ما النشر موقوف: أي فيديو جديد بيضل `qa` مش `scheduled`، ومنصاته `{"state": "paused", "at": null}`.
 3. الموقع موبايل أولاً: عرض 390px، شريط تابات تحت، بلا تمرير أفقي.
 
 ## النشر
@@ -71,7 +79,7 @@ GitHub Pages من فرع `main`، الجذر `/`. أي تعديل على `data.j
 2. `title` و`series` و`episode` من الواقع، بلا تزويق.
 3. `status` تبدأ `script`.
 4. `versions`: حط `9:16` و`4:5` لما يكون في رابط درايف حقيقي. إذا ما في، سيبها فاضية `{}` والموقع بيكتب «غير متوفر».
-5. `platforms`: خمس منصات `facebook, youtube, x, threads, tiktok`، كل واحدة `{"id": ..., "state": "scheduled", "at": "ISO+03:00"}`.
+5. `platforms`: خمس منصات `facebook, youtube, x, threads, tiktok`، كل واحدة `{"id": ..., "state": "scheduled", "at": "ISO+03:00"}`. إذا `publish.paused` صحيح خليها `"state": "paused", "at": null`.
 6. `updated_at`: وقت التعديل، `source`: مين أعطى المعلومة.
 
 ### تغيير المرحلة
