@@ -3,219 +3,215 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0714">
-<meta name="description" content="مكتب المحتوى · فريق ذكاء اصطناعي مع حسن: حالة الوكلاء وإدارة الفيديوهات">
+<meta name="theme-color" content="#07070a">
+<meta name="description" content="مكتب المحتوى: مكتب ثلاثي الأبعاد لفريق ذكاء اصطناعي مع حسن">
 <title>مكتب المحتوى</title>
 <style>
   :root{
-    --bg:#0b0714;
-    --bg2:#140d22;
+    --bg:#07070a;
+    --bg2:#0b0b0f;
     --panel:rgba(255,255,255,.045);
-    --panel2:rgba(255,255,255,.07);
+    --panel2:rgba(255,255,255,.075);
     --line:rgba(255,255,255,.09);
-    --text:#efeaf9;
-    --muted:#a49cb9;
-    --accent:#8b5cf6;
-    --accent2:#22d3ee;
-    --green:#34d399;
-    --amber:#fbbf24;
-    --red:#f87171;
+    --text:#f3f3f5;
+    --muted:#9a9aa3;
+    --red:#e01b2b;
+    --red2:#ff4655;
+    --redsoft:rgba(224,27,43,.14);
     --radius:18px;
     --safe-b:env(safe-area-inset-bottom,0px);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
+  html,body{margin:0;padding:0;background:var(--bg)}
   body{
-    background:
-      radial-gradient(900px 480px at 85% -8%, rgba(139,92,246,.22), transparent 60%),
-      radial-gradient(700px 420px at 0% 0%, rgba(34,211,238,.10), transparent 55%),
-      linear-gradient(180deg,var(--bg2),var(--bg) 40%);
-    background-attachment:fixed;
     color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
-    font-size:15px;
-    line-height:1.55;
-    min-height:100vh;
-    padding-bottom:calc(84px + var(--safe-b));
+    font-size:15px;line-height:1.55;min-height:100vh;
+    padding-bottom:calc(80px + var(--safe-b));
   }
-  a{color:var(--accent2);text-decoration:none}
+  a{color:var(--red2);text-decoration:none}
   .wrap{max-width:720px;margin:0 auto;padding:0 14px}
 
   /* header */
   header.top{
-    position:sticky;top:0;z-index:20;
+    position:sticky;top:0;z-index:30;
+    background:rgba(7,7,10,.92);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    background:rgba(11,7,20,.78);
-    border-bottom:1px solid var(--line);
-    padding:12px 0 10px;
+    border-bottom:1px solid rgba(224,27,43,.35);
   }
-  .brand{display:flex;align-items:center;gap:10px}
+  .topinner{max-width:720px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
   .logo{
-    width:38px;height:38px;border-radius:12px;flex:0 0 auto;
-    display:grid;place-items:center;font-size:19px;
-    background:linear-gradient(140deg,#8b5cf6,#4c1d95);
-    box-shadow:0 6px 18px rgba(139,92,246,.35);
+    width:36px;height:36px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+    background:linear-gradient(150deg,#e01b2b,#7a0b13);
+    box-shadow:0 4px 16px rgba(224,27,43,.35);font-size:17px;
   }
-  .brand h1{font-size:16px;margin:0;font-weight:800;letter-spacing:.2px}
-  .brand p{margin:0;font-size:11.5px;color:var(--muted)}
-  .fresh{
-    display:flex;align-items:center;gap:6px;margin-top:8px;
-    font-size:11.5px;color:var(--muted);
-  }
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex:0 0 auto}
-  .dot.stale{background:var(--amber);box-shadow:0 0 8px var(--amber)}
-  .dot.bad{background:var(--red);box-shadow:0 0 8px var(--red)}
+  .brand h1{font-size:15.5px;margin:0;font-weight:800}
+  .brand p{margin:0;font-size:11px;color:var(--muted)}
   .spacer{flex:1}
   .iconbtn{
     border:1px solid var(--line);background:var(--panel);color:var(--text);
-    border-radius:10px;padding:5px 10px;font-size:12px;font-family:inherit;cursor:pointer;
+    border-radius:10px;padding:6px 10px;font-size:11.5px;font-family:inherit;cursor:pointer;
   }
   .iconbtn:active{background:var(--panel2)}
+  .fresh{
+    max-width:720px;margin:0 auto;padding:0 14px 8px;
+    display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);flex:0 0 auto}
+  .dot.stale{background:#b58b2a;box-shadow:0 0 8px #b58b2a}
+  .dot.bad{background:#666;box-shadow:none}
 
   /* banner */
   .banner{
-    margin:12px 0 0;padding:10px 12px;border-radius:14px;font-size:12.5px;
-    border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.10);color:#fde68a;
-    display:none;
+    margin:12px 0 0;padding:10px 12px;border-radius:14px;font-size:12.5px;display:none;
+    border:1px solid rgba(224,27,43,.4);background:var(--redsoft);color:#ffc9cf;
   }
   .banner.show{display:block}
-  .banner.err{border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.10);color:#fecaca}
+
+  /* ===== 3D stage ===== */
+  .stage{
+    position:relative;margin-top:10px;border-radius:20px;overflow:hidden;
+    height:min(54vh,430px);min-height:300px;
+    background:#07070a;border:1px solid var(--line);
+    box-shadow:0 18px 40px rgba(0,0,0,.55), inset 0 0 60px rgba(224,27,43,.06);
+  }
+  .stage{isolation:isolate}
+  .stage canvas{display:block;width:100%;height:100%;touch-action:none;position:relative;z-index:0}
+  .stage::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 45%, transparent 45%, rgba(0,0,0,.55) 100%);
+  }
+  .labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+  .lbl{
+    position:absolute;left:0;top:0;transform:translate(-50%,-50%);
+    display:flex;align-items:center;gap:5px;
+    padding:2px 7px;border-radius:999px;
+    background:rgba(8,8,11,.72);border:1px solid rgba(255,255,255,.12);
+    font-size:10px;color:#e9e9ee;white-space:nowrap;
+    pointer-events:auto;cursor:pointer;
+    box-shadow:0 2px 10px rgba(0,0,0,.5);
+  }
+  .lbl .ld{width:6px;height:6px;border-radius:50%;background:#4a4a52;flex:0 0 auto}
+  .lbl.on{border-color:rgba(224,27,43,.65);box-shadow:0 0 12px rgba(224,27,43,.35)}
+  .lbl.on .ld{background:var(--red2);box-shadow:0 0 7px var(--red2)}
+  .hint{
+    position:absolute;z-index:3;bottom:10px;inset-inline-start:50%;transform:translateX(50%);
+    font-size:10.5px;color:#c9c9d1;background:rgba(8,8,11,.7);
+    border:1px solid var(--line);border-radius:999px;padding:5px 11px;
+    transition:opacity .5s;pointer-events:none;
+  }
+  .hint.gone{opacity:0}
+  .stage .nogl{
+    position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--muted);
+  }
 
   /* summary */
-  .summary{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));
-    gap:8px;margin:14px 0 4px;
-  }
-  .stat{
-    background:var(--panel);border:1px solid var(--line);
-    border-radius:14px;padding:9px 6px;text-align:center;
-  }
+  .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center}
   .stat b{display:block;font-size:19px;line-height:1.2}
   .stat span{font-size:10.5px;color:var(--muted);white-space:nowrap}
-  .stat.green b{color:var(--green)}
-  .stat.amber b{color:var(--amber)}
-  .stat.red b{color:var(--red)}
+  .stat.red b{color:var(--red2)}
+  .stat.white b{color:#fff}
 
-  /* section title */
-  .sec{display:flex;align-items:baseline;gap:8px;margin:18px 0 10px}
+  .sec{display:flex;align-items:baseline;gap:8px;margin:16px 0 10px}
   .sec h2{font-size:14px;margin:0;font-weight:800}
   .sec span{font-size:11.5px;color:var(--muted)}
 
   /* cards */
   .card{
     background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-    padding:13px 13px 11px;margin-bottom:10px;
+    padding:12px 13px 10px;margin-bottom:9px;
   }
-  .card:active{background:var(--panel2)}
   .row{display:flex;align-items:center;gap:10px}
-  .avatar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .avatar{
-    position:relative;
-    width:40px;height:40px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
-    font-weight:800;font-size:17px;background:rgba(139,92,246,.16);
-    border:1px solid rgba(139,92,246,.30);color:#c4b5fd;
+    position:relative;width:36px;height:36px;border-radius:11px;flex:0 0 auto;
+    display:grid;place-items:center;background:rgba(255,255,255,.05);
+    border:1px solid var(--line);color:#e7e7ec;
   }
-  /* لمبة فوق مكتب كل وكيل: شغّالة = على مهمة، مطفية = فاضي */
+  .avatar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .lamp{
-    position:absolute;top:-5px;inset-inline-start:-5px;
-    width:13px;height:13px;border-radius:50%;
-    background:#3b3450;border:1px solid rgba(255,255,255,.14);
-    box-shadow:inset 0 0 3px rgba(0,0,0,.6);
+    position:absolute;top:-5px;inset-inline-start:-5px;width:11px;height:11px;border-radius:50%;
+    background:#2a2a30;border:1px solid rgba(255,255,255,.12);
     transition:background .25s,box-shadow .25s;
   }
   .lamp.on{
-    background:#fde68a;border-color:#fcd34d;
-    box-shadow:0 0 10px 3px rgba(251,191,36,.75),0 0 22px 6px rgba(251,191,36,.28);
+    background:#ff6a76;border-color:#ff4655;
+    box-shadow:0 0 10px 3px rgba(224,27,43,.8),0 0 22px 6px rgba(224,27,43,.3);
     animation:lampPulse 2.2s ease-in-out infinite;
   }
   @keyframes lampPulse{
-    0%,100%{box-shadow:0 0 9px 2px rgba(251,191,36,.65),0 0 20px 5px rgba(251,191,36,.22)}
-    50%{box-shadow:0 0 14px 4px rgba(251,191,36,.9),0 0 30px 9px rgba(251,191,36,.35)}
+    0%,100%{box-shadow:0 0 8px 2px rgba(224,27,43,.7),0 0 18px 5px rgba(224,27,43,.25)}
+    50%{box-shadow:0 0 13px 4px rgba(255,70,85,.95),0 0 30px 9px rgba(224,27,43,.4)}
   }
-  .lampline{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-top:6px}
-  .lampline .lamp{position:static;width:9px;height:9px}
   .grow{flex:1;min-width:0}
-  .name{font-size:14px;font-weight:700;margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .role{font-size:11.5px;color:var(--muted);margin:1px 0 0}
+  .name{font-size:13.5px;font-weight:700;margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .role{font-size:11px;color:var(--muted);margin:1px 0 0}
   .badge{
-    font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);
+    font-size:10px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);
     color:var(--muted);background:rgba(255,255,255,.04);white-space:nowrap;
   }
-  .badge.working{color:#6ee7b7;border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.10)}
-  .badge.stopped{color:#fcd34d;border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.10)}
-  .badge.rejected{color:#fca5a5;border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.10)}
-  .badge.published{color:#6ee7b7;border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.10)}
-  .badge.scheduled{color:#a5f3fc;border-color:rgba(34,211,238,.35);background:rgba(34,211,238,.10)}
-  .meta{font-size:11.5px;color:var(--muted);margin-top:7px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-  .sep{opacity:.4}
-
-  /* details */
-  details{margin-top:8px}
+  .badge.working{color:#ff8b95;border-color:rgba(224,27,43,.55);background:var(--redsoft)}
+  .badge.stopped{color:#b9b9c2}
+  .badge.published{color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
+  .badge.scheduled{color:#ff9aa3;border-color:rgba(224,27,43,.4)}
+  .badge.rejected{color:#ff6a76;border-color:rgba(224,27,43,.65);background:rgba(224,27,43,.18)}
+  .meta{font-size:11.5px;color:var(--muted);margin-top:6px}
+  details{margin-top:6px}
   details summary{
-    list-style:none;cursor:pointer;font-size:11.5px;color:var(--accent2);
-    display:inline-flex;align-items:center;gap:4px;padding:3px 0;
+    list-style:none;cursor:pointer;font-size:11.5px;color:var(--red2);
+    display:inline-flex;align-items:center;gap:4px;padding:2px 0;
   }
   details summary::-webkit-details-marker{display:none}
   details summary::after{content:"▾";font-size:10px;transition:transform .15s}
   details[open] summary::after{transform:rotate(180deg)}
-  .detail{
-    margin-top:8px;padding-top:9px;border-top:1px dashed var(--line);
-    font-size:12.5px;color:#d8d2e8;white-space:pre-wrap;
-  }
-  .detail .k{color:var(--muted);font-size:11px;display:block;margin-top:7px}
+  .detail{margin-top:7px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:#d7d7de;white-space:pre-wrap}
+  .detail .k{color:var(--muted);font-size:11px;display:block;margin-top:6px}
   .detail .k:first-child{margin-top:0}
 
   /* progress */
-  .steps{display:flex;gap:3px;margin:11px 0 5px}
-  .steps i{
-    flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.10);
-  }
-  .steps i.done{background:linear-gradient(90deg,#8b5cf6,#22d3ee)}
-  .steps i.now{background:var(--accent2);box-shadow:0 0 10px rgba(34,211,238,.6)}
-  .steps.rej i.done{background:linear-gradient(90deg,#8b5cf6,#f87171)}
-  .steps.rej i.now{background:var(--red);box-shadow:0 0 10px rgba(248,113,113,.55)}
+  .steps{display:flex;gap:3px;margin:10px 0 4px}
+  .steps i{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.10)}
+  .steps i.done{background:linear-gradient(90deg,#e01b2b,#ff4655)}
+  .steps i.now{background:var(--red2);box-shadow:0 0 10px rgba(224,27,43,.7)}
   .stageline{font-size:11.5px;color:var(--muted)}
   .stageline b{color:var(--text);font-weight:700}
 
-  /* versions */
-  .versions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+  .versions{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
   .ver{
     font-size:11.5px;padding:6px 11px;border-radius:10px;border:1px solid var(--line);
     background:rgba(255,255,255,.04);color:var(--text);display:inline-flex;gap:6px;align-items:center;
   }
-  .ver.on{border-color:rgba(34,211,238,.35);color:#a5f3fc}
-  .ver.off{color:#6f6885}
+  .ver.on{border-color:rgba(224,27,43,.45);color:#ffb3ba}
+  .ver.off{color:#6c6c75}
 
-  /* platform rows */
-  .plats{margin-top:10px;display:grid;gap:6px}
-  .plat{
-    display:flex;align-items:center;gap:8px;font-size:12px;
-    background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:11px;padding:6px 9px;
-  }
-  .pico{
-    width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
-    font-size:10px;font-weight:800;background:rgba(255,255,255,.08);flex:0 0 auto;
-  }
+  .plats{margin-top:9px;display:grid;gap:5px}
+  .plat{display:flex;align-items:center;gap:8px;font-size:11.5px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:11px;padding:5px 9px}
+  .pico{width:19px;height:19px;border-radius:6px;display:grid;place-items:center;font-size:9.5px;font-weight:800;background:rgba(255,255,255,.08);flex:0 0 auto}
   .plat .pname{flex:1}
-  .plat .ptime{color:var(--muted);font-size:11px}
-  .plat .pstate{font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .plat .ptime{color:var(--muted);font-size:10.5px}
+  .plat .pstate{font-size:10px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 
-  /* filters */
-  .chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 6px;margin:0 -2px;scrollbar-width:none}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{
     white-space:nowrap;font-family:inherit;font-size:12px;padding:7px 12px;border-radius:999px;
     border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;
   }
-  .chip.on{background:rgba(139,92,246,.20);border-color:rgba(139,92,246,.5);color:#ddd6fe}
+  .chip.on{background:var(--redsoft);border-color:rgba(224,27,43,.55);color:#ffb3ba}
+
+  .archivebox{margin-top:14px;border:1px dashed var(--line);border-radius:var(--radius);padding:10px 12px;background:rgba(255,255,255,.02)}
+  .archivebox summary{list-style:none;cursor:pointer;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .archivebox summary::-webkit-details-marker{display:none}
+  .archivebox summary::before{content:"▸";font-size:10px}
+  .archivebox[open] summary::before{content:"▾"}
+  .archiveinner{margin-top:10px}
 
   /* tabs */
   nav.tabs{
-    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
     padding:8px 14px calc(8px + var(--safe-b));
-    background:rgba(11,7,20,.92);
+    background:rgba(7,7,10,.94);border-top:1px solid var(--line);
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-    border-top:1px solid var(--line);
   }
   .tabsinner{max-width:720px;margin:0 auto;display:flex;gap:8px}
   .tab{
@@ -223,34 +219,26 @@
     border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:6px;
   }
-  .tab.on{background:rgba(139,92,246,.18);border-color:rgba(139,92,246,.45);color:#ede9fe}
+  .tab.on{background:var(--redsoft);border-color:rgba(224,27,43,.5);color:#ffd3d7}
   .tab .n{font-size:10.5px;opacity:.7}
 
-  .empty{
-    text-align:center;color:var(--muted);font-size:12.5px;padding:28px 10px;
-    border:1px dashed var(--line);border-radius:var(--radius);
-  }
-  footer{color:#6f6885;font-size:10.5px;text-align:center;padding:18px 6px 4px;line-height:1.7}
+  .empty{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 10px;border:1px dashed var(--line);border-radius:var(--radius)}
+  footer{color:#63636b;font-size:10.5px;text-align:center;padding:16px 6px 4px;line-height:1.7}
   .hide{display:none!important}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div class="wrap">
-    <div class="brand">
-      <div class="logo">◆</div>
-      <div class="grow">
-        <h1>مكتب المحتوى</h1>
-        <p>فريق «ذكاء اصطناعي مع حسن»</p>
-      </div>
-      <button class="iconbtn" id="refresh" type="button">تحديث</button>
+  <div class="topinner">
+    <div class="logo">◆</div>
+    <div class="brand grow">
+      <h1>مكتب المحتوى</h1>
+      <p>فريق «ذكاء اصطناعي مع حسن»</p>
     </div>
-    <div class="fresh">
-      <span class="dot" id="dot"></span>
-      <span id="freshText">جارٍ التحميل…</span>
-    </div>
+    <button class="iconbtn" id="refresh" type="button">تحديث</button>
   </div>
+  <div class="fresh"><span class="dot" id="dot"></span><span id="freshText">جارٍ التحميل…</span></div>
 </header>
 
 <main class="wrap">
@@ -258,6 +246,12 @@
 
   <!-- ================= AGENTS ================= -->
   <section id="view-agents">
+    <div class="stage" id="stage">
+      <canvas id="scene"></canvas>
+      <div class="labels" id="labels"></div>
+      <div class="hint" id="hint">اسحب بإصبعك للف المكتب</div>
+    </div>
+
     <div class="summary" id="agentSummary"></div>
     <div class="sec"><h2>الوكلاء</h2><span id="agentsCount"></span></div>
     <div id="agentList"></div>
@@ -272,25 +266,25 @@
   </section>
 
   <footer>
-    الضوء فوق كل وكيل بيضوي لما يكون على مهمة، وبينطفي لما يكون فاضي.<br>
-    البيانات تُقرأ من ملف <code>data.json</code> داخل المستودع.<br>
-    «غير متوفر» تعني ما في رقم أو رابط حقيقي، وما بنخترع.
+    اللمبة فوق كل مكتب بتضي لما الوكيل يشتغل على مهمة، وبتنطفي لما يكون فاضي.<br>
+    البيانات تُقرأ من ملف <code>data.json</code>. «غير متوفر» تعني ما في رقم أو رابط حقيقي.
   </footer>
 </main>
 
 <nav class="tabs">
   <div class="tabsinner">
-    <button class="tab on" data-view="agents" type="button">الوكلاء <span class="n" id="tabNAgents"></span></button>
+    <button class="tab on" data-view="agents" type="button">المكتب <span class="n" id="tabNAgents"></span></button>
     <button class="tab" data-view="videos" type="button">الفيديوهات <span class="n" id="tabNVideos"></span></button>
   </div>
 </nav>
 
+<script src="three.min.js"></script>
 <script>
 (function(){
   "use strict";
 
   var DATA_URL = "data.json";
-  var CACHE_KEY = "office-data-v1";
+  var CACHE_KEY = "office-data-v2";
   var STALE_HOURS = 12;
 
   var state = { data:null, view:"agents", filter:"all", source:"live" };
@@ -313,7 +307,6 @@
     archived:{label:"مؤرشف", cls:""}
   };
 
-  var STEPS = ["سكربت","صوت","رندر","جودة","جدولة","نشر"];
   var STEP_INDEX = {script:0, voice:1, render:2, qa:3, rejected:3, scheduled:4, published:5, archived:5};
 
   var ICONS = {
@@ -325,7 +318,8 @@
     redesign:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 10-2.4 5.7"/><path d="M20 6v6h-6"/></svg>',
     qa:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>',
     publishing:'<svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg>',
-    account:'<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6z"/></svg>'
+    account:'<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6z"/></svg>',
+    site:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>'
   };
 
   var PLATFORMS = {
@@ -340,28 +334,23 @@
   };
 
   function $(id){ return document.getElementById(id); }
-
   function esc(s){
     return String(s == null ? "" : s)
       .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
       .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   }
-
   function pad(n){ return n < 10 ? "0" + n : "" + n; }
-
   function fmtDateTime(iso){
     var d = new Date(iso);
     if (isNaN(d.getTime())) return "غير متوفر";
     return d.getDate() + "/" + (d.getMonth()+1) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
   }
-
   function plural(n, one, two, few, many){
     if (n === 1) return one;
     if (n === 2) return two;
     if (n >= 3 && n <= 10) return n + " " + few;
     return n + " " + many;
   }
-
   function relTime(iso){
     var d = new Date(iso);
     if (isNaN(d.getTime())) return "غير متوفر";
@@ -377,28 +366,20 @@
   /* ---------- data ---------- */
 
   function load(){
-    var url = DATA_URL + "?v=" + Date.now();
-    fetch(url, {cache:"no-store"}).then(function(r){
+    fetch(DATA_URL + "?v=" + Date.now(), {cache:"no-store"}).then(function(r){
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function(d){
-      state.data = d;
-      state.source = "live";
+      state.data = d; state.source = "live";
       try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch(e){}
       render();
     }).catch(function(){
       var cached = null;
       try { cached = localStorage.getItem(CACHE_KEY); } catch(e){}
       if (cached){
-        try {
-          state.data = JSON.parse(cached);
-          state.source = "cache";
-          render();
-          return;
-        } catch(e){}
+        try { state.data = JSON.parse(cached); state.source = "cache"; render(); return; } catch(e){}
       }
-      state.data = null;
-      render();
+      state.data = null; render();
     });
   }
 
@@ -407,21 +388,17 @@
     b.className = "banner";
     if (kind === "cache"){
       b.className = "banner show";
-      b.textContent = "ما وصلنا لملف البيانات الآن · هذي آخر نسخة محفوظة على جهازك.";
+      b.textContent = "ما وصلنا لملف البيانات الآن. هذي آخر نسخة محفوظة على جهازك.";
     } else if (kind === "error"){
-      b.className = "banner show err";
-      b.textContent = "تعذّر تحميل بيانات المكتب. جرّب زر «تحديث»، وإذا بقيت المشكلة فالملف نفسه فيه خلل.";
-    } else {
-      b.textContent = "";
-    }
+      b.className = "banner show";
+      b.textContent = "تعذّر تحميل بيانات المكتب. جرّب زر «تحديث».";
+    } else b.textContent = "";
   }
 
   function freshness(){
     var dot = $("dot"), txt = $("freshText");
     if (!state.data || !state.data.updated_at){
-      dot.className = "dot bad";
-      txt.textContent = "ما في بيانات";
-      return;
+      dot.className = "dot bad"; txt.textContent = "ما في بيانات"; return;
     }
     var d = new Date(state.data.updated_at);
     var hours = (Date.now() - d.getTime()) / 3600000;
@@ -434,31 +411,22 @@
     setBanner(state.source === "cache" ? "cache" : null);
   }
 
-  /* ---------- agents ---------- */
+  /* ---------- agent cards ---------- */
 
   function agentCard(a){
     var st = AGENT_STATE[a.state] || AGENT_STATE.unknown;
     var glyph = ICONS[a.id] || esc((a.name || "؟").trim().charAt(0));
-    var bits = [];
-    if (a.last_at) bits.push('<span>' + esc(relTime(a.last_at)) + '</span>');
-    if (a.task_count != null) bits.push('<span class="sep">·</span><span>' + esc(a.task_count) + ' مهمة</span>');
-
     var working = (a.state === "working");
-    var lamp = '<span class="lamp' + (working ? " on" : "") + '" aria-hidden="true"></span>';
 
-    var html = '<div class="card">' +
+    var html = '<div class="card" id="agent-' + esc(a.id) + '">' +
       '<div class="row">' +
-        '<div class="avatar">' + glyph + lamp + '</div>' +
+        '<div class="avatar">' + glyph + '<span class="lamp' + (working ? " on" : "") + '"></span></div>' +
         '<div class="grow">' +
           '<p class="name">' + esc(a.name) + ' <span class="badge ' + st.cls + '">' + st.label + '</span></p>' +
           '<p class="role">' + esc(a.role || "") + '</p>' +
         '</div>' +
-      '</div>' +
-      '<div class="lampline">' + lamp + '<span>' + (working ? 'الضوء شغّال: على مهمة الآن' : 'الضوء مطفي: ما في مهمة') + '</span></div>';
-
-    if (a.last) html += '<div class="meta">' + esc(a.last) + '</div>';
-    if (bits.length) html += '<div class="meta">' + bits.join("") + '</div>';
-
+      '</div>';
+    if (a.last) html += '<div class="meta">' + esc(a.last) + (a.last_at ? ' · ' + esc(relTime(a.last_at)) : '') + '</div>';
     if (a.detail || a.next || a.note){
       html += '<details><summary>تفاصيل</summary><div class="detail">';
       if (a.detail) html += '<span class="k">آخر نتيجة</span>' + esc(a.detail);
@@ -475,13 +443,12 @@
     agents.forEach(function(a){ counts[a.state] = (counts[a.state] || 0) + 1; });
 
     $("agentSummary").innerHTML =
-      '<div class="stat green"><b>' + counts.working + '</b><span>يعمل الآن</span></div>' +
+      '<div class="stat red"><b>' + counts.working + '</b><span>يعمل الآن</span></div>' +
       '<div class="stat"><b>' + counts.idle + '</b><span>لا شغل جاري</span></div>' +
-      '<div class="stat amber"><b>' + counts.stopped + '</b><span>متوقف</span></div>';
+      '<div class="stat"><b>' + counts.stopped + '</b><span>متوقف</span></div>';
 
     $("agentsCount").textContent = agents.length ? agents.length + " وكلاء" : "";
     $("tabNAgents").textContent = agents.length ? agents.length : "";
-
     $("agentList").innerHTML = agents.length
       ? agents.map(agentCard).join("")
       : '<div class="empty">ما في بيانات وكلاء بعد.</div>';
@@ -491,9 +458,8 @@
 
   function stepsBar(status){
     var idx = STEP_INDEX[status];
-    var rej = (status === "rejected");
-    var out = '<div class="steps' + (rej ? " rej" : "") + '">';
-    for (var i = 0; i < STEPS.length; i++){
+    var out = '<div class="steps">';
+    for (var i = 0; i < 6; i++){
       var cls = "";
       if (idx != null){
         if (i < idx) cls = "done";
@@ -506,15 +472,11 @@
 
   function versionsBlock(v){
     var vs = v.versions || {};
-    var defs = [["9:16","9:16"],["4:5","4:5"]];
     var out = '<div class="versions">';
-    defs.forEach(function(d){
+    [["9:16","9:16"],["4:5","4:5"]].forEach(function(d){
       var url = vs[d[0]];
-      if (url){
-        out += '<a class="ver on" href="' + esc(url) + '" target="_blank" rel="noopener">▸ نسخة ' + d[1] + '</a>';
-      } else {
-        out += '<span class="ver off">نسخة ' + d[1] + ' · غير متوفر</span>';
-      }
+      if (url) out += '<a class="ver on" href="' + esc(url) + '" target="_blank" rel="noopener">▸ نسخة ' + d[1] + '</a>';
+      else out += '<span class="ver off">نسخة ' + d[1] + ' · غير متوفر</span>';
     });
     return out + '</div>';
   }
@@ -527,12 +489,10 @@
       var meta = PLATFORMS[p.id] || {name:p.id, ico:"•"};
       var time = p.at ? fmtDateTime(p.at) : "غير متوفر";
       var st = VIDEO_STATE[p.state] ? VIDEO_STATE[p.state].label : (p.state || "غير متوفر");
-      out += '<div class="plat">' +
-        '<span class="pico">' + esc(meta.ico) + '</span>' +
+      out += '<div class="plat"><span class="pico">' + esc(meta.ico) + '</span>' +
         '<span class="pname">' + esc(p.label || meta.name) + '</span>' +
         '<span class="ptime">' + esc(time) + '</span>' +
-        '<span class="pstate">' + esc(st) + '</span>' +
-      '</div>';
+        '<span class="pstate">' + esc(st) + '</span></div>';
     });
     return out + '</div>';
   }
@@ -544,14 +504,12 @@
       ? '<b>' + (v.status === "published" ? "منشور" : "مؤرشف") + '</b>'
       : '<b>' + st.label + '</b>' + (idx != null ? ' · المرحلة ' + (idx+1) + ' من 6' : '');
 
-    var head = '<div class="row" style="align-items:flex-start">' +
-      '<div class="grow">' +
+    var html = '<div class="card">' +
+      '<div class="row" style="align-items:flex-start"><div class="grow">' +
         '<p class="name">' + esc(v.title) + ' <span class="badge ' + st.cls + '">' + st.label + '</span></p>' +
         '<p class="role">' + esc(v.series || "") + (v.episode ? ' · ' + esc(v.episode) : '') + '</p>' +
-      '</div>' +
-    '</div>';
-
-    var html = '<div class="card">' + head + stepsBar(v.status) +
+      '</div></div>' +
+      stepsBar(v.status) +
       '<div class="stageline">' + stageLine + '</div>' +
       versionsBlock(v) + platsBlock(v);
 
@@ -559,16 +517,14 @@
     if (v.updated_at) extra.push('<span class="k">آخر تحديث</span>' + esc(relTime(v.updated_at)));
     if (v.note) extra.push('<span class="k">ملاحظة</span>' + esc(v.note));
     if (v.source) extra.push('<span class="k">المصدر</span>' + esc(v.source));
-    if (extra.length){
-      html += '<details><summary>تفاصيل</summary><div class="detail">' + extra.join("") + '</div></details>';
-    }
+    if (extra.length) html += '<details><summary>تفاصيل</summary><div class="detail">' + extra.join("") + '</div></details>';
     return html + '</div>';
   }
 
   function matchFilter(v, f){
     if (f === "all") return true;
     if (f === "working") return ["script","voice","render","qa"].indexOf(v.status) > -1;
-    if (f === "rejected") return v.status === "rejected" || v.status === "archived";
+    if (f === "rejected") return v.status === "rejected";
     if (f === "scheduled") return v.status === "scheduled";
     if (f === "published") return v.status === "published";
     return true;
@@ -579,42 +535,376 @@
     var counts = {working:0, rejected:0, scheduled:0, published:0};
     vids.forEach(function(v){
       if (["script","voice","render","qa"].indexOf(v.status) > -1) counts.working++;
-      else if (v.status === "rejected" || v.status === "archived") counts.rejected++;
+      else if (v.status === "rejected") counts.rejected++;
       else if (v.status === "scheduled") counts.scheduled++;
       else if (v.status === "published") counts.published++;
     });
 
     $("videoSummary").innerHTML =
+      '<div class="stat red"><b>' + counts.scheduled + '</b><span>مجدول</span></div>' +
       '<div class="stat"><b>' + counts.working + '</b><span>قيد العمل</span></div>' +
-      '<div class="stat red"><b>' + counts.rejected + '</b><span>مرفوض</span></div>' +
-      '<div class="stat"><b>' + counts.scheduled + '</b><span>مجدول</span></div>' +
-      '<div class="stat green"><b>' + counts.published + '</b><span>منشور</span></div>';
+      '<div class="stat white"><b>' + counts.published + '</b><span>منشور</span></div>' +
+      '<div class="stat"><b>' + counts.rejected + '</b><span>مرفوض</span></div>';
 
     $("videosCount").textContent = vids.length ? vids.length + " فيديو" : "";
     $("tabNVideos").textContent = vids.length ? vids.length : "";
 
-    var filters = [
-      ["all","الكل"], ["working","قيد العمل"], ["rejected","مرفوض"],
-      ["scheduled","مجدول"], ["published","منشور"]
-    ];
+    var filters = [["all","الكل"],["working","قيد العمل"],["rejected","مرفوض"],["scheduled","مجدول"],["published","منشور"]];
     $("filters").innerHTML = filters.map(function(f){
       return '<button type="button" class="chip' + (state.filter === f[0] ? " on" : "") +
         '" data-filter="' + f[0] + '">' + f[1] + '</button>';
     }).join("");
 
-    var list = vids.filter(function(v){ return matchFilter(v, state.filter); });
-    $("videoList").innerHTML = list.length
+    var main = vids.filter(function(v){ return v.status !== "archived"; });
+    var archived = vids.filter(function(v){ return v.status === "archived"; });
+    var list = main.filter(function(v){ return matchFilter(v, state.filter); });
+
+    var html = list.length
       ? list.map(videoCard).join("")
-      : '<div class="empty">' + (vids.length ? "ما في فيديو بهذي الحالة." : "ما في بيانات فيديوهات بعد.") + '</div>';
+      : '<div class="empty">' + (main.length ? "ما في فيديو بهذي الحالة." : "ما في بيانات فيديوهات بعد.") + '</div>';
+
+    if (archived.length && state.filter === "all"){
+      var total = archived.reduce(function(a, v){ return a + (v.count || 1); }, 0);
+      html += '<details class="archivebox"><summary>أرشيف · ' + total + ' ملف (اضغط للفتح)</summary>' +
+        '<div class="archiveinner">' + archived.map(videoCard).join("") + '</div></details>';
+    }
+    $("videoList").innerHTML = html;
   }
+
+  /* ---------- 3D office ---------- */
+
+  var office = null;
+
+  function buildOffice(agents){
+    if (!window.THREE) return null;
+    var canvas = $("scene");
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:false, powerPreference:"high-performance"});
+    } catch(e){
+      $("stage").innerHTML = '<div class="nogl">جهازك ما بيدعم WebGL. القائمة تحت فيها كل الوكلاء.</div>';
+      return null;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    if ("outputEncoding" in renderer) renderer.outputEncoding = THREE.sRGBEncoding;
+
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x07070a);
+    scene.fog = new THREE.Fog(0x07070a, 34, 66);
+
+    var camera = new THREE.PerspectiveCamera(46, 1, 0.1, 160);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.40));
+    scene.add(new THREE.HemisphereLight(0xffd9dc, 0x140306, 0.30));
+    var key = new THREE.DirectionalLight(0xffffff, 0.62); key.position.set(9, 16, 12); scene.add(key);
+    var rim = new THREE.DirectionalLight(0xe01b2b, 0.35); rim.position.set(-12, 8, -10); scene.add(rim);
+
+    var MAT = {
+      desk:   new THREE.MeshStandardMaterial({color:0xe9e7e2, roughness:0.72, metalness:0.06}),
+      dark:   new THREE.MeshStandardMaterial({color:0x15151a, roughness:0.6,  metalness:0.3}),
+      metal:  new THREE.MeshStandardMaterial({color:0x2c2c34, roughness:0.4,  metalness:0.65}),
+      chair:  new THREE.MeshStandardMaterial({color:0x1b1b21, roughness:0.85}),
+      body:   new THREE.MeshStandardMaterial({color:0x24242c, roughness:0.85}),
+      skin:   new THREE.MeshStandardMaterial({color:0xc79a72, roughness:0.8}),
+      screen: new THREE.MeshStandardMaterial({color:0x0c0c10, roughness:0.3, metalness:0.5}),
+      wall:   new THREE.MeshStandardMaterial({color:0x101014, roughness:0.95}),
+      floor:  new THREE.MeshStandardMaterial({color:0x0a0a0d, roughness:0.9}),
+      redOn:  new THREE.MeshStandardMaterial({color:0xff2b3c, emissive:0xe01b2b, emissiveIntensity:1.6, roughness:0.4}),
+      redOff: new THREE.MeshStandardMaterial({color:0x2a1013, emissive:0x1a0508, emissiveIntensity:0.6, roughness:0.5})
+    };
+
+    /* room */
+    var floor = new THREE.Mesh(new THREE.PlaneGeometry(26,26), MAT.floor);
+    floor.rotation.x = -Math.PI/2; floor.position.y = 0; scene.add(floor);
+
+    var grid = new THREE.GridHelper(26, 26, 0x3a0d12, 0x16161b);
+    grid.position.y = 0.012;
+    if (grid.material){ grid.material.transparent = true; grid.material.opacity = 0.55; }
+    scene.add(grid);
+
+    function wall(w, h, d, x, y, z, ry){
+      var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), MAT.wall);
+      m.position.set(x, y, z); if (ry) m.rotation.y = ry; scene.add(m);
+      return m;
+    }
+    wall(26, 8, 0.4, 0, 4, -12.9);
+    wall(26, 8, 0.4, -12.9, 4, 0, Math.PI/2);
+
+    /* red strip along the wall tops */
+    var stripMat = new THREE.MeshStandardMaterial({color:0xff2b3c, emissive:0xe01b2b, emissiveIntensity:1.4, roughness:0.4});
+    var s1 = new THREE.Mesh(new THREE.BoxGeometry(26, 0.09, 0.12), stripMat);
+    s1.position.set(0, 7.4, -12.65); scene.add(s1);
+    var s2 = new THREE.Mesh(new THREE.BoxGeometry(26, 0.09, 0.12), stripMat);
+    s2.position.set(-12.65, 7.4, 0); s2.rotation.y = Math.PI/2; scene.add(s2);
+
+    /* sign on the back wall */
+    var signCanvas = document.createElement("canvas");
+    signCanvas.width = 1024; signCanvas.height = 256;
+    var sx = signCanvas.getContext("2d");
+    sx.clearRect(0,0,1024,256);
+    sx.fillStyle = "rgba(0,0,0,0)"; sx.fillRect(0,0,1024,256);
+    sx.fillStyle = "#f3f3f5";
+    sx.font = "700 104px -apple-system, Tahoma, Arial";
+    sx.textAlign = "center"; sx.textBaseline = "middle";
+    sx.fillText("مكتب المحتوى", 512, 108);
+    sx.fillStyle = "#e01b2b";
+    sx.fillRect(362, 190, 300, 10);
+    var signTex = new THREE.CanvasTexture(signCanvas);
+    if ("encoding" in signTex) signTex.encoding = THREE.sRGBEncoding;
+    var sign = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 1.65),
+      new THREE.MeshBasicMaterial({map:signTex, transparent:true}));
+    sign.position.set(-2.2, 5.0, -12.68); scene.add(sign);
+
+    /* glow texture for lamps */
+    var gc = document.createElement("canvas"); gc.width = gc.height = 96;
+    var gx = gc.getContext("2d");
+    var grad = gx.createRadialGradient(48,48,0,48,48,48);
+    grad.addColorStop(0,"rgba(255,90,105,1)");
+    grad.addColorStop(0.3,"rgba(224,27,43,0.55)");
+    grad.addColorStop(1,"rgba(224,27,43,0)");
+    gx.fillStyle = grad; gx.fillRect(0,0,96,96);
+    var glowTex = new THREE.CanvasTexture(gc);
+
+    function makeDesk(){
+      var g = new THREE.Group();
+      var top = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.16, 1.8), MAT.desk);
+      top.position.y = 1.05; g.add(top);
+
+      var legGeo = new THREE.BoxGeometry(0.1, 1.0, 0.1);
+      [[-1.6,-0.78],[1.6,-0.78],[-1.6,0.78],[1.6,0.78]].forEach(function(p){
+        var l = new THREE.Mesh(legGeo, MAT.metal);
+        l.position.set(p[0], 0.5, p[1]); g.add(l);
+      });
+
+      /* monitor (back to camera) */
+      var stand = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.36, 0.07), MAT.metal);
+      stand.position.set(0, 1.3, -0.28); g.add(stand);
+      var base = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.04, 0.24), MAT.metal);
+      base.position.set(0, 1.13, -0.28); g.add(base);
+      var screen = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.72, 0.06), MAT.screen);
+      screen.position.set(0, 1.78, -0.28); g.add(screen);
+      var panel = new THREE.Mesh(new THREE.PlaneGeometry(1.12, 0.6), MAT.redOff.clone());
+      panel.position.set(0, 1.78, -0.24); panel.rotation.y = Math.PI; g.add(panel);
+
+      /* keyboard */
+      var kb = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.04, 0.28), MAT.dark);
+      kb.position.set(0, 1.14, 0.24); g.add(kb);
+
+      /* chair */
+      var seat = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.1, 0.72), MAT.chair);
+      seat.position.set(0, 0.62, -1.42); g.add(seat);
+      var back = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.82, 0.1), MAT.chair);
+      back.position.set(0, 1.02, -1.74); g.add(back);
+
+      /* agent */
+      var torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.5, 4, 10), MAT.body);
+      torso.position.set(0, 1.22, -1.36); g.add(torso);
+      var head = new THREE.Mesh(new THREE.SphereGeometry(0.23, 18, 14), MAT.skin);
+      head.position.set(0, 1.72, -1.34); g.add(head);
+      var hair = new THREE.Mesh(new THREE.SphereGeometry(0.235, 16, 12, 0, Math.PI*2, 0, Math.PI*0.55), MAT.dark);
+      hair.position.set(0, 1.75, -1.36); g.add(hair);
+      var armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.42, 3, 8), MAT.body);
+      armL.position.set(-0.3, 1.12, -1.12); armL.rotation.x = -0.9; g.add(armL);
+      var armR = armL.clone(); armR.position.x = 0.3; g.add(armR);
+
+      /* lamp */
+      var rod = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.5, 0.05), MAT.metal);
+      rod.position.set(1.42, 1.85, 0.55); g.add(rod);
+      var arm = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.05), MAT.metal);
+      arm.position.set(1.2, 2.6, 0.55); g.add(arm);
+      var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.2, 18, 14), MAT.redOff.clone());
+      bulb.position.set(0.98, 2.52, 0.55); g.add(bulb);
+      var shade = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.26, 16, 1, true), MAT.metal);
+      shade.position.set(0.98, 2.72, 0.55); shade.rotation.x = Math.PI; g.add(shade);
+      var glow = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, color:0xffffff, transparent:true, opacity:0, depthWrite:false}));
+      glow.scale.set(3.0, 3.0, 1); glow.position.copy(bulb.position); g.add(glow);
+      var beam = new THREE.Mesh(new THREE.ConeGeometry(1.05, 2.3, 18, 1, true),
+        new THREE.MeshBasicMaterial({color:0xff2b3c, transparent:true, opacity:0, depthWrite:false, side:THREE.DoubleSide}));
+      beam.position.set(0.98, 1.45, 0.55); g.add(beam);
+
+      var light = new THREE.PointLight(0xff2b3c, 0, 6, 2);
+      light.position.set(0.98, 2.4, 0.55); g.add(light);
+      var pool = new THREE.Mesh(new THREE.CircleGeometry(1.9, 28),
+        new THREE.MeshBasicMaterial({color:0xe01b2b, transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending}));
+      pool.rotation.x = -Math.PI/2; pool.position.set(0, 0.02, 0.2); g.add(pool);
+
+      return {group:g, bulb:bulb, glow:glow, beam:beam, panel:panel, light:light, pool:pool};
+    }
+
+    /* layout: 3 columns x 4 rows, 10 desks */
+    var cols = [-4.8, 0, 4.8];
+    var rows = [-4.4, -1.5, 1.5, 4.4];
+    var desks = [];
+    var labelsEl = $("labels");
+    labelsEl.innerHTML = "";
+
+    agents.slice(0, 12).forEach(function(a, i){
+      var col = i % 3, row = Math.floor(i / 3);
+      var d = makeDesk();
+      d.group.position.set(cols[col], 0, rows[row]);
+      d.group.rotation.y = 0;
+      scene.add(d.group);
+      d.agent = a;
+      d.anchor = new THREE.Vector3(cols[col], 2.72 + (row % 2) * 0.28, rows[row]);
+      desks.push(d);
+
+      var el = document.createElement("div");
+      el.className = "lbl" + (a.state === "working" ? " on" : "");
+      el.setAttribute("data-id", a.id);
+      el.innerHTML = '<span class="ld"></span>' + esc(a.name);
+      el.addEventListener("click", function(){
+        var card = document.getElementById("agent-" + a.id);
+        if (card) card.scrollIntoView({behavior:"smooth", block:"center"});
+      });
+      labelsEl.appendChild(el);
+      d.label = el;
+    });
+
+    /* camera control */
+    var az = 0.55, pol = 1.0, radius = 24;
+    var azMin = 0.0, azMax = 1.3, polMin = 0.62, polMax = 1.16;
+    var azBase = az, t0 = (window.performance && performance.now()) ? performance.now() : Date.now();
+    var target = new THREE.Vector3(0, 1.35, -0.8);
+    var pointers = {};
+    var lastX = 0, lastY = 0, pinchStart = 0, radiusStart = 0, dragged = false;
+    var autoSpin = true;
+
+    function applyCamera(){
+      camera.position.set(
+        target.x + radius * Math.sin(pol) * Math.sin(az),
+        target.y + radius * Math.cos(pol),
+        target.z + radius * Math.sin(pol) * Math.cos(az)
+      );
+      camera.lookAt(target);
+    }
+
+    function onDown(e){
+      pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
+      canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+      if (Object.keys(pointers).length === 1){ lastX = e.clientX; lastY = e.clientY; dragged = false; }
+      if (Object.keys(pointers).length === 2){
+        var k = Object.keys(pointers);
+        var a = pointers[k[0]], b = pointers[k[1]];
+        pinchStart = Math.hypot(a.x-b.x, a.y-b.y); radiusStart = radius;
+      }
+    }
+    function onMove(e){
+      if (!pointers[e.pointerId]) return;
+      pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
+      var keys = Object.keys(pointers);
+      if (keys.length === 2){
+        var a = pointers[keys[0]], b = pointers[keys[1]];
+        var dist = Math.hypot(a.x-b.x, a.y-b.y);
+        if (pinchStart > 0){
+          radius = Math.max(16, Math.min(46, radiusStart * (pinchStart / Math.max(1, dist))));
+        }
+      } else {
+        var dx = e.clientX - lastX, dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+        if (Math.abs(dx) + Math.abs(dy) > 2) dragged = true;
+        az = Math.max(azMin, Math.min(azMax, az - dx * 0.006));
+        pol = Math.max(polMin, Math.min(polMax, pol - dy * 0.005));
+      }
+      if (dragged){
+        autoSpin = false;
+        $("hint").classList.add("gone");
+      }
+      applyCamera();
+      needsRender = true;
+    }
+    function onUp(e){
+      delete pointers[e.pointerId];
+      pinchStart = 0;
+    }
+
+    canvas.addEventListener("pointerdown", onDown, {passive:true});
+    canvas.addEventListener("pointermove", onMove, {passive:true});
+    canvas.addEventListener("pointerup", onUp, {passive:true});
+    canvas.addEventListener("pointercancel", onUp, {passive:true});
+    canvas.addEventListener("pointerleave", onUp, {passive:true});
+
+    function resize(){
+      var w = canvas.clientWidth || 320, h = canvas.clientHeight || 320;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      needsRender = true;
+    }
+    window.addEventListener("resize", resize);
+
+    var needsRender = true;
+    var v3 = new THREE.Vector3();
+    var frame = 0;
+
+    function tick(){
+      frame++;
+      if (autoSpin && frame % 2 === 0){
+        var now = (window.performance && performance.now()) ? performance.now() : Date.now();
+        az = Math.max(azMin, Math.min(azMax, azBase + 0.07 * Math.sin((now - t0) / 4200)));
+        applyCamera();
+        needsRender = true;
+      }
+      if (needsRender){
+        renderer.render(scene, camera);
+        needsRender = false;
+        /* labels */
+        var w = canvas.clientWidth, h = canvas.clientHeight;
+        desks.forEach(function(d){
+          v3.copy(d.anchor).project(camera);
+          if (v3.z > 1){ d.label.style.display = "none"; return; }
+          d.label.style.display = "block";
+          var x = Math.max(46, Math.min(w - 46, (v3.x * 0.5 + 0.5) * w));
+          var y = Math.max(18, Math.min(h - 34, (-v3.y * 0.5 + 0.5) * h));
+          d.label.style.transform = "translate(-50%,-50%) translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+        });
+      }
+      requestAnimationFrame(tick);
+    }
+
+    applyCamera();
+    resize();
+    requestAnimationFrame(tick);
+
+    return {
+      update: function(list){
+        var byId = {};
+        list.forEach(function(a){ byId[a.id] = a; });
+        desks.forEach(function(d){
+          var a = byId[d.agent.id] || d.agent;
+          d.agent = a;
+          var on = (a.state === "working");
+          d.bulb.material = on ? MAT.redOn : MAT.redOff;
+          d.panel.material.emissiveIntensity = on ? 1.5 : 0.25;
+          d.panel.material.color.setHex(on ? 0xff2b3c : 0x0d0d11);
+          d.glow.material.opacity = on ? 0.95 : 0;
+          d.beam.material.opacity = on ? 0.07 : 0;
+          d.pool.material.opacity = on ? 0.22 : 0;
+          d.light.intensity = on ? 2.2 : 0;
+          d.label.className = "lbl" + (on ? " on" : "");
+          d.label.innerHTML = '<span class="ld"></span>' + esc(a.name);
+        });
+        needsRender = true;
+      }
+    };
+  }
+
+  function renderOffice(){
+    var agents = (state.data && state.data.agents) || [];
+    if (!office){
+      office = buildOffice(agents);
+    } else {
+      office.update(agents);
+    }
+  }
+
+  /* ---------- views ---------- */
 
   function render(){
     freshness();
     renderAgents();
     renderVideos();
+    renderOffice();
   }
-
-  /* ---------- ui ---------- */
 
   function setView(v){
     state.view = v;
@@ -626,6 +916,7 @@
     try { history.replaceState(null, "", v === "videos" ? "#videos" : "#agents"); } catch(e){}
     window.scrollTo(0, 0);
   }
+
   document.querySelectorAll(".tab").forEach(function(b){
     b.addEventListener("click", function(){ setView(b.getAttribute("data-view")); });
   });
@@ -647,9 +938,7 @@
   window.addEventListener("hashchange", function(){
     setView(location.hash === "#videos" ? "videos" : "agents");
   });
-  setInterval(function(){
-    if (state.source === "live") load();
-  }, 60000);
+  setInterval(function(){ if (state.source === "live") load(); }, 60000);
 })();
 </script>
 </body>

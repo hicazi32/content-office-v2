@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T04:12:00+03:00",
+  "updated_at": "2026-12-19T04:13:00+03:00",
   "updated_by": "وكيل الموقع",
   "note": "كل حقل ما إله مصدر حقيقي مكتوب فيه null وبينعرض بالموقع «غير متوفر».",
   "agents": [
@@ -95,9 +95,259 @@
       "last_at": null,
       "note": "ما في مهمة جارية.",
       "icon": "🛡️"
+    },
+    {
+      "id": "site",
+      "name": "وكيل الموقع",
+      "role": "يبني مكتب الوكلاء ويحدّث بيانات الفيديوهات",
+      "state": "working",
+      "last": "إعادة بناء المكتب 3D بالأحمر والأسود",
+      "last_at": "2026-12-19T04:13:00+03:00",
+      "detail": "شغل جاري الآن على مشهد المكتب والكاميرا واللمبات.",
+      "next": "لقطات من زوايا مختلفة قبل التسليم."
     }
   ],
   "videos": [
+    {
+      "id": "ep1",
+      "title": "الحلقة 1 · الورقة والقلم",
+      "series": "حقيقي ولا كذبة؟",
+      "episode": "الحلقة 1 من 4 · v32",
+      "status": "scheduled",
+      "versions": {
+        "9:16": "https://drive.google.com/file/d/1mXyu7QYmv3nOFnxJR4HlpGKYiCtTkJLP/view",
+        "4:5": "https://drive.google.com/file/d/1Y0azoO4jVfEoXCNs8f33meC_EOYNDuq7/view"
+      },
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "scheduled",
+          "at": "2026-12-24T08:00:00+03:00"
+        },
+        {
+          "id": "youtube",
+          "state": "scheduled",
+          "at": "2026-12-24T11:00:00+03:00"
+        },
+        {
+          "id": "x",
+          "state": "scheduled",
+          "at": "2026-12-24T12:00:00+03:00"
+        },
+        {
+          "id": "threads",
+          "state": "scheduled",
+          "at": "2026-12-24T13:30:00+03:00"
+        },
+        {
+          "id": "tiktok",
+          "state": "scheduled",
+          "at": "2026-12-24T20:00:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-19T04:11:00+03:00",
+      "note": "الجدول مقفول بكلمة حسون: خميس، نفس الساعات على كل منصة. حسون لسا ما حكم على الحلقة لحالها.",
+      "source": "جدول النشر + وكيل الإنتاج"
+    },
+    {
+      "id": "ep2",
+      "title": "الحلقة 2 · كروت اللاعب",
+      "series": "حقيقي ولا كذبة؟",
+      "episode": "الحلقة 2 من 4 · v33",
+      "status": "scheduled",
+      "versions": {
+        "9:16": "https://drive.google.com/file/d/1IyfNbSBVyEVAB_FyfyRkTdltmg5_m3Ft/view",
+        "4:5": "https://drive.google.com/file/d/16Av7oHa1HBuoiAuTOmWRHzIg7ln1Oeo3/view"
+      },
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "scheduled",
+          "at": "2026-12-31T08:00:00+03:00"
+        },
+        {
+          "id": "youtube",
+          "state": "scheduled",
+          "at": "2026-12-31T11:00:00+03:00"
+        },
+        {
+          "id": "x",
+          "state": "scheduled",
+          "at": "2026-12-31T12:00:00+03:00"
+        },
+        {
+          "id": "threads",
+          "state": "scheduled",
+          "at": "2026-12-31T13:30:00+03:00"
+        },
+        {
+          "id": "tiktok",
+          "state": "scheduled",
+          "at": "2026-12-31T20:00:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-19T04:11:00+03:00",
+      "note": "الجدول مقفول بكلمة حسون: خميس، نفس الساعات على كل منصة. حسون لسا ما حكم على الحلقة لحالها.",
+      "source": "جدول النشر + وكيل الإنتاج"
+    },
+    {
+      "id": "ep3",
+      "title": "الحلقة 3 · الخلايا الحية",
+      "series": "حقيقي ولا كذبة؟",
+      "episode": "الحلقة 3 من 4 · v30",
+      "status": "scheduled",
+      "versions": {
+        "9:16": "https://drive.google.com/file/d/1ssuelX2jCtbevHkeTpu2AKdMtaE_C-vd/view",
+        "4:5": "https://drive.google.com/file/d/1A0Q4WnGb46lhhLL5tD7tWF9ifFudroWg/view"
+      },
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "scheduled",
+          "at": "2027-01-07T08:00:00+03:00"
+        },
+        {
+          "id": "youtube",
+          "state": "scheduled",
+          "at": "2027-01-07T11:00:00+03:00"
+        },
+        {
+          "id": "x",
+          "state": "scheduled",
+          "at": "2027-01-07T12:00:00+03:00"
+        },
+        {
+          "id": "threads",
+          "state": "scheduled",
+          "at": "2027-01-07T13:30:00+03:00"
+        },
+        {
+          "id": "tiktok",
+          "state": "scheduled",
+          "at": "2027-01-07T20:00:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-19T04:11:00+03:00",
+      "note": "الجدول مقفول بكلمة حسون: خميس، نفس الساعات على كل منصة. حسون لسا ما حكم على الحلقة لحالها.",
+      "source": "جدول النشر + وكيل الإنتاج"
+    },
+    {
+      "id": "ep4",
+      "title": "الحلقة 4 · النرد تحت الكوب",
+      "series": "حقيقي ولا كذبة؟",
+      "episode": "الحلقة 4 من 4 · v13",
+      "status": "scheduled",
+      "versions": {
+        "9:16": "https://drive.google.com/file/d/1XxC4GEgbF3mqhI1ikgK9KlM60f-kMb7i/view",
+        "4:5": "https://drive.google.com/file/d/1K8fBsDeTWyQ3qwfw9JLjBE8WWooA7p0e/view"
+      },
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "scheduled",
+          "at": "2027-01-14T08:00:00+03:00"
+        },
+        {
+          "id": "youtube",
+          "state": "scheduled",
+          "at": "2027-01-14T11:00:00+03:00"
+        },
+        {
+          "id": "x",
+          "state": "scheduled",
+          "at": "2027-01-14T12:00:00+03:00"
+        },
+        {
+          "id": "threads",
+          "state": "scheduled",
+          "at": "2027-01-14T13:30:00+03:00"
+        },
+        {
+          "id": "tiktok",
+          "state": "scheduled",
+          "at": "2027-01-14T20:00:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-19T04:11:00+03:00",
+      "note": "الجدول مقفول بكلمة حسون: خميس، نفس الساعات على كل منصة. حسون لسا ما حكم على الحلقة لحالها.",
+      "source": "جدول النشر + وكيل الإنتاج"
+    },
+    {
+      "id": "queue-v39",
+      "title": "الطابور اليومي · v39",
+      "series": "الطابور اليومي",
+      "episode": "v39",
+      "status": "scheduled",
+      "versions": {},
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "scheduled",
+          "at": "2026-12-22T08:00:00+03:00"
+        },
+        {
+          "id": "youtube",
+          "state": "scheduled",
+          "at": "2026-12-22T11:00:00+03:00"
+        },
+        {
+          "id": "x",
+          "state": "scheduled",
+          "at": "2026-12-22T12:00:00+03:00"
+        },
+        {
+          "id": "threads",
+          "state": "scheduled",
+          "at": "2026-12-22T13:30:00+03:00"
+        },
+        {
+          "id": "tiktok",
+          "state": "scheduled",
+          "at": "2026-12-22T20:00:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-19T04:11:00+03:00",
+      "note": "من الطابور اليومي، على نفس ساعات المنصات. روابط النسخ ما وصلت بعد.",
+      "source": "وكيل الإنتاج"
+    },
+    {
+      "id": "queue-v38",
+      "title": "الطابور اليومي · v38",
+      "series": "الطابور اليومي",
+      "episode": "v38",
+      "status": "scheduled",
+      "versions": {},
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "scheduled",
+          "at": "2026-12-23T08:00:00+03:00"
+        },
+        {
+          "id": "youtube",
+          "state": "scheduled",
+          "at": "2026-12-23T11:00:00+03:00"
+        },
+        {
+          "id": "x",
+          "state": "scheduled",
+          "at": "2026-12-23T12:00:00+03:00"
+        },
+        {
+          "id": "threads",
+          "state": "scheduled",
+          "at": "2026-12-23T13:30:00+03:00"
+        },
+        {
+          "id": "tiktok",
+          "state": "scheduled",
+          "at": "2026-12-23T20:00:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-19T04:11:00+03:00",
+      "note": "من الطابور اليومي، على نفس ساعات المنصات. روابط النسخ ما وصلت بعد.",
+      "source": "وكيل الإنتاج"
+    },
     {
       "id": "unsloth-redesign",
       "title": "Unsloth Desktop · إعادة تصميم",
@@ -242,16 +492,17 @@
       "source": "سجل النشر"
     },
     {
-      "id": "dec15-batch",
-      "title": "دفعة ١٥ كانون الأول (١٠ فيديوهات)",
-      "series": "أخبار AI",
-      "episode": "دفعة كاملة",
+      "id": "archive-dec18",
+      "title": "دفعة 18 كانون الأول",
+      "series": "أرشيف",
+      "episode": "50 ملف · v23–v73 وfof01",
       "status": "archived",
       "versions": {},
       "platforms": [],
-      "updated_at": "2026-12-16T03:17:00+03:00",
-      "note": "عرض تقديمي مش درس · حسون رفضها كلها ١٦ كانون الأول وأرشفت. ما بتنشر.",
-      "source": "سجل الإنتاج"
+      "count": 50,
+      "updated_at": "2026-12-18T23:59:00+03:00",
+      "note": "50 ملف على الدريف. حالتها غير مؤكد لأن ما في سجل نشر يثبت أيها انمنشور. ما بتنعرض بالواجهة، بس بالمجموعة المطوية.",
+      "source": "وكيل الإنتاج"
     }
   ]
 }
