@@ -225,9 +225,33 @@
   .empty{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 10px;border:1px dashed var(--line);border-radius:var(--radius)}
   footer{color:#63636b;font-size:10.5px;text-align:center;padding:16px 6px 4px;line-height:1.7}
   .hide{display:none!important}
+
+  /* agent sheet from the 3D scene */
+  .sheet{position:fixed;inset:0;z-index:80;display:none}
+  .sheet.open{display:block}
+  .sheet .bg{position:absolute;inset:0;background:rgba(4,4,6,.66)}
+  .sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:76vh;overflow-y:auto;
+    background:#0c0c10;border-top:1px solid #43131a;border-radius:20px 20px 0 0;
+    padding:10px 14px calc(18px + env(safe-area-inset-bottom));transform:translateY(16px);
+    transition:transform .22s ease;box-shadow:0 -18px 40px rgba(0,0,0,.6)}
+  .sheet.open .panel{transform:translateY(0)}
+  .sheet .grab{width:46px;height:4px;border-radius:3px;background:#3a3a42;margin:2px auto 12px}
+  .sheet .x{position:absolute;top:8px;left:10px;width:34px;height:34px;border-radius:50%;
+    background:#1b1b21;color:#e8e8ee;border:1px solid #33333b;font-size:18px;line-height:1}
+  .sheet .card{margin:0;border:1px solid #2a2a32;background:#101014}
+  .sheet .card details{margin-top:8px}
 </style>
 </head>
 <body>
+<div class="sheet" id="sheet">
+  <div class="bg" id="sheetBg"></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <button class="x" id="sheetX" aria-label="إغلاق">×</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
 
 <header class="top">
   <div class="topinner">
@@ -590,14 +614,14 @@
 
     var scene = new THREE.Scene();
     scene.background = new THREE.Color(0x07070a);
-    scene.fog = new THREE.Fog(0x07070a, 34, 66);
+    scene.fog = new THREE.Fog(0x07070a, 52, 96);
 
     var camera = new THREE.PerspectiveCamera(46, 1, 0.1, 160);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.40));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
     scene.add(new THREE.HemisphereLight(0xffd9dc, 0x140306, 0.30));
-    var key = new THREE.DirectionalLight(0xffffff, 0.62); key.position.set(9, 16, 12); scene.add(key);
-    var rim = new THREE.DirectionalLight(0xe01b2b, 0.35); rim.position.set(-12, 8, -10); scene.add(rim);
+    var key = new THREE.DirectionalLight(0xffffff, 0.95); key.position.set(9, 16, 12); scene.add(key);
+    var rim = new THREE.DirectionalLight(0xe01b2b, 0.45); rim.position.set(-12, 8, -10); scene.add(rim);
 
     var MAT = {
       desk:   new THREE.MeshStandardMaterial({color:0xe9e7e2, roughness:0.72, metalness:0.06}),
@@ -612,7 +636,19 @@
       shade:  new THREE.MeshBasicMaterial({color:0x26262d, side:THREE.DoubleSide}),
       bulbOff:new THREE.MeshStandardMaterial({color:0x4a4a52, emissive:0x000000, roughness:0.55, metalness:0.2}),
       redOn:  new THREE.MeshStandardMaterial({color:0xff2b3c, emissive:0xe01b2b, emissiveIntensity:1.6, roughness:0.4}),
-      redOff: new THREE.MeshStandardMaterial({color:0x2a1013, emissive:0x1a0508, emissiveIntensity:0.6, roughness:0.5})
+      redOff: new THREE.MeshStandardMaterial({color:0x2a1013, emissive:0x1a0508, emissiveIntensity:0.6, roughness:0.5}),
+      wood:   new THREE.MeshStandardMaterial({color:0x3a2a22, roughness:0.85}),
+      paper:  new THREE.MeshStandardMaterial({color:0xd8d4c8, roughness:0.9}),
+      cup:    new THREE.MeshStandardMaterial({color:0xf0eef0, roughness:0.55}),
+      pot:    new THREE.MeshStandardMaterial({color:0x241a18, roughness:0.9}),
+      leaf:   new THREE.MeshStandardMaterial({color:0x2c4a32, roughness:0.85}),
+      rugA:   new THREE.MeshStandardMaterial({color:0x1b0b0e, roughness:0.98}),
+      rugB:   new THREE.MeshStandardMaterial({color:0x250e12, roughness:0.98}),
+      shelf:  new THREE.MeshStandardMaterial({color:0x2a2a31, roughness:0.7, metalness:0.3}),
+      board:  new THREE.MeshStandardMaterial({color:0xd9d7d2, roughness:0.6}),
+      book1:  new THREE.MeshStandardMaterial({color:0x8c1a24, roughness:0.8}),
+      book2:  new THREE.MeshStandardMaterial({color:0x3a3a44, roughness:0.8}),
+      book3:  new THREE.MeshStandardMaterial({color:0x6b6b74, roughness:0.8})
     };
 
     /* room */
@@ -657,6 +693,76 @@
       new THREE.MeshBasicMaterial({map:signTex, transparent:true}));
     sign.position.set(-2.2, 5.0, -12.68); scene.add(sign);
 
+    /* rug under the desks */
+    var rug = new THREE.Mesh(new THREE.PlaneGeometry(17.5, 14), MAT.rugA);
+    rug.rotation.x = -Math.PI/2; rug.position.set(0, 0.016, 0); scene.add(rug);
+    var rugIn = new THREE.Mesh(new THREE.PlaneGeometry(15.2, 11.8), MAT.rugB);
+    rugIn.rotation.x = -Math.PI/2; rugIn.position.set(0, 0.02, 0); scene.add(rugIn);
+
+    /* skirting boards */
+    var skirt1 = new THREE.Mesh(new THREE.BoxGeometry(26, 0.3, 0.1), MAT.shelf);
+    skirt1.position.set(0, 0.15, -12.66); scene.add(skirt1);
+    var skirt2 = new THREE.Mesh(new THREE.BoxGeometry(26, 0.3, 0.1), MAT.shelf);
+    skirt2.position.set(-12.66, 0.15, 0); skirt2.rotation.y = Math.PI/2; scene.add(skirt2);
+
+    /* ceiling light panels + one soft light for depth */
+    var ceilMat = new THREE.MeshBasicMaterial({color:0xf4eef0});
+    [-7, 0, 7].forEach(function(z){
+      var pnl = new THREE.Mesh(new THREE.BoxGeometry(9, 0.12, 1.5), ceilMat);
+      pnl.position.set(-1.5, 7.55, z); scene.add(pnl);
+      var halo = new THREE.Mesh(new THREE.PlaneGeometry(10.5, 3),
+        new THREE.MeshBasicMaterial({color:0xffe6e9, transparent:true, opacity:0.06, depthWrite:false}));
+      halo.rotation.x = Math.PI/2; halo.position.set(-1.5, 7.42, z); scene.add(halo);
+    });
+    var ceilLight = new THREE.PointLight(0xfff2f4, 0.5, 30, 2);
+    ceilLight.position.set(-1, 7, 0); scene.add(ceilLight);
+
+    /* shelves with books on the back wall */
+    function shelfRow(y, x0, w){
+      var sh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, 0.55), MAT.shelf);
+      sh.position.set(x0, y, -12.55); scene.add(sh);
+      var n = Math.floor(w / 0.46), mats = [MAT.book1, MAT.book2, MAT.book3];
+      for (var bi = 0; bi < n; bi++){
+        var bh = 0.34 + (bi % 3) * 0.06;
+        var bk = new THREE.Mesh(new THREE.BoxGeometry(0.3, bh, 0.36), mats[bi % 3]);
+        bk.position.set(x0 - w/2 + 0.3 + bi * 0.46, y + 0.07 + bh/2, -12.55);
+        scene.add(bk);
+      }
+    }
+    shelfRow(3.1, 5.5, 6.4);
+    shelfRow(4.1, 5.5, 6.4);
+    shelfRow(3.1, 10.4, 3.0);
+
+    /* whiteboard on the left wall */
+    var bframe = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.9, 4.9), MAT.shelf);
+    bframe.position.set(-12.6, 3.3, 4.5); scene.add(bframe);
+    var board = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.7, 4.7), MAT.board);
+    board.position.set(-12.52, 3.3, 4.5); scene.add(board);
+    for (var li = 0; li < 4; li++){
+      var line = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.08, 3.4 - li*0.3),
+        new THREE.MeshBasicMaterial({color: li === 0 ? 0xd81324 : 0x9a9aa2}));
+      line.position.set(-12.48, 3.9 - li*0.45, 4.5 - (li%2)*0.2); scene.add(line);
+    }
+
+    /* plants in the corners */
+    function plant(x, z, scale){
+      var pg = new THREE.Group();
+      var pt = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.34, 0.8, 14), MAT.pot);
+      pt.position.y = 0.4; pg.add(pt);
+      var stem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 1.5, 8), MAT.wood);
+      stem.position.y = 1.5; pg.add(stem);
+      [[0,2.35,0,0.75],[0.42,1.95,0.2,0.5],[-0.4,2.0,-0.22,0.48],[0.1,2.6,-0.3,0.42]].forEach(function(p){
+        var lf = new THREE.Mesh(new THREE.SphereGeometry(p[3], 10, 8), MAT.leaf);
+        lf.scale.set(1, 0.72, 1);
+        lf.position.set(p[0], p[1], p[2]); pg.add(lf);
+      });
+      pg.position.set(x, 0, z); pg.scale.setScalar(scale || 1); scene.add(pg);
+    }
+    plant(-11.4, -11.2, 1.15);
+    plant(11.3, -11.3, 1.0);
+    plant(-11.5, 11.0, 1.25);
+    plant(11.4, 11.2, 0.9);
+
     /* glow texture for lamps */
     var gc = document.createElement("canvas"); gc.width = gc.height = 96;
     var gx = gc.getContext("2d");
@@ -677,9 +783,11 @@
         var l = new THREE.Mesh(legGeo, MAT.metal);
         l.position.set(p[0], 0.5, p[1]); g.add(l);
       });
+      var mod = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.5, 0.06), MAT.dark);
+      mod.position.set(0, 0.78, 0.72); g.add(mod);
 
-      /* monitor (back to camera) */
-      var stand = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.36, 0.07), MAT.metal);
+      /* monitor */
+      var stand = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.34, 0.07), MAT.metal);
       stand.position.set(0, 1.3, -0.28); g.add(stand);
       var base = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.04, 0.24), MAT.metal);
       base.position.set(0, 1.13, -0.28); g.add(base);
@@ -688,26 +796,74 @@
       var panel = new THREE.Mesh(new THREE.PlaneGeometry(1.12, 0.6), MAT.redOff.clone());
       panel.position.set(0, 1.78, -0.24); panel.rotation.y = Math.PI; g.add(panel);
 
-      /* keyboard */
+      /* keyboard + mouse, person's side of the screen */
       var kb = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.04, 0.28), MAT.dark);
-      kb.position.set(0, 1.14, 0.24); g.add(kb);
+      kb.position.set(0, 1.14, -0.84); g.add(kb);
+      var mouse = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), MAT.dark);
+      mouse.scale.set(1, 0.55, 1.4); mouse.position.set(0.62, 1.15, -0.84); g.add(mouse);
+
+      /* papers, cup, pens, desk plant */
+      var p1 = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.02, 0.32), MAT.paper);
+      p1.position.set(-1.05, 1.15, -0.66); p1.rotation.y = 0.18; g.add(p1);
+      var p2 = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.02, 0.32), MAT.paper);
+      p2.position.set(-1.02, 1.17, -0.62); p2.rotation.y = -0.1; g.add(p2);
+      var cup = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.085, 0.22, 14), MAT.cup);
+      cup.position.set(-1.36, 1.24, -0.18); g.add(cup);
+      var pot = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.16, 12), MAT.dark);
+      pot.position.set(1.3, 1.21, -0.6); g.add(pot);
+      for (var pi = 0; pi < 3; pi++){
+        var pen = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.3, 6), MAT.metal);
+        pen.position.set(1.3 + (pi-1)*0.03, 1.36, -0.6 + (pi-1)*0.02);
+        pen.rotation.z = (pi-1)*0.12; g.add(pen);
+      }
+      var dpot = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.09, 0.16, 12), MAT.pot);
+      dpot.position.set(1.42, 1.21, 0.5); g.add(dpot);
+      var dleaf = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), MAT.leaf);
+      dleaf.scale.set(1, 0.85, 1); dleaf.position.set(1.42, 1.4, 0.5); g.add(dleaf);
 
       /* chair */
-      var seat = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.1, 0.72), MAT.chair);
-      seat.position.set(0, 0.62, -1.42); g.add(seat);
-      var back = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.82, 0.1), MAT.chair);
-      back.position.set(0, 1.02, -1.74); g.add(back);
+      var cbase = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.05, 16), MAT.dark);
+      cbase.position.set(0, 0.09, -1.42); g.add(cbase);
+      for (var ci = 0; ci < 5; ci++){
+        var ang = ci * Math.PI * 2 / 5;
+        var spoke = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.05, 0.08), MAT.dark);
+        spoke.position.set(Math.cos(ang)*0.28, 0.09, -1.42 + Math.sin(ang)*0.28);
+        spoke.rotation.y = -ang; g.add(spoke);
+      }
+      var col = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.42, 10), MAT.metal);
+      col.position.set(0, 0.33, -1.42); g.add(col);
+      var seat = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.12, 0.74), MAT.chair);
+      seat.position.set(0, 0.6, -1.42); g.add(seat);
+      var back = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.86, 0.11), MAT.chair);
+      back.position.set(0, 1.02, -1.78); back.rotation.x = 0.08; g.add(back);
+      [-0.44, 0.44].forEach(function(x){
+        var ar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.52), MAT.dark);
+        ar.position.set(x, 0.84, -1.4); g.add(ar);
+      });
 
-      /* agent */
-      var torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.5, 4, 10), MAT.body);
-      torso.position.set(0, 1.22, -1.36); g.add(torso);
-      var head = new THREE.Mesh(new THREE.SphereGeometry(0.23, 18, 14), MAT.skin);
-      head.position.set(0, 1.72, -1.34); g.add(head);
-      var hair = new THREE.Mesh(new THREE.SphereGeometry(0.235, 16, 12, 0, Math.PI*2, 0, Math.PI*0.55), MAT.dark);
-      hair.position.set(0, 1.75, -1.36); g.add(hair);
-      var armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.42, 3, 8), MAT.body);
-      armL.position.set(-0.3, 1.12, -1.12); armL.rotation.x = -0.9; g.add(armL);
-      var armR = armL.clone(); armR.position.x = 0.3; g.add(armR);
+      /* agent, seated facing the screen */
+      var hips = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.22, 0.34), MAT.body);
+      hips.position.set(0, 0.76, -1.44); g.add(hips);
+      [-0.13, 0.13].forEach(function(x){
+        var thigh = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.17, 0.52), MAT.body);
+        thigh.position.set(x, 0.74, -1.2); g.add(thigh);
+        var shin = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.56, 0.17), MAT.body);
+        shin.position.set(x, 0.42, -0.98); g.add(shin);
+        var foot = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, 0.26), MAT.dark);
+        foot.position.set(x, 0.09, -0.9); g.add(foot);
+      });
+      var torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.23, 0.42, 4, 10), MAT.body);
+      torso.position.set(0, 1.12, -1.46); g.add(torso);
+      var head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 18, 14), MAT.skin);
+      head.position.set(0, 1.56, -1.44); g.add(head);
+      var hair = new THREE.Mesh(new THREE.SphereGeometry(0.215, 16, 12, 0, Math.PI*2, 0, Math.PI*0.58), MAT.dark);
+      hair.position.set(0, 1.58, -1.46); g.add(hair);
+      [-0.27, 0.27].forEach(function(x){
+        var arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.44, 3, 8), MAT.body);
+        arm.position.set(x, 1.05, -1.22); arm.rotation.x = -0.75; g.add(arm);
+        var hand = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), MAT.skin);
+        hand.position.set(x*0.9, 0.92, -0.98); g.add(hand);
+      });
 
       /* lamp: base on the desk, slim pole, arm, cone shade pointing down at the desk */
       var lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.19, 0.06, 16), MAT.metal);
@@ -750,6 +906,7 @@
       d.group.rotation.y = 0;
       scene.add(d.group);
       d.agent = a;
+      d.group.userData.agentId = a.id;
       d.anchor = new THREE.Vector3(cols[col], 2.72 + (row % 2) * 0.28, rows[row]);
       desks.push(d);
 
@@ -817,9 +974,25 @@
       applyCamera();
       needsRender = true;
     }
+    var ray = new THREE.Raycaster();
+    function tryPick(clientX, clientY){
+      var rect = canvas.getBoundingClientRect();
+      var nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+      var ny = -((clientY - rect.top) / rect.height) * 2 + 1;
+      ray.setFromCamera({x:nx, y:ny}, camera);
+      var hits = ray.intersectObjects(desks.map(function(d){ return d.group; }), true);
+      if (!hits.length) return;
+      var o = hits[0].object;
+      while (o && !(o.userData && o.userData.agentId)) o = o.parent;
+      if (o && o.userData.agentId) document.dispatchEvent(new CustomEvent("openagent", {detail:o.userData.agentId}));
+    }
+
     function onUp(e){
+      var tap = (!dragged && Object.keys(pointers).length === 1);
+      var x = e.clientX, y = e.clientY;
       delete pointers[e.pointerId];
       pinchStart = 0;
+      if (tap) tryPick(x, y);
     }
 
     canvas.addEventListener("pointerdown", onDown, {passive:true});
@@ -936,6 +1109,25 @@
     $("freshText").textContent = "جارٍ التحديث…";
     load();
   });
+
+  /* ---------- sheet ---------- */
+  function openAgentSheet(id){
+    var agents = (state.data && state.data.agents) || [];
+    var a = null;
+    for (var i = 0; i < agents.length; i++) if (agents[i].id === id) a = agents[i];
+    if (!a) return;
+    $("sheetBody").innerHTML = agentCard(a);
+    $("sheet").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeAgentSheet(){
+    $("sheet").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  document.addEventListener("openagent", function(e){ openAgentSheet(e.detail); });
+  $("sheetBg").addEventListener("click", closeAgentSheet);
+  $("sheetX").addEventListener("click", closeAgentSheet);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeAgentSheet(); });
 
   load();
   if (location.hash === "#videos") setView("videos");
