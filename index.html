@@ -624,7 +624,7 @@
     var rim = new THREE.DirectionalLight(0xe01b2b, 0.45); rim.position.set(-12, 8, -10); scene.add(rim);
 
     var MAT = {
-      desk:   new THREE.MeshStandardMaterial({color:0xe9e7e2, roughness:0.72, metalness:0.06}),
+      desk:   new THREE.MeshStandardMaterial({color:0xdedbd4, roughness:0.72, metalness:0.06}),
       dark:   new THREE.MeshStandardMaterial({color:0x15151a, roughness:0.6,  metalness:0.3}),
       metal:  new THREE.MeshStandardMaterial({color:0x2c2c34, roughness:0.4,  metalness:0.65}),
       chair:  new THREE.MeshStandardMaterial({color:0x1b1b21, roughness:0.85}),
@@ -845,6 +845,17 @@
         var ar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.52), MAT.dark);
         ar.position.set(x, 0.84, -1.4); g.add(ar);
       });
+
+      /* soft contact shadow so the desk sits on the floor */
+      var shCanvas = document.createElement("canvas"); shCanvas.width = shCanvas.height = 64;
+      var shx = shCanvas.getContext("2d");
+      var shg = shx.createRadialGradient(32,32,0,32,32,32);
+      shg.addColorStop(0,"rgba(0,0,0,0.55)"); shg.addColorStop(0.65,"rgba(0,0,0,0.22)"); shg.addColorStop(1,"rgba(0,0,0,0)");
+      shx.fillStyle = shg; shx.fillRect(0,0,64,64);
+      var shTex = new THREE.CanvasTexture(shCanvas);
+      var shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 3.2),
+        new THREE.MeshBasicMaterial({map:shTex, transparent:true, depthWrite:false, opacity:0.85}));
+      shadow.rotation.x = -Math.PI/2; shadow.position.set(0, 0.028, -0.7); g.add(shadow);
 
       /* agent, seated facing the screen */
       var hips = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.22, 0.34), MAT.body);
