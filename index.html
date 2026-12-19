@@ -946,6 +946,7 @@
     var target = new THREE.Vector3(0, 1.5, -0.6);
     var pointers = {};
     var lastX = 0, lastY = 0, pinchStart = 0, radiusStart = 0, dragged = false;
+    var downX = 0, downY = 0, pinched = false;
     var autoSpin = true;
 
     function applyCamera(){
@@ -960,11 +961,11 @@
     function onDown(e){
       pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
       canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
-      if (Object.keys(pointers).length === 1){ lastX = e.clientX; lastY = e.clientY; dragged = false; }
+      if (Object.keys(pointers).length === 1){ lastX = e.clientX; lastY = e.clientY; dragged = false; downX = e.clientX; downY = e.clientY; pinched = false; }
       if (Object.keys(pointers).length === 2){
         var k = Object.keys(pointers);
         var a = pointers[k[0]], b = pointers[k[1]];
-        pinchStart = Math.hypot(a.x-b.x, a.y-b.y); radiusStart = radius; dragged = true;
+        pinchStart = Math.hypot(a.x-b.x, a.y-b.y); radiusStart = radius; dragged = true; pinched = true;
       }
     }
     function onMove(e){
@@ -1006,7 +1007,8 @@
     }
 
     function onUp(e){
-      var tap = (!dragged && Object.keys(pointers).length === 1);
+      var tap = (!pinched && Object.keys(pointers).length === 1 &&
+        Math.hypot(e.clientX - downX, e.clientY - downY) < 9);
       var x = e.clientX, y = e.clientY;
       delete pointers[e.pointerId];
       pinchStart = 0;
