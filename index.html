@@ -1,5 +1,5 @@
+<!-- build 2026-12-20T10:05Z review-fixes -->
 <!doctype html>
-<!-- build 2026-12-20T08:15Z bottom-bar -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- build 2026-12-20T06:13Z aisle-labels -->
@@ -39,7 +39,6 @@
   header.top{
     position:sticky;top:0;z-index:30;
     background:rgba(7,7,10,.92);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-bottom:1px solid rgba(224,27,43,.35);
   }
   .topinner{max-width:720px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
@@ -80,7 +79,7 @@
 
   /* ===== 3D stage ===== */
   .stage{
-    position:relative;margin-inline:calc(50% - 50vw);width:100vw;border-radius:0;overflow:hidden;
+    position:relative;margin-inline:calc(50% - var(--vw,100vw)/2);width:var(--vw,100vw);border-radius:0;overflow:hidden;
     height:calc(100dvh - 118px + var(--barH));min-height:480px;
     background:#07070a;border:0;
     box-shadow:inset 0 0 80px rgba(224,27,43,.08);
@@ -111,6 +110,8 @@
     transition:opacity .5s;pointer-events:none;
   }
   .hint.gone{opacity:0}
+  .agentlist{margin:14px 0 0;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:10px 14px;background:rgba(255,255,255,.02)}
+  .agentlist summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:4px 0}
   .stage .nogl{
     position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--muted);
   }
@@ -222,7 +223,6 @@
     padding:7px 14px calc(7px + var(--safe-b));
     background:linear-gradient(to top,rgba(7,7,10,.96) 44%,rgba(7,7,10,.52) 100%);
     border-top:0;
-    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   }
   .tabsinner{max-width:720px;margin:0 auto;display:flex;gap:8px}
   .tab{
@@ -287,6 +287,7 @@
       <div class="labels" id="labels"></div>
       <div class="hint" id="hint">اسحب بإصبعك للف المكتب</div>
     </div>
+    <details class="agentlist hide" id="agentListBox"><summary>قائمة الوكلاء</summary><div id="agentList"></div></details>
 
   </section>
 
@@ -311,8 +312,8 @@
   </div>
 </nav>
 
-<script src="three.min.js"></script>
-<script src="office.js"></script>
+<script src="three.min.js?v=2026-12-20T10:05Z"></script>
+<script src="office.js?v=2026-12-20T10:05Z"></script>
 <script>
 (function(){
   "use strict";
@@ -375,8 +376,11 @@
       .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   }
   function safeUrl(u){
-    try { var x = new URL(String(u), location.href); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch(e){ return ""; }
+    if (typeof u !== "string" || !u.trim()) return "";
+    try { var x = new URL(u.trim(), location.href); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch(e){ return ""; }
   }
+  /* one row that is null or not an object must not take the whole page down */
+  function list(x){ return Array.isArray(x) ? x.filter(function(i){ return i && typeof i === "object"; }) : []; }
   function pad(n){ return n < 10 ? "0" + n : "" + n; }
   function fmtDateTime(iso){
     var d = new Date(iso);
@@ -504,7 +508,7 @@
   }
 
   function renderAgents(){
-    var agents = (state.data && Array.isArray(state.data.agents)) ? state.data.agents.filter(Boolean) : [];
+    var agents = list(state.data && state.data.agents);
     var counts = {working:0, idle:0, stopped:0, unknown:0};
     agents.forEach(function(a){ counts[a.state] = (counts[a.state] || 0) + 1; });
 
@@ -551,7 +555,7 @@
   }
 
   function platsBlock(v){
-    var pl = Array.isArray(v.platforms) ? v.platforms.filter(Boolean) : [];
+    var pl = list(v.platforms);
     if (!pl.length) return "";
     var out = '<div class="plats">';
     pl.forEach(function(p){
@@ -600,7 +604,7 @@
   }
 
   function renderVideos(){
-    var vids = (state.data && Array.isArray(state.data.videos)) ? state.data.videos.filter(Boolean) : [];
+    var vids = list(state.data && state.data.videos);
     var counts = {working:0, rejected:0, scheduled:0, published:0};
     vids.forEach(function(v){
       if (["script","voice","render","qa"].indexOf(v.status) > -1) counts.working++;
@@ -643,7 +647,7 @@
   /* ---------- 3D office (office.js) ---------- */
   var office = null, noGL = false;
   function renderOffice(){
-    var agents = (state.data && Array.isArray(state.data.agents)) ? state.data.agents.filter(Boolean) : [];
+    var agents = list(state.data && state.data.agents);
     if (!window.Office3 || noGL) return;
     var sig = JSON.stringify(agents.map(function(a){ return (a && a.id) || ""; }));
     if (office && office.sig !== sig){
@@ -654,8 +658,16 @@
     }
     if (!office){
       if (!agents.length) return;
-      office = window.Office3.build({canvas:$("scene"), labels:$("labels"), agents:agents, hint:$("hint")});
-      if (!office){ noGL = true; $("stage").innerHTML = '<div class="nogl">جهازك ما بيدعم WebGL. القائمة تحت فيها كل الوكلاء.</div>'; return; }
+      try { office = window.Office3.build({canvas:$("scene"), labels:$("labels"), agents:agents, hint:$("hint")}); }
+      catch(e){ console.error("office build", e); office = null; }
+      if (!office){
+        noGL = true;
+        $("stage").innerHTML = '<div class="nogl">جهازك ما بيدعم WebGL. القائمة تحت فيها كل الوكلاء.</div>';
+        var box = $("agentListBox");
+        if (box){ box.classList.remove("hide"); box.open = true; }
+        try { renderAgents(); } catch(e){}
+        return;
+      }
       office.sig = sig;
     } else office.update(agents);
   }
@@ -667,6 +679,8 @@
     var nav = document.querySelector("nav.tabs");
     var bh = nav ? Math.round(nav.getBoundingClientRect().height) : 0;
     document.documentElement.style.setProperty("--barH", bh + "px");
+    /* viewport width without the scrollbar: 100vw overflows by its width on desktop */
+    document.documentElement.style.setProperty("--vw", document.documentElement.clientWidth + "px");
   }
   window.addEventListener("resize", function(){
     syncBarSpace();
@@ -678,9 +692,9 @@
 
   function render(){
     freshness();
-    renderAgents();
-    renderVideos();
-    renderOffice();
+    try { renderAgents(); } catch(e){ console.error("agents", e); }
+    try { renderVideos(); } catch(e){ console.error("videos", e); }
+    try { renderOffice(); } catch(e){ console.error("office", e); }
   }
 
   function setView(v){
@@ -691,6 +705,7 @@
       b.classList.toggle("on", b.getAttribute("data-view") === v);
     });
     try { history.replaceState(null, "", v === "videos" ? "#videos" : "#agents"); } catch(e){}
+    if (office && office.resize) office.resize();
     window.scrollTo(0, 0);
   }
 
@@ -712,7 +727,7 @@
 
   /* ---------- sheet ---------- */
   function openAgentSheet(id){
-    var agents = (state.data && state.data.agents) || [];
+    var agents = list(state.data && state.data.agents);
     var a = null;
     for (var i = 0; i < agents.length; i++) if (agents[i].id === id) a = agents[i];
     if (!a) return;

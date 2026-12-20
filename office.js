@@ -1,4 +1,4 @@
-/* build 2026-12-20T08:20Z screen-mipmaps */
+/* build 2026-12-20T10:05Z review-fixes */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -438,6 +438,7 @@
       box(w, 0.018, 0.045, dark, cx, topY + 0.2 - 0.008, -dD/2 + 0.203);
       var cvs = document.createElement("canvas"); cvs.width = 256; cvs.height = 160;
       var tex = new T.CanvasTexture(cvs);
+      srgb(tex);
       tex.generateMipmaps = TEX_MIP;
       tex.minFilter = TEX_MIP ? T.LinearMipmapLinearFilter : T.LinearFilter;
       tex.magFilter = T.LinearFilter;
@@ -796,18 +797,22 @@
     scene.fog = new T.Fog(0x07070b, 26, 60);
     var camera = new T.PerspectiveCamera(44, 1, 0.1, 160);
 
-    try {
-      var ec = document.createElement("canvas"); ec.width = 64; ec.height = 32;
-      var ex = ec.getContext("2d");
-      var gr = ex.createLinearGradient(0,0,0,32);
-      gr.addColorStop(0,"#14171e"); gr.addColorStop(0.55,"#0c0c11"); gr.addColorStop(1,"#1c080c");
-      ex.fillStyle = gr; ex.fillRect(0,0,64,32);
-      var envTex = new T.CanvasTexture(ec);
-      envTex.mapping = T.EquirectangularReflectionMapping;
-      var pmrem = new T.PMREMGenerator(renderer);
-      scene.environment = pmrem.fromEquirectangular(envTex).texture;
-      envTex.dispose(); pmrem.dispose();
-    } catch(e){}
+    /* GPU-only render target: three cannot re-upload it after a context loss, so it is rebuilt */
+    function makeEnv(){
+      try {
+        var ec = document.createElement("canvas"); ec.width = 64; ec.height = 32;
+        var ex = ec.getContext("2d");
+        var gr = ex.createLinearGradient(0,0,0,32);
+        gr.addColorStop(0,"#14171e"); gr.addColorStop(0.55,"#0c0c11"); gr.addColorStop(1,"#1c080c");
+        ex.fillStyle = gr; ex.fillRect(0,0,64,32);
+        var envTex = new T.CanvasTexture(ec);
+        envTex.mapping = T.EquirectangularReflectionMapping;
+        var pmrem = new T.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromEquirectangular(envTex).texture;
+        envTex.dispose(); pmrem.dispose();
+      } catch(e){}
+    }
+    makeEnv();
 
     scene.add(new T.HemisphereLight(0x6d7f9c, 0x0b0507, 0.34));
     scene.add(new T.AmbientLight(0xffffff, 0.07));
@@ -932,10 +937,12 @@
     scene.add(dust);
 
     var narrow = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
-    /* phone framing: pulled back far enough to hold the wall sign and both desk rows */
-    var PHONE = { r: 11.5, pol: 0.83, az: 0.25, fov: 72, ty: 0.7, tz: -0.6 };
+    /* phone framing: pulled back far enough to hold the wall sign and both desk rows.
+       pol 0.92 is the polar angle the phone view actually settled at before this pass (it used to
+       start at 0.83 and drift up to the 0.92 clamp), so the shipped framing is kept and the drift is gone. */
+    var PHONE = { r: 11.5, pol: 0.92, az: 0.25, fov: 72, ty: 0.7, tz: -0.6 };
     var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.14, radius = narrow ? PHONE.r : 12.4;
-    var azMin = -0.6, azMax = 1.3, polMin = 0.92, polMax = 1.2, rMin = 6, rMax = 19;
+    var azMin = -0.6, azMax = 1.3, polMin = Math.min(0.92, PHONE.pol), polMax = 1.2, rMin = 6, rMax = 19;
     var azT = az, polT = pol, rT = radius, rHome = radius;
     var target = new T.Vector3(0, narrow ? PHONE.ty : 1.45, narrow ? PHONE.tz : 0.1), tgtT = target.clone();
     var autoSpin = true;
@@ -1003,13 +1010,26 @@
     }
     canvas.addEventListener("pointercancel", onCancel, {passive:true});
     function onCtxLost(e){ e.preventDefault(); running = false; }
-    function onCtxRestored(){ if (disposed) return; running = true; needsRender = true; rafId = requestAnimationFrame(tick); }
+    function onCtxRestored(){ if (disposed) return; makeEnv(); renderer.shadowMap.needsUpdate = true; running = true; needsRender = true; rafId = requestAnimationFrame(tick); }
     canvas.addEventListener("webglcontextlost", onCtxLost, false);
     canvas.addEventListener("webglcontextrestored", onCtxRestored, false);
 
-    function resize(){
+    var lastW = 0, lastH = 0, lastNav = -1;
+    function resize(force){
       var w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
+      /* the framing also depends on the tab bar height, which can change without the canvas resizing */
+      var navEl = document.querySelector("nav.tabs");
+      var navH = navEl ? Math.round(navEl.getBoundingClientRect().height || 0) : 0;
+      if (!force && w === lastW && h === lastH && navH === lastNav) return;
+      lastW = w; lastH = h; lastNav = navH;
+      /* rotation can flip the device class: reseed the framing from the matching preset */
+      var nn = (w / h) < 0.85;
+      if (nn !== narrow){
+        narrow = nn;
+        azT = narrow ? PHONE.az : 0.40; polT = narrow ? PHONE.pol : 1.14; rT = narrow ? PHONE.r : 12.4;
+        tgtT.set(0, narrow ? PHONE.ty : 1.45, narrow ? PHONE.tz : 0.1);
+      }
       /* device class and pixel ratio can change on rotation or when a window is resized */
       var smallNow = Math.min(w, h) < 560;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, smallNow ? 1.0 : 1.5));
@@ -1044,6 +1064,12 @@
     }
     window.addEventListener("resize", resize);
     if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
+    /* fires when a hidden stage becomes visible and on rotation, which window resize misses */
+    var ro = null;
+    if (window.ResizeObserver){
+      ro = new ResizeObserver(function(){ resize(); });
+      ro.observe(canvas);
+    }
 
     /* small props stop casting shadows: fewer shadow-pass draws on phones */
     scene.traverse(function(o){
@@ -1166,13 +1192,13 @@
         var sd = desks[screenIdx];
         if (sd.on && sd.screens) for (var si = 0; si < sd.screens.length; si++) paintScreen(sd.screens[si].userData.screen, sd.agent, sd.on, t);
       }
-      if (labelTick % 60 === 0) renderer.shadowMap.needsUpdate = true;
+      if (labelTick % 180 === 0) renderer.shadowMap.needsUpdate = true;
       labelTick++;
       renderer.render(scene, camera);
       needsRender = false;
       if (labelTick % 2 === 0) drawLabels();
       if (!degraded && frameSamples > 90 && frameSum/frameSamples > 42){
-        degraded = true; renderer.shadowMap.enabled = false; renderer.setPixelRatio(1); resize();
+        degraded = true; renderer.shadowMap.enabled = false; renderer.setPixelRatio(1); resize(true);
       }
     }
 
@@ -1213,14 +1239,18 @@
           spots[s].position.set(wp.x, dd.topY + 1.8, wp.z);
           spots[s].target.position.set(wp.x, dd.topY, wp.z);
           spots[s].target.updateMatrixWorld();
-          spots[s].intensity = 2.2;
-        } else spots[s].intensity = 0;
+          spots[s].intensity = 2.2; spots[s].visible = true;
+        } else { spots[s].intensity = 0; spots[s].visible = false; }
       }
       renderer.shadowMap.needsUpdate = true;
       needsRender = true;
     }
 
-    applyCamera(); resize(); applyStates(opt.agents || []);
+    applyCamera(); resize();
+    /* compile the spot-lit shader once at build, so a desk starting work never hitches */
+    for (var ws = 0; ws < spots.length; ws++) spots[ws].visible = true;
+    try { renderer.compile(scene, camera); } catch(e){}
+    applyStates(opt.agents || []);
     for (var pi = 0; pi < desks.length; pi++){
       var pd = desks[pi];
       if (pd.screens) for (var pj = 0; pj < pd.screens.length; pj++) paintScreen(pd.screens[pj].userData.screen, pd.agent, pd.on, 0);
@@ -1242,6 +1272,7 @@
       canvas.removeEventListener("pointercancel", onCancel);
       canvas.removeEventListener("webglcontextlost", onCtxLost);
       canvas.removeEventListener("webglcontextrestored", onCtxRestored);
+      if (ro && ro.disconnect) ro.disconnect();
       scene.traverse(function(o){
         if (o.geometry && o.geometry.dispose) o.geometry.dispose();
         var m = o.material;
