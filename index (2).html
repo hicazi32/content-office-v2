@@ -1,3 +1,4 @@
+<!-- build 2026-12-20T21:20Z team-v2 -->
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -21,6 +22,7 @@
     --redsoft:rgba(224,27,43,.14);
     --radius:18px;
     --safe-b:env(safe-area-inset-bottom,0px);
+    --barH:0px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;background:var(--bg);overflow-x:hidden}
@@ -37,7 +39,6 @@
   header.top{
     position:sticky;top:0;z-index:30;
     background:rgba(7,7,10,.92);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-bottom:1px solid rgba(224,27,43,.35);
   }
   .topinner{max-width:720px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
@@ -78,8 +79,8 @@
 
   /* ===== 3D stage ===== */
   .stage{
-    position:relative;margin-inline:calc(50% - 50vw);width:100vw;border-radius:0;overflow:hidden;
-    height:calc(100dvh - 118px);min-height:480px;
+    position:relative;margin-inline:calc(50% - var(--vw,100vw)/2);width:var(--vw,100vw);border-radius:0;overflow:hidden;
+    height:calc(100dvh - 118px + var(--barH));min-height:480px;
     background:#07070a;border:0;
     box-shadow:inset 0 0 80px rgba(224,27,43,.08);
   }
@@ -103,12 +104,14 @@
   .lbl.on{border-color:rgba(224,27,43,.7);background:rgba(28,6,10,.86);box-shadow:0 0 12px rgba(224,27,43,.35)}
   .lbl.on .ld{background:var(--red2);box-shadow:0 0 7px var(--red2)}
   .hint{
-    position:absolute;z-index:3;bottom:10px;inset-inline-start:50%;transform:translateX(50%);
+    position:absolute;z-index:3;bottom:calc(10px + var(--barH));inset-inline-start:50%;transform:translateX(50%);
     font-size:10.5px;color:#c9c9d1;background:rgba(8,8,11,.7);
     border:1px solid var(--line);border-radius:999px;padding:5px 11px;
     transition:opacity .5s;pointer-events:none;
   }
   .hint.gone{opacity:0}
+  .agentlist{margin:14px 0 0;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:10px 14px;background:rgba(255,255,255,.02)}
+  .agentlist summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:4px 0}
   .stage .nogl{
     position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--muted);
   }
@@ -217,13 +220,13 @@
   /* tabs */
   nav.tabs{
     position:fixed;left:0;right:0;bottom:0;z-index:40;
-    padding:8px 14px calc(8px + var(--safe-b));
-    background:rgba(7,7,10,.94);border-top:1px solid var(--line);
-    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    padding:7px 14px calc(7px + var(--safe-b));
+    background:linear-gradient(to top,rgba(7,7,10,.96) 44%,rgba(7,7,10,.52) 100%);
+    border-top:0;
   }
   .tabsinner{max-width:720px;margin:0 auto;display:flex;gap:8px}
   .tab{
-    flex:1;font-family:inherit;font-size:13.5px;font-weight:700;padding:11px 8px;border-radius:13px;
+    flex:1;font-family:inherit;font-size:13.5px;font-weight:700;padding:10px 8px;border-radius:13px;
     border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:6px;
   }
@@ -248,7 +251,7 @@
     background:#1b1b21;color:#e8e8ee;border:1px solid #33333b;font-size:18px;line-height:1}
   .sheet .card{margin:0;border:1px solid #2a2a32;background:#101014}
   .sheet .card details{margin-top:8px}
-  @media (max-width:520px){.lbl{font-size:10.5px;padding:3px 8px}.stage{height:calc(100dvh - 150px)}}
+  @media (max-width:520px){.lbl{font-size:10.5px;padding:3px 8px}.stage{height:calc(100dvh - 150px + var(--barH))}}
 </style>
 </head>
 <body>
@@ -284,7 +287,10 @@
       <div class="labels" id="labels"></div>
       <div class="hint" id="hint">اسحب بإصبعك للف المكتب</div>
     </div>
+    <details class="agentlist hide" id="agentListBox"><summary>قائمة الوكلاء</summary><div id="agentList"></div></details>
 
+    <div class="sec"><h2>قواعد سارية</h2><span id="rulesCount"></span></div>
+    <div id="rulesList"></div>
   </section>
 
   <!-- ================= VIDEOS ================= -->
@@ -293,6 +299,17 @@
     <div class="sec"><h2>الفيديوهات</h2><span id="videosCount"></span></div>
     <div class="chips" id="filters"></div>
     <div id="videoList"></div>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section id="view-game" class="hide">
+    <div class="summary" id="gameSummary"></div>
+    <div class="sec"><h2>حالة اللعبة</h2><span id="gameName"></span></div>
+    <div id="gameCard"></div>
+    <div class="sec"><h2>آخر إنجاز</h2></div>
+    <div id="gameDone"></div>
+    <div class="sec"><h2>الخطوة الجاية</h2></div>
+    <div id="gameNext"></div>
   </section>
 
   <footer>
@@ -305,11 +322,12 @@
   <div class="tabsinner">
     <button class="tab on" data-view="agents" type="button">المكتب <span class="n" id="tabNAgents"></span></button>
     <button class="tab" data-view="videos" type="button">الفيديوهات <span class="n" id="tabNVideos"></span></button>
+    <button class="tab" data-view="game" type="button">اللعبة <span class="n" id="tabNGame"></span></button>
   </div>
 </nav>
 
-<script src="three.min.js"></script>
-<script src="office.js"></script>
+<script src="three.min.js?v=2026-12-20T10:05Z"></script>
+<script src="office.js?v=2026-12-20T21:20Z"></script>
 <script>
 (function(){
   "use strict";
@@ -336,10 +354,12 @@
     published:{label:"منشور", cls:"published"},
     rejected:{label:"مرفوض", cls:"rejected"},
     archived:{label:"مؤرشف", cls:""},
-    paused:{label:"موقوف", cls:"rejected"}
+    paused:{label:"موقوف", cls:"rejected"},
+    queued:{label:"بالطابور", cls:""},
+    canceled:{label:"ملغى", cls:"rejected"}
   };
 
-  var STEP_INDEX = {script:0, voice:1, render:2, qa:3, rejected:3, scheduled:4, published:5, archived:5};
+  var STEP_INDEX = {script:0, queued:0, voice:1, render:2, qa:3, rejected:3, canceled:3, scheduled:4, published:5, archived:5};
 
   var ICONS = {
     gm:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
@@ -351,7 +371,15 @@
     qa:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>',
     publishing:'<svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg>',
     account:'<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6z"/></svg>',
-    site:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>'
+    site:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>',
+    claude:'<svg viewBox="0 0 24 24"><path d="M8.5 9L5.5 12l3 3"/><path d="M15.5 9l3 3-3 3"/><path d="M13.5 6l-3 12"/></svg>',
+    chatgpt:'<svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M15 6l3 3"/></svg>',
+    gemini:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg>',
+    kling:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',
+    perplexity:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
+    grok:'<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></svg>',
+    deepseek:'<svg viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg>',
+    kimi:'<svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>'
   };
 
   var PLATFORMS = {
@@ -372,8 +400,11 @@
       .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   }
   function safeUrl(u){
-    try { var x = new URL(String(u), location.href); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch(e){ return ""; }
+    if (typeof u !== "string" || !u.trim()) return "";
+    try { var x = new URL(u.trim(), location.href); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch(e){ return ""; }
   }
+  /* one row that is null or not an object must not take the whole page down */
+  function rows(x){ return Array.isArray(x) ? x.filter(function(i){ return i && typeof i === "object"; }) : []; }
   function pad(n){ return n < 10 ? "0" + n : "" + n; }
   function fmtDateTime(iso){
     var d = new Date(iso);
@@ -501,7 +532,7 @@
   }
 
   function renderAgents(){
-    var agents = (state.data && Array.isArray(state.data.agents)) ? state.data.agents.filter(Boolean) : [];
+    var agents = rows(state.data && state.data.agents);
     var counts = {working:0, idle:0, stopped:0, unknown:0};
     agents.forEach(function(a){ counts[a.state] = (counts[a.state] || 0) + 1; });
 
@@ -518,6 +549,67 @@
     if (listEl) listEl.innerHTML = agents.length
       ? agents.map(agentCard).join("")
       : '<div class="empty">ما في بيانات وكلاء بعد.</div>';
+  }
+
+  /* ---------- rules ---------- */
+
+  function renderRules(){
+    var rules = rows(state.data && state.data.rules);
+    var el = $("rulesList"), cnt = $("rulesCount");
+    if (cnt) cnt.textContent = rules.length ? rules.length + " قواعد" : "";
+    if (!el) return;
+    if (!rules.length){ el.innerHTML = '<div class="empty">ما في قواعد مسجّلة.</div>'; return; }
+    el.innerHTML = rules.map(function(r, i){
+      var text = typeof r === "string" ? r : (r && r.text) || "";
+      return '<div class="card"><div class="row"><div class="avatar">' + (i + 1) + '</div>' +
+        '<div class="grow"><p class="name">' + esc(text) + '</p></div></div></div>';
+    }).join("");
+  }
+
+  /* ---------- game ---------- */
+
+  function renderGame(){
+    var g = (state.data && state.data.game) || null;
+    var sum = $("gameSummary"), card = $("gameCard"), done = $("gameDone"), next = $("gameNext");
+    if (!sum) return;
+    if (!g){
+      sum.innerHTML = "";
+      $("gameName").textContent = "";
+      $("tabNGame").textContent = "";
+      card.innerHTML = '<div class="empty">ما في بيانات للعبة بعد.</div>';
+      done.innerHTML = ""; next.innerHTML = "";
+      return;
+    }
+    var total = Math.max(1, Number(g.stages_total) || 5);
+    var now = Math.min(total, Math.max(1, Number(g.stage_now) || 1));
+    var st = AGENT_STATE[g.state] || AGENT_STATE.unknown;
+    var list = rows(g.done);
+    $("gameName").textContent = g.name || "";
+    $("tabNGame").textContent = now + "/" + total;
+    sum.innerHTML =
+      '<div class="stat red"><b>' + now + '</b><span>المرحلة الحالية</span></div>' +
+      '<div class="stat"><b>' + total + '</b><span>مراحل</span></div>' +
+      '<div class="stat white"><b>' + list.length + '</b><span>إنجازات مسجّلة</span></div>';
+    var bars = '<div class="steps">';
+    for (var i = 1; i <= total; i++) bars += '<i class="' + (i < now ? "done" : (i === now ? "now" : "")) + '"></i>';
+    bars += '</div>';
+    card.innerHTML = '<div class="card">' +
+      '<div class="row" style="align-items:flex-start"><div class="grow">' +
+        '<p class="name">' + esc(g.name || "اللعبة") + ' <span class="badge ' + st.cls + '">' + st.label + '</span></p>' +
+        '<p class="role">' + esc(g.role || "") + '</p>' +
+      '</div></div>' + bars +
+      '<div class="stageline"><b>المرحلة ' + now + ' من ' + total + '</b>' + (g.stage_note ? ' · ' + esc(g.stage_note) : '') + '</div>' +
+      '<div class="meta">' + (g.note ? esc(g.note) : "الحالة: غير متوفر") +
+        (g.updated_at ? ' · ' + esc(relTime(g.updated_at)) : '') + '</div>' +
+    '</div>';
+    done.innerHTML = list.length ? list.map(function(d){
+      var t = typeof d === "string" ? d : (d && d.text) || "";
+      var when = (d && d.at) ? relTime(d.at) : "غير متوفر";
+      return '<div class="card"><p class="name">' + esc(t) + '</p><div class="meta">' + esc(when) + '</div></div>';
+    }).join("") : '<div class="empty">ما في إنجاز مسجّل.</div>';
+    next.innerHTML = g.next
+      ? '<div class="card"><p class="name">' + esc(g.next) + '</p></div>'
+      : '<div class="empty">غير متوفر.</div>';
   }
 
   /* ---------- videos ---------- */
@@ -548,7 +640,7 @@
   }
 
   function platsBlock(v){
-    var pl = Array.isArray(v.platforms) ? v.platforms.filter(Boolean) : [];
+    var pl = rows(v.platforms);
     if (!pl.length) return "";
     var out = '<div class="plats">';
     pl.forEach(function(p){
@@ -577,11 +669,13 @@
       '</div></div>' +
       stepsBar(v.status) +
       '<div class="stageline">' + stageLine + '</div>' +
+      /* the one-line state sits on the card, not behind a details toggle */
+      '<div class="meta">' + (v.note ? esc(v.note) : "الحالة: غير متوفر") +
+        (v.updated_at ? ' · ' + esc(relTime(v.updated_at)) : '') + '</div>' +
       versionsBlock(v) + platsBlock(v);
 
     var extra = [];
     if (v.updated_at) extra.push('<span class="k">آخر تحديث</span>' + esc(relTime(v.updated_at)));
-    if (v.note) extra.push('<span class="k">ملاحظة</span>' + esc(v.note));
     if (v.source) extra.push('<span class="k">المصدر</span>' + esc(v.source));
     if (extra.length) html += '<details><summary>تفاصيل</summary><div class="detail">' + extra.join("") + '</div></details>';
     return html + '</div>';
@@ -590,18 +684,18 @@
   function matchFilter(v, f){
     if (f === "all") return true;
     if (f === "working") return ["script","voice","render","qa"].indexOf(v.status) > -1;
-    if (f === "rejected") return v.status === "rejected";
+    if (f === "rejected") return v.status === "rejected" || v.status === "canceled";
     if (f === "scheduled") return v.status === "scheduled";
     if (f === "published") return v.status === "published";
     return true;
   }
 
   function renderVideos(){
-    var vids = (state.data && Array.isArray(state.data.videos)) ? state.data.videos.filter(Boolean) : [];
+    var vids = rows(state.data && state.data.videos);
     var counts = {working:0, rejected:0, scheduled:0, published:0};
     vids.forEach(function(v){
       if (["script","voice","render","qa"].indexOf(v.status) > -1) counts.working++;
-      else if (v.status === "rejected") counts.rejected++;
+      else if (v.status === "rejected" || v.status === "canceled") counts.rejected++;
       else if (v.status === "scheduled") counts.scheduled++;
       else if (v.status === "published") counts.published++;
     });
@@ -640,7 +734,7 @@
   /* ---------- 3D office (office.js) ---------- */
   var office = null, noGL = false;
   function renderOffice(){
-    var agents = (state.data && Array.isArray(state.data.agents)) ? state.data.agents.filter(Boolean) : [];
+    var agents = rows(state.data && state.data.agents);
     if (!window.Office3 || noGL) return;
     var sig = JSON.stringify(agents.map(function(a){ return (a && a.id) || ""; }));
     if (office && office.sig !== sig){
@@ -651,29 +745,57 @@
     }
     if (!office){
       if (!agents.length) return;
-      office = window.Office3.build({canvas:$("scene"), labels:$("labels"), agents:agents, hint:$("hint")});
-      if (!office){ noGL = true; $("stage").innerHTML = '<div class="nogl">جهازك ما بيدعم WebGL. القائمة تحت فيها كل الوكلاء.</div>'; return; }
+      try { office = window.Office3.build({canvas:$("scene"), labels:$("labels"), agents:agents, hint:$("hint")}); }
+      catch(e){ console.error("office build", e); office = null; }
+      if (!office){
+        noGL = true;
+        $("stage").innerHTML = '<div class="nogl">جهازك ما بيدعم WebGL. القائمة تحت فيها كل الوكلاء.</div>';
+        var box = $("agentListBox");
+        if (box){ box.classList.remove("hide"); box.open = true; }
+        try { renderAgents(); } catch(e){}
+        return;
+      }
       office.sig = sig;
     } else office.update(agents);
   }
 
   /* ---------- views ---------- */
 
+  /* the tab bar floats over the stage: publish its height so the stage can run under it */
+  function syncBarSpace(){
+    var nav = document.querySelector("nav.tabs");
+    var bh = nav ? Math.round(nav.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty("--barH", bh + "px");
+    /* viewport width without the scrollbar: 100vw overflows by its width on desktop */
+    document.documentElement.style.setProperty("--vw", document.documentElement.clientWidth + "px");
+  }
+  window.addEventListener("resize", function(){
+    syncBarSpace();
+    if (office && office.resize) office.resize();
+  });
+  window.addEventListener("orientationchange", function(){
+    setTimeout(function(){ syncBarSpace(); if (office && office.resize) office.resize(); }, 260);
+  });
+
   function render(){
     freshness();
-    renderAgents();
-    renderVideos();
-    renderOffice();
+    try { renderAgents(); } catch(e){ console.error("agents", e); }
+    try { renderVideos(); } catch(e){ console.error("videos", e); }
+    try { renderRules(); } catch(e){ console.error("rules", e); }
+    try { renderGame(); } catch(e){ console.error("game", e); }
+    try { renderOffice(); } catch(e){ console.error("office", e); }
   }
 
   function setView(v){
     state.view = v;
     $("view-agents").classList.toggle("hide", v !== "agents");
     $("view-videos").classList.toggle("hide", v !== "videos");
+    $("view-game").classList.toggle("hide", v !== "game");
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){
       b.classList.toggle("on", b.getAttribute("data-view") === v);
     });
-    try { history.replaceState(null, "", v === "videos" ? "#videos" : "#agents"); } catch(e){}
+    try { history.replaceState(null, "", v === "videos" ? "#videos" : (v === "game" ? "#game" : "#agents")); } catch(e){}
+    if (office && office.resize) office.resize();
     window.scrollTo(0, 0);
   }
 
@@ -694,8 +816,13 @@
   });
 
   /* ---------- sheet ---------- */
+  /* the tap that opens the card also produces a click a few milliseconds later. On touch that
+     click is hit-tested after the overlay is up, so it lands on the backdrop and closed the card
+     the instant it opened. Swallow that one click and ignore a backdrop click that arrives
+     before the sheet has settled. */
+  var sheetOpenedAt = 0, swallowNextClick = false;
   function openAgentSheet(id){
-    var agents = (state.data && state.data.agents) || [];
+    var agents = rows(state.data && state.data.agents);
     var a = null;
     for (var i = 0; i < agents.length; i++) if (agents[i].id === id) a = agents[i];
     if (!a) return;
@@ -704,21 +831,29 @@
     if (det) det.setAttribute("open", "open");
     $("sheet").classList.add("open");
     document.body.style.overflow = "hidden";
+    sheetOpenedAt = Date.now();
+    swallowNextClick = true;
+    setTimeout(function(){ swallowNextClick = false; }, 600);
   }
   function closeAgentSheet(){
     $("sheet").classList.remove("open");
     document.body.style.overflow = "";
     document.dispatchEvent(new CustomEvent("closeagent"));
   }
+  document.addEventListener("click", function(e){
+    if (swallowNextClick){ swallowNextClick = false; e.stopPropagation(); e.preventDefault(); }
+  }, true);
   document.addEventListener("openagent", function(e){ openAgentSheet(e.detail); });
-  $("sheetBg").addEventListener("click", closeAgentSheet);
+  $("sheetBg").addEventListener("click", function(){ if (Date.now() - sheetOpenedAt < 500) return; closeAgentSheet(); });
   $("sheetX").addEventListener("click", closeAgentSheet);
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeAgentSheet(); });
 
+  syncBarSpace();
   load();
   if (location.hash === "#videos") setView("videos");
+  else if (location.hash === "#game") setView("game");
   window.addEventListener("hashchange", function(){
-    setView(location.hash === "#videos" ? "videos" : "agents");
+    setView(location.hash === "#videos" ? "videos" : (location.hash === "#game" ? "game" : "agents"));
   });
   setInterval(function(){ if (!document.hidden) load(); }, 60000);
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) load(); });
