@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- build 2026-12-20T08:15Z bottom-bar -->
 <html lang="ar" dir="rtl">
 <head>
 <!-- build 2026-12-20T06:13Z aisle-labels -->
@@ -21,6 +22,7 @@
     --redsoft:rgba(224,27,43,.14);
     --radius:18px;
     --safe-b:env(safe-area-inset-bottom,0px);
+    --barH:0px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;background:var(--bg);overflow-x:hidden}
@@ -79,7 +81,7 @@
   /* ===== 3D stage ===== */
   .stage{
     position:relative;margin-inline:calc(50% - 50vw);width:100vw;border-radius:0;overflow:hidden;
-    height:calc(100dvh - 118px);min-height:480px;
+    height:calc(100dvh - 118px + var(--barH));min-height:480px;
     background:#07070a;border:0;
     box-shadow:inset 0 0 80px rgba(224,27,43,.08);
   }
@@ -103,7 +105,7 @@
   .lbl.on{border-color:rgba(224,27,43,.7);background:rgba(28,6,10,.86);box-shadow:0 0 12px rgba(224,27,43,.35)}
   .lbl.on .ld{background:var(--red2);box-shadow:0 0 7px var(--red2)}
   .hint{
-    position:absolute;z-index:3;bottom:10px;inset-inline-start:50%;transform:translateX(50%);
+    position:absolute;z-index:3;bottom:calc(10px + var(--barH));inset-inline-start:50%;transform:translateX(50%);
     font-size:10.5px;color:#c9c9d1;background:rgba(8,8,11,.7);
     border:1px solid var(--line);border-radius:999px;padding:5px 11px;
     transition:opacity .5s;pointer-events:none;
@@ -217,13 +219,14 @@
   /* tabs */
   nav.tabs{
     position:fixed;left:0;right:0;bottom:0;z-index:40;
-    padding:8px 14px calc(8px + var(--safe-b));
-    background:rgba(7,7,10,.94);border-top:1px solid var(--line);
+    padding:7px 14px calc(7px + var(--safe-b));
+    background:linear-gradient(to top,rgba(7,7,10,.96) 44%,rgba(7,7,10,.52) 100%);
+    border-top:0;
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   }
   .tabsinner{max-width:720px;margin:0 auto;display:flex;gap:8px}
   .tab{
-    flex:1;font-family:inherit;font-size:13.5px;font-weight:700;padding:11px 8px;border-radius:13px;
+    flex:1;font-family:inherit;font-size:13.5px;font-weight:700;padding:10px 8px;border-radius:13px;
     border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:6px;
   }
@@ -248,7 +251,7 @@
     background:#1b1b21;color:#e8e8ee;border:1px solid #33333b;font-size:18px;line-height:1}
   .sheet .card{margin:0;border:1px solid #2a2a32;background:#101014}
   .sheet .card details{margin-top:8px}
-  @media (max-width:520px){.lbl{font-size:10.5px;padding:3px 8px}.stage{height:calc(100dvh - 150px)}}
+  @media (max-width:520px){.lbl{font-size:10.5px;padding:3px 8px}.stage{height:calc(100dvh - 150px + var(--barH))}}
 </style>
 </head>
 <body>
@@ -659,6 +662,20 @@
 
   /* ---------- views ---------- */
 
+  /* the tab bar floats over the stage: publish its height so the stage can run under it */
+  function syncBarSpace(){
+    var nav = document.querySelector("nav.tabs");
+    var bh = nav ? Math.round(nav.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty("--barH", bh + "px");
+  }
+  window.addEventListener("resize", function(){
+    syncBarSpace();
+    if (office && office.resize) office.resize();
+  });
+  window.addEventListener("orientationchange", function(){
+    setTimeout(function(){ syncBarSpace(); if (office && office.resize) office.resize(); }, 260);
+  });
+
   function render(){
     freshness();
     renderAgents();
@@ -715,6 +732,7 @@
   $("sheetX").addEventListener("click", closeAgentSheet);
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeAgentSheet(); });
 
+  syncBarSpace();
   load();
   if (location.hash === "#videos") setView("videos");
   window.addEventListener("hashchange", function(){

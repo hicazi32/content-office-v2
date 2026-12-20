@@ -1,4 +1,4 @@
-/* build 2026-12-20T08:05Z gestures-typing */
+/* build 2026-12-20T08:15Z bottom-bar */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -1003,21 +1003,31 @@
       var smallNow = Math.min(w, h) < 560;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, smallNow ? 1.0 : 1.5));
       renderer.setSize(w, h, false);
-      /* labels sit inside the stage, which runs under the fixed tab bar on phones: keep them clear of it */
-      labelMaxY = h - 30;
+      /* the stage runs under the floating tab bar now, so its bottom strip is covered. Keep the
+         closed framing exactly where it was in the top (h - extra) pixels and let the extra
+         strip show more floor below it. */
       var nav = document.querySelector("nav.tabs");
+      var extra = 0;
       if (nav){
         var cr = canvas.getBoundingClientRect(), nr = nav.getBoundingClientRect();
-        if (nr.height) labelMaxY = Math.min(labelMaxY, nr.top - cr.top - 14);
+        extra = Math.max(0, Math.min(Math.round(nr.height || 0), h - 200));
+        labelMaxY = Math.min(h - 30, nr.top - cr.top - 14);
+      } else {
+        labelMaxY = h - 30;
       }
-      camera.aspect = w/h;
+      var h0 = h - extra;
+      camera.aspect = w / h;
       var hfov = 62*Math.PI/180;
-      var fov = 2*Math.atan(Math.tan(hfov/2)/Math.max(0.42, camera.aspect))*180/Math.PI;
+      var fov = 2*Math.atan(Math.tan(hfov/2)/Math.max(0.42, w/h0))*180/Math.PI;
       /* tall screens: a narrower vertical fov so the room fills the stage instead of leaving a band */
       /* taller phones: narrow the vertical field slightly so no empty sky shows above the back wall */
-      camera.fov = (camera.aspect < 0.85)
-        ? Math.max(58, Math.min(80, PHONE.fov - (0.66 - camera.aspect) * 100))
+      var fov0 = (w/h0 < 0.85)
+        ? Math.max(58, Math.min(80, PHONE.fov - (0.66 - w/h0) * 100))
         : Math.max(42, Math.min(72, fov));
+      /* same pixels per degree as before: widen the field for the taller canvas */
+      camera.fov = 2*Math.atan(Math.tan(fov0*Math.PI/360) * (h/h0)) * 180/Math.PI;
+      if (extra > 0.5) camera.setViewOffset(w, h, 0, extra/2, w, h);
+      else camera.clearViewOffset();
       camera.updateProjectionMatrix();
       needsRender = true;
     }
@@ -1237,7 +1247,7 @@
       try { if (renderer.forceContextLoss) renderer.forceContextLoss(); } catch(e){}
       if (window.__dbg && window.__dbg.renderer === renderer) window.__dbg = null;
     }
-    return {update: applyStates, dispose: dispose};
+    return {update: applyStates, dispose: dispose, resize: resize};
   }
 
   window.Office3 = {build: build};
