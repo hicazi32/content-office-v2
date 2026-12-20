@@ -1,4 +1,4 @@
-/* build 2026-12-20T06:48Z perf-baseline */
+/* build 2026-12-20T06:57Z perf-merge */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -459,10 +459,65 @@
     sh.rotation.x = -Math.PI/2; sh.position.y = 0.012; sh.position.z = 0.35;
     g.add(sh);
 
+    mergeStatic(g, function(o){ return !!o.userData.screen; });
     return {group:g, screens:screens, person:pp.P, topY:topY, standing:standing};
   }
 
   /* ---------- room ---------- */
+
+  /* collapse static meshes that share a material into one mesh (draw-call reduction) */
+  function mergeStatic(root, skip){
+    root.updateMatrixWorld(true);
+    var inv = new T.Matrix4().copy(root.matrixWorld).invert();
+    var list = [];
+    root.traverse(function(o){
+      if (!o.isMesh || o.isInstancedMesh || Array.isArray(o.material)) return;
+      if (skip && skip(o)) return;
+      list.push(o);
+    });
+    var buckets = {}, order = [];
+    for (var i=0;i<list.length;i++){
+      var o = list[i], key = o.material.uuid;
+      if (!buckets[key]) { buckets[key] = {mat:o.material, items:[]}; order.push(key); }
+      buckets[key].items.push(o);
+    }
+    for (var k=0;k<order.length;k++){
+      var b = buckets[order[k]];
+      if (b.items.length < 2) continue;
+      var geos = [], total = 0, hasUV = true;
+      for (var j=0;j<b.items.length;j++){
+        var src = b.items[j];
+        var g2 = src.geometry.index ? src.geometry.toNonIndexed() : src.geometry.clone();
+        g2.applyMatrix4(new T.Matrix4().copy(inv).multiply(src.matrixWorld));
+        if (!g2.attributes.uv) hasUV = false;
+        total += g2.attributes.position.count;
+        geos.push(g2);
+      }
+      var pos = new Float32Array(total*3), nor = new Float32Array(total*3);
+      var uv = hasUV ? new Float32Array(total*2) : null;
+      var off = 0;
+      for (var j2=0;j2<geos.length;j2++){
+        var gg = geos[j2];
+        pos.set(gg.attributes.position.array, off*3);
+        nor.set(gg.attributes.normal.array, off*3);
+        if (uv) uv.set(gg.attributes.uv.array, off*2);
+        off += gg.attributes.position.count;
+        gg.dispose();
+      }
+      var merged = new T.BufferGeometry();
+      merged.setAttribute('position', new T.BufferAttribute(pos, 3));
+      merged.setAttribute('normal', new T.BufferAttribute(nor, 3));
+      if (uv) merged.setAttribute('uv', new T.BufferAttribute(uv, 2));
+      var mm = new T.Mesh(merged, b.mat);
+      mm.castShadow = true; mm.receiveShadow = true;
+      for (var j3=0;j3<b.items.length;j3++){
+        var it = b.items[j3];
+        if (it.parent) it.parent.remove(it);
+      }
+      root.add(mm);
+    }
+  }
+
   function buildRoom(scene){
     var g = new T.Group(); scene.add(g);
     var W = 18, D = 12.4, H = 3.3;
@@ -475,12 +530,16 @@
     ceil.rotation.x = Math.PI/2; ceil.position.y = H; g.add(ceil);
 
     var lampMat = new T.MeshBasicMaterial({color:0xffe4c8, toneMapped:false});
+    var roomGlow = glowTex();
     for (var px = -1; px <= 1; px += 2){
       for (var pz = 0; pz < 2; pz++){
         var pan = new T.Mesh(new T.BoxGeometry(1.7, 0.04, 0.26), lampMat);
         pan.position.set(px*3.6, H - 0.06, -3.4 + pz*6.2); g.add(pan);
         var frame = new T.Mesh(new T.BoxGeometry(1.9, 0.035, 0.4), std(0x22232a, 0.6, 0.4));
         frame.position.set(px*3.6, H - 0.035, -3.4 + pz*6.2); g.add(frame);
+        /* baked pool of warm light on the floor, standing in for the removed downlight */
+        var pl = new T.Mesh(new T.PlaneGeometry(3.6, 3.6), new T.MeshBasicMaterial({map:roomGlow, color:0xffd9b8, transparent:true, opacity:0.20, depthWrite:false, blending:T.AdditiveBlending}));
+        pl.rotation.x = -Math.PI/2; pl.position.set(px*3.6, 0.016, -3.4 + pz*6.2); g.add(pl);
       }
     }
 
@@ -602,6 +661,7 @@
     var rug = new T.Mesh(new T.PlaneGeometry(13.5, 10.5), new T.MeshStandardMaterial({map:rt, roughness:0.95, metalness:0.0}));
     rug.rotation.x = -Math.PI/2; rug.position.set(0, 0.011, 0.4); rug.receiveShadow = true; g.add(rug);
 
+    mergeStatic(g, function(o){ return o.material.transparent === true || o.material.isMeshBasicMaterial; });
     return g;
   }
 
@@ -625,10 +685,10 @@
     if (!renderer.getContext()) return null;
 
     var small = Math.min(window.innerWidth, window.innerHeight) < 560;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.3 : 1.7));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.0 : 1.5));
     if ("outputEncoding" in renderer && T.sRGBEncoding) renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.95;
+    renderer.toneMappingExposure = 1.04;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     renderer.shadowMap.autoUpdate = false;
@@ -651,9 +711,9 @@
       envTex.dispose(); pmrem.dispose();
     } catch(e){}
 
-    scene.add(new T.HemisphereLight(0x6d7f9c, 0x0b0507, 0.16));
-    scene.add(new T.AmbientLight(0xffffff, 0.03));
-    var key = new T.DirectionalLight(0xffeedd, 0.85);
+    scene.add(new T.HemisphereLight(0x6d7f9c, 0x0b0507, 0.34));
+    scene.add(new T.AmbientLight(0xffffff, 0.07));
+    var key = new T.DirectionalLight(0xffeedd, 1.0);
     key.position.set(9, 15, 11);
     key.castShadow = true;
     key.shadow.mapSize.set(small ? 768 : 1536, small ? 768 : 1536);
@@ -662,8 +722,6 @@
     key.shadow.camera.near = 1; key.shadow.camera.far = 50;
     key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
     scene.add(key);
-    var rim = new T.PointLight(0xff2436, 0.3, 20, 1.8); rim.position.set(-9, 2.6, -7); scene.add(rim);
-    var warm = new T.PointLight(0xffd2a8, 0.22, 22, 1.7); warm.position.set(2, 3.0, 5); scene.add(warm);
 
     buildRoom(scene);
 
@@ -676,19 +734,12 @@
     labelsEl.innerHTML = "";
 
     var spots = [];
-    for (var s = 0; s < 3; s++){
+    for (var s = 0; s < 2; s++){
       var sp = new T.SpotLight(0xff5a66, 0, 6, 0.6, 0.9, 1.4);
       sp.position.set(0, 2.6, 0); sp.target.position.set(0, 0.8, 0);
       scene.add(sp); scene.add(sp.target); spots.push(sp);
     }
 
-    var downlights = [];
-    for (var dl = 0; dl < 3; dl++){
-      var dsp = new T.SpotLight(0xffd9b8, 0.85, 9, 0.95, 0.95, 1.5);
-      dsp.position.set([-5.4, 0, 5.4][dl], 3.1, [-2.2, 0.6, -1.0][dl]);
-      dsp.target.position.set([-5.4, 0, 5.4][dl], 0, [-2.2, 0.6, -1.0][dl]);
-      scene.add(dsp); scene.add(dsp.target); downlights.push(dsp);
-    }
 
     var glowT = glowTex();
     for (var i = 0; i < Math.min(agents.length, SLOTS.length); i++){
@@ -949,7 +1000,7 @@
           spots[s].position.set(wp.x, dd.topY + 1.8, wp.z);
           spots[s].target.position.set(wp.x, dd.topY, wp.z);
           spots[s].target.updateMatrixWorld();
-          spots[s].intensity = 1.7;
+          spots[s].intensity = 2.2;
         } else spots[s].intensity = 0;
       }
       renderer.shadowMap.needsUpdate = true;
