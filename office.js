@@ -1,3 +1,4 @@
+/* build 2026-12-20T06:01Z arena-pass */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -39,8 +40,8 @@
   function rugTex(){
     return cv(512,512,function(g,w,h){
       g.fillStyle = "#12070b"; g.fillRect(0,0,w,h);
-      g.strokeStyle = "#7d1420"; g.lineWidth = 10; g.strokeRect(18,18,w-36,h-36);
-      g.strokeStyle = "rgba(224,27,43,.35)"; g.lineWidth = 3; g.strokeRect(38,38,w-76,h-76);
+      g.strokeStyle = "#3c0f16"; g.lineWidth = 6; g.strokeRect(18,18,w-36,h-36);
+      g.strokeStyle = "rgba(224,27,43,.16)"; g.lineWidth = 2; g.strokeRect(38,38,w-76,h-76);
       for (var i=0;i<26;i++){
         g.strokeStyle = i%2 ? "rgba(224,27,43,.10)" : "rgba(255,255,255,.035)";
         g.lineWidth = 1.4;
@@ -465,11 +466,9 @@
     wall(9.0, 0.07, 0.32, 0, 0.9, -D/2 + 0.02, std(0x2c2d34, 0.6, 0.3));
     wall(9.0, 0.06, 0.3, 0, 2.61, -D/2 + 0.02, std(0x2c2d34, 0.6, 0.3));
 
-    var led = new T.MeshBasicMaterial({color:0xff2b3c, toneMapped:false});
+    var led = new T.MeshBasicMaterial({color:0xc8152a, toneMapped:false});
     var l1 = new T.Mesh(new T.BoxGeometry(9.0, 0.04, 0.04), led); l1.position.set(0, 2.7, -D/2 + 0.17); g.add(l1);
-    var l2 = new T.Mesh(new T.BoxGeometry(0.04, 0.04, D), led); l2.position.set(-W/2 + 0.16, H - 0.18, 0); g.add(l2);
-    var l3 = new T.Mesh(new T.BoxGeometry(0.04, 0.04, D), led); l3.position.set(W/2 - 0.16, H - 0.18, 0); g.add(l3);
-    var l4 = new T.Mesh(new T.BoxGeometry(W, 0.04, 0.04), led); l4.position.set(0, H - 0.18, -D/2 + 0.17); g.add(l4);
+    /* single red accent above the window; the room-wide neon frame read as a racetrack */
 
     var signTex = cv(1024,256,function(x,w,h){
       x.clearRect(0,0,w,h);
@@ -628,7 +627,7 @@
       [-6.4, 1.9, Math.PI], [-3.2, 1.9, Math.PI], [0, 1.9, Math.PI], [3.2, 1.9, Math.PI], [6.4, 1.9, Math.PI]
     ];
     var agents = opt.agents || [];
-    var desks = [], labelsEl = opt.labels;
+    var desks = [], labelsEl = opt.labels, selectedId = null, introLabels = true;
     labelsEl.innerHTML = "";
 
     var spots = [];
@@ -692,7 +691,7 @@
 
     var narrow = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
     var az = 0.40, pol = 1.14, radius = narrow ? 8.8 : 12.4;
-    var azMin = -0.6, azMax = 1.3, polMin = 0.5, polMax = 1.26, rMin = 6, rMax = 26;
+    var azMin = -0.6, azMax = 1.3, polMin = 0.92, polMax = 1.2, rMin = 6, rMax = 19;
     var azT = az, polT = pol, rT = radius, rHome = radius;
     var target = new T.Vector3(0, 1.45, 0.1), tgtT = target.clone();
     var autoSpin = true;
@@ -706,6 +705,7 @@
       camera.lookAt(target);
     }
     function onDown(e){
+      if (introLabels){ introLabels = false; needsRender = true; }
       pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
       try { canvas.setPointerCapture(e.pointerId); } catch(err){}
       var n = Object.keys(pointers).length;
@@ -769,6 +769,14 @@
     window.addEventListener("resize", resize);
     if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
 
+    /* small props stop casting shadows: fewer shadow-pass draws on phones */
+    scene.traverse(function(o){
+      if (!o.isMesh || !o.geometry) return;
+      if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+      var r = o.geometry.boundingSphere ? o.geometry.boundingSphere.radius : 1;
+      if (r < 0.32) o.castShadow = false;
+    });
+
     var needsRender = true, lastDraw = 0, labelTick = 0, degraded = false;
     var frameSum = 0, frameSamples = 0, v3 = new T.Vector3();
 
@@ -777,7 +785,8 @@
       for (var i=0;i<desks.length;i++){
         var d = desks[i];
         v3.copy(d.anchor).project(camera);
-        if (v3.z > 1){ d.label.style.display = "none"; continue; }
+        var vis = introLabels || d.on || (selectedId != null && d.agent.id === selectedId);
+        if (v3.z > 1 || !vis){ d.label.style.display = "none"; continue; }
         d.label.style.display = "block";
         var x = Math.max(38, Math.min(w-38, (v3.x*0.5+0.5)*w));
         var y = Math.max(16, Math.min(h-28, (-v3.y*0.5+0.5)*h));
@@ -804,7 +813,7 @@
           P.headG.rotation.y = d.on ? Math.sin(t*0.8+ph)*0.08 : Math.sin(t*0.45+ph)*0.3;
         }
         for (var s2=0;s2<d.screens.length;s2++){
-          d.screens[s2].material.color.setScalar(d.on ? (0.95+Math.sin(t*7+ph)*0.05) : (0.55+Math.sin(t*1.8+ph)*0.04));
+          d.screens[s2].material.color.setScalar(d.on ? (1.0+Math.sin(t*7+ph)*0.04) : (0.24+Math.sin(t*1.8+ph)*0.03));
         }
         if (d.on){
           var pulse = 0.82 + Math.sin(t*2.2+ph)*0.18;
@@ -841,7 +850,9 @@
       }
     }
 
+    document.addEventListener("closeagent", function(){ selectedId = null; needsRender = true; });
     document.addEventListener("openagent", function(e){
+      selectedId = e.detail;
       for (var i=0;i<desks.length;i++){
         if (desks[i].agent.id === e.detail){
           var p = desks[i].group.position;
