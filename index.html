@@ -554,7 +554,7 @@
   /* ---------- rules ---------- */
 
   function renderRules(){
-    var rules = rows(state.data && state.data.rules);
+    var rules = Array.isArray(state.data && state.data.rules) ? state.data.rules : [];
     var el = $("rulesList"), cnt = $("rulesCount");
     if (cnt) cnt.textContent = rules.length ? rules.length + " قواعد" : "";
     if (!el) return;
