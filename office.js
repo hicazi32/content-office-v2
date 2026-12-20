@@ -1,4 +1,4 @@
-/* build 2026-12-20T06:04Z phone-frame */
+/* build 2026-12-20T06:07Z phone-fill2 */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -691,10 +691,10 @@
     scene.add(dust);
 
     var narrow = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
-    var az = 0.40, pol = narrow ? 1.0 : 1.14, radius = narrow ? 4.9 : 12.4;
+    var az = 0.40, pol = narrow ? 1.04 : 1.14, radius = narrow ? 4.35 : 12.4;
     var azMin = -0.6, azMax = 1.3, polMin = 0.92, polMax = 1.2, rMin = 6, rMax = 19;
     var azT = az, polT = pol, rT = radius, rHome = radius;
-    var target = new T.Vector3(0, narrow ? 1.12 : 1.45, narrow ? -0.3 : 0.1), tgtT = target.clone();
+    var target = new T.Vector3(0, narrow ? 1.22 : 1.45, narrow ? -0.3 : 0.1), tgtT = target.clone();
     var autoSpin = true;
     var pointers = {}, lastX = 0, lastY = 0, pinchStart = 0, rStart = 0, dragged = false, pinched = false, downX = 0, downY = 0;
 
