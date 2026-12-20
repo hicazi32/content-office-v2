@@ -618,7 +618,7 @@
     key.shadow.camera.near = 1; key.shadow.camera.far = 50;
     key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
     scene.add(key);
-    var rim = new T.PointLight(0xff2436, 0.5, 26, 1.6); rim.position.set(-9, 2.6, -7); scene.add(rim);
+    var rim = new T.PointLight(0xff2436, 0.3, 20, 1.8); rim.position.set(-9, 2.6, -7); scene.add(rim);
     var warm = new T.PointLight(0xffd2a8, 0.22, 22, 1.7); warm.position.set(2, 3.0, 5); scene.add(warm);
 
     buildRoom(scene);
@@ -691,10 +691,10 @@
     scene.add(dust);
 
     var narrow = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
-    var az = 0.40, pol = 1.14, radius = narrow ? 9.4 : 13.4;
+    var az = 0.40, pol = 1.14, radius = narrow ? 8.8 : 12.4;
     var azMin = -0.6, azMax = 1.3, polMin = 0.5, polMax = 1.26, rMin = 6, rMax = 26;
     var azT = az, polT = pol, rT = radius, rHome = radius;
-    var target = new T.Vector3(0, 1.35, 0.1), tgtT = target.clone();
+    var target = new T.Vector3(0, 1.45, 0.1), tgtT = target.clone();
     var autoSpin = true;
     var pointers = {}, lastX = 0, lastY = 0, pinchStart = 0, rStart = 0, dragged = false, pinched = false, downX = 0, downY = 0;
 
@@ -860,8 +860,8 @@
         d.on = on;
         d.bulbMat.color.setHex(on ? 0xff5566 : 0x6a6a72);
         d.halo.visible = on; d.pool.visible = on;
-        d.halo.material.opacity = on ? 0.5 : 0;
-        d.pool.material.opacity = on ? 0.45 : 0;
+        d.halo.material.opacity = on ? 0.42 : 0;
+        d.pool.material.opacity = on ? 0.38 : 0;
         d.shade.material.emissive.setHex(on ? 0x3a0b12 : 0x000000);
         setLabel(d.label, a.name, on);
         if (on) working.push(d);
