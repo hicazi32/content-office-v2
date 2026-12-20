@@ -1,4 +1,4 @@
-<!-- build 2026-12-20T21:20Z team-v2 -->
+<!-- build 2026-12-20T21:58Z versions-state -->
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -195,6 +195,8 @@
   }
   .ver.on{border-color:rgba(224,27,43,.45);color:#ffb3ba}
   .ver.off{color:#6c6c75}
+  .ver.ready{border-color:rgba(224,27,43,.45);color:#ffb3ba}
+  .ver.unk{color:#9a9aa4;border-style:dashed}
 
   .plats{margin-top:9px;display:grid;gap:5px}
   .plat{display:flex;align-items:center;gap:8px;font-size:11.5px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:11px;padding:5px 9px}
@@ -315,7 +317,7 @@
 
   <footer>
     اللمبة فوق كل مكتب بتضي لما الوكيل يشتغل على مهمة، وبتنطفي لما يكون فاضي.<br>
-    البيانات تُقرأ من ملف <code>data.json</code>. «غير متوفر» تعني ما في رقم أو رابط حقيقي.
+    البيانات تُقرأ من ملف <code>data.json</code>. «غير متوفر» تعني إنه الملف أو الرقم مش موجود فعلاً، و«غير معروف» تعني إنه الحقل ناقص بالبيانات.
   </footer>
 </main>
 
@@ -343,7 +345,7 @@
     working:{label:"يعمل الآن", cls:"working"},
     idle:{label:"لا شغل جاري", cls:""},
     stopped:{label:"متوقف", cls:"stopped"},
-    unknown:{label:"غير متوفر", cls:""}
+    unknown:{label:"غير معروف", cls:""}
   };
 
   var VIDEO_STATE = {
@@ -410,7 +412,7 @@
   function pad(n){ return n < 10 ? "0" + n : "" + n; }
   function fmtDateTime(iso){
     var d = new Date(iso);
-    if (isNaN(d.getTime())) return "غير متوفر";
+    if (isNaN(d.getTime())) return "غير معروف";
     return d.getDate() + "/" + (d.getMonth()+1) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
   }
   function plural(n, one, two, few, many){
@@ -421,7 +423,7 @@
   }
   function relTime(iso){
     var d = new Date(iso);
-    if (isNaN(d.getTime())) return "غير متوفر";
+    if (isNaN(d.getTime())) return "غير معروف";
     var s = (Date.now() - d.getTime()) / 1000;
     if (s < 0) s = 0;
     if (s < 60) return "الآن";
@@ -601,17 +603,17 @@
         '<p class="role">' + esc(g.role || "") + '</p>' +
       '</div></div>' + bars +
       '<div class="stageline"><b>المرحلة ' + now + ' من ' + total + '</b>' + (g.stage_note ? ' · ' + esc(g.stage_note) : '') + '</div>' +
-      '<div class="meta">' + (g.note ? esc(g.note) : "الحالة: غير متوفر") +
+      '<div class="meta">' + (g.note ? esc(g.note) : "الحالة: غير معروف") +
         (g.updated_at ? ' · ' + esc(relTime(g.updated_at)) : '') + '</div>' +
     '</div>';
     done.innerHTML = list.length ? list.map(function(d){
       var t = typeof d === "string" ? d : (d && d.text) || "";
-      var when = (d && d.at) ? relTime(d.at) : "غير متوفر";
+      var when = (d && d.at) ? relTime(d.at) : "غير معروف";
       return '<div class="card"><p class="name">' + esc(t) + '</p><div class="meta">' + esc(when) + '</div></div>';
     }).join("") : '<div class="empty">ما في إنجاز مسجّل.</div>';
     next.innerHTML = g.next
       ? '<div class="card"><p class="name">' + esc(g.next) + '</p></div>'
-      : '<div class="empty">غير متوفر.</div>';
+      : '<div class="empty">غير معروف.</div>';
   }
 
   /* ---------- videos ---------- */
@@ -630,13 +632,19 @@
     return out + '</div>';
   }
 
+  /* three states, because "the file exists but has no link" is not "no file":
+     a url -> link, {state:"ready"} -> exported and waiting, null/missing -> غير معروف,
+     "none" -> غير متوفر */
   function versionsBlock(v){
     var vs = v.versions || {};
     var out = '<div class="versions">';
     [["9:16","9:16"],["4:5","4:5"]].forEach(function(d){
-      var url = safeUrl(vs[d[0]]);
+      var val = vs[d[0]], url = safeUrl(val);
       if (url) out += '<a class="ver on" href="' + esc(url) + '" target="_blank" rel="noopener">▸ نسخة ' + d[1] + '</a>';
-      else out += '<span class="ver off">نسخة ' + d[1] + ' · غير متوفر</span>';
+      else if (val && typeof val === "object" && val.state === "ready")
+        out += '<span class="ver ready" title="' + esc(val.file || "") + '">▸ نسخة ' + d[1] + ' · جاهزة' + (val.file ? ' (' + esc(val.file) + ')' : '') + '</span>';
+      else if (val === "none" || val === false) out += '<span class="ver off">نسخة ' + d[1] + ' · غير متوفر</span>';
+      else out += '<span class="ver unk">نسخة ' + d[1] + ' · غير معروف</span>';
     });
     return out + '</div>';
   }
@@ -647,8 +655,8 @@
     var out = '<div class="plats">';
     pl.forEach(function(p){
       var meta = PLATFORMS[p.id] || {name:p.id, ico:"•"};
-      var time = p.at ? fmtDateTime(p.at) : "غير متوفر";
-      var st = VIDEO_STATE[p.state] ? VIDEO_STATE[p.state].label : (p.state || "غير متوفر");
+      var time = p.at ? fmtDateTime(p.at) : "غير معروف";
+      var st = VIDEO_STATE[p.state] ? VIDEO_STATE[p.state].label : (p.state || "غير معروف");
       out += '<div class="plat"><span class="pico">' + esc(meta.ico) + '</span>' +
         '<span class="pname">' + esc(p.label || meta.name) + '</span>' +
         '<span class="ptime">' + esc(time) + '</span>' +
@@ -672,7 +680,7 @@
       stepsBar(v.status) +
       '<div class="stageline">' + stageLine + '</div>' +
       /* the one-line state sits on the card, not behind a details toggle */
-      '<div class="meta">' + (v.note ? esc(v.note) : "الحالة: غير متوفر") +
+      '<div class="meta">' + (v.note ? esc(v.note) : "الحالة: غير معروف") +
         (v.updated_at ? ' · ' + esc(relTime(v.updated_at)) : '') + '</div>' +
       versionsBlock(v) + platsBlock(v);
 
