@@ -1,4 +1,4 @@
-/* build 2026-12-20T06:07Z phone-fill2 */
+/* build 2026-12-20T06:13Z aisle-labels */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -427,7 +427,7 @@
     var floor = new T.Mesh(new T.PlaneGeometry(W,D), std(0xffffff, 0.78, 0.08, {map:ft}));
     floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; g.add(floor);
 
-    var ceil = new T.Mesh(new T.PlaneGeometry(W,D), std(0x0e0f13, 0.95, 0.04));
+    var ceil = new T.Mesh(new T.PlaneGeometry(W,D), std(0x24252d, 0.95, 0.04));
     ceil.rotation.x = Math.PI/2; ceil.position.y = H; g.add(ceil);
 
     var lampMat = new T.MeshBasicMaterial({color:0xffe4c8, toneMapped:false});
@@ -624,11 +624,12 @@
     buildRoom(scene);
 
     var SLOTS = [
-      [-6.4, -3.6, 0], [-3.2, -3.6, 0], [0, -3.6, 0], [3.2, -3.6, 0], [6.4, -3.6, 0],
-      [-6.4, 1.9, Math.PI], [-3.2, 1.9, Math.PI], [0, 1.9, Math.PI], [3.2, 1.9, Math.PI], [6.4, 1.9, Math.PI]
+      [-6.4, -2.4, Math.PI], [-3.2, -2.4, Math.PI], [0, -2.4, Math.PI], [3.2, -2.4, Math.PI], [6.4, -2.4, Math.PI],
+      [-6.4, 0.8, 0], [-3.2, 0.8, 0], [0, 0.8, 0], [3.2, 0.8, 0], [6.4, 0.8, 0]
     ];
     var agents = opt.agents || [];
     var desks = [], labelsEl = opt.labels, selectedId = null, introLabels = true;
+    setTimeout(function(){ if (introLabels){ introLabels = false; needsRender = true; } }, 2600);
     labelsEl.innerHTML = "";
 
     var spots = [];
@@ -691,10 +692,10 @@
     scene.add(dust);
 
     var narrow = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
-    var az = 0.40, pol = narrow ? 1.04 : 1.14, radius = narrow ? 4.35 : 12.4;
+    var az = 0.40, pol = narrow ? 1.1 : 1.14, radius = narrow ? 5.6 : 12.4;
     var azMin = -0.6, azMax = 1.3, polMin = 0.92, polMax = 1.2, rMin = 6, rMax = 19;
     var azT = az, polT = pol, rT = radius, rHome = radius;
-    var target = new T.Vector3(0, narrow ? 1.22 : 1.45, narrow ? -0.3 : 0.1), tgtT = target.clone();
+    var target = new T.Vector3(0, narrow ? 1.3 : 1.45, narrow ? -0.9 : 0.1), tgtT = target.clone();
     var autoSpin = true;
     var pointers = {}, lastX = 0, lastY = 0, pinchStart = 0, rStart = 0, dragged = false, pinched = false, downX = 0, downY = 0;
 
@@ -763,7 +764,8 @@
       camera.aspect = w/h;
       var hfov = 62*Math.PI/180;
       var fov = 2*Math.atan(Math.tan(hfov/2)/Math.max(0.42, camera.aspect))*180/Math.PI;
-      camera.fov = Math.max(42, Math.min(72, fov));
+      /* tall screens: a narrower vertical fov so the room fills the stage instead of leaving a band */
+      camera.fov = (camera.aspect < 0.85) ? 54 : Math.max(42, Math.min(72, fov));
       camera.updateProjectionMatrix();
       needsRender = true;
     }
