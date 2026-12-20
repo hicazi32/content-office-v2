@@ -562,6 +562,14 @@
     return g;
   }
 
+  function setLabel(el, name, on){
+    el.className = "lbl" + (on ? " on" : "");
+    el.textContent = "";
+    var dot = document.createElement("span"); dot.className = "ld";
+    el.appendChild(dot);
+    el.appendChild(document.createTextNode(name == null ? "" : String(name)));
+  }
+
   /* ---------- build ---------- */
   function build(opt){
     var canvas = opt.canvas;
@@ -660,14 +668,14 @@
       var bulb = new T.Mesh(new T.SphereGeometry(0.1, 14, 10), bulbMat);
       bulb.position.y = 2.4; lamp.add(bulb);
       var halo = new T.Sprite(new T.SpriteMaterial({map:glowT, color:0xffffff, transparent:true, opacity:0, depthWrite:false, blending:T.AdditiveBlending}));
+      halo.visible = false;
       halo.scale.set(2.6, 2.6, 1); halo.position.y = 2.34; lamp.add(halo);
       var pool = new T.Mesh(new T.PlaneGeometry(2.2, 2.2), new T.MeshBasicMaterial({map:glowT, color:0xff5566, transparent:true, opacity:0, depthWrite:false, blending:T.AdditiveBlending}));
-      pool.rotation.x = -Math.PI/2; pool.position.set(0, d.topY + 0.012, 0); lamp.add(pool);
+      pool.rotation.x = -Math.PI/2; pool.position.set(0, d.topY + 0.012, 0); pool.visible = false; lamp.add(pool);
 
       var el = document.createElement("div");
-      el.className = "lbl" + (a.state === "working" ? " on" : "");
       el.setAttribute("data-id", a.id);
-      el.innerHTML = '<span class="ld"></span>' + (a.name || "");
+      setLabel(el, a.name, a.state === "working");
       el.addEventListener("click", (function(id){ return function(ev){ ev.stopPropagation(); document.dispatchEvent(new CustomEvent("openagent", {detail:id})); }; })(a.id));
       labelsEl.appendChild(el);
 
@@ -748,7 +756,8 @@
     canvas.addEventListener("pointercancel", onUp, {passive:true});
 
     function resize(){
-      var w = canvas.clientWidth || 320, h = canvas.clientHeight || 320;
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
       renderer.setSize(w, h, false);
       camera.aspect = w/h;
       var hfov = 62*Math.PI/180;
@@ -807,7 +816,7 @@
 
     function tick(){
       requestAnimationFrame(tick);
-      if (document.hidden) return;
+      if (document.hidden || !canvas.clientWidth) return;
       var now = (window.performance && performance.now()) ? performance.now() : Date.now();
       if (!needsRender && now-lastDraw < 33) return;
       var gap = now-lastDraw; lastDraw = now;
@@ -822,7 +831,7 @@
       animatePeople(t);
       dust.rotation.y = t*0.01;
       applyCamera();
-      if (labelTick % 24 === 0) renderer.shadowMap.needsUpdate = true;
+      if (labelTick % 60 === 0) renderer.shadowMap.needsUpdate = true;
       labelTick++;
       renderer.render(scene, camera);
       needsRender = false;
@@ -845,16 +854,16 @@
       var byId = {}; (list||[]).forEach(function(a){ byId[a.id] = a; });
       var working = [];
       for (var i=0;i<desks.length;i++){
-        var d = desks[i], a = byId[d.agent.id] || d.agent;
+        var d = desks[i], a = byId[d.agent.id] || {id:d.agent.id, name:d.agent.name, state:"unknown"};
         d.agent = a;
         var on = (a.state === "working");
         d.on = on;
         d.bulbMat.color.setHex(on ? 0xff5566 : 0x6a6a72);
+        d.halo.visible = on; d.pool.visible = on;
         d.halo.material.opacity = on ? 0.5 : 0;
         d.pool.material.opacity = on ? 0.45 : 0;
         d.shade.material.emissive.setHex(on ? 0x3a0b12 : 0x000000);
-        d.label.className = "lbl" + (on ? " on" : "");
-        d.label.innerHTML = '<span class="ld"></span>' + (a.name || "");
+        setLabel(d.label, a.name, on);
         if (on) working.push(d);
       }
       for (var s=0;s<spots.length;s++){
@@ -873,7 +882,7 @@
 
     applyCamera(); resize(); applyStates(opt.agents || []);
     requestAnimationFrame(tick);
-    return {update: applyStates};
+    return {update: applyStates, dispose: function(){}};
   }
 
   window.Office3 = {build: build};

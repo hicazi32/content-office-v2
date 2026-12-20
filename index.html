@@ -370,6 +370,9 @@
       .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
       .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   }
+  function safeUrl(u){
+    try { var x = new URL(String(u), location.href); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch(e){ return ""; }
+  }
   function pad(n){ return n < 10 ? "0" + n : "" + n; }
   function fmtDateTime(iso){
     var d = new Date(iso);
@@ -396,21 +399,30 @@
 
   /* ---------- data ---------- */
 
+  var seq = 0, rawLast = "";
   function load(){
+    var my = ++seq;
     fetch(DATA_URL + "?v=" + Date.now(), {cache:"no-store"}).then(function(r){
       if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    }).then(function(d){
+      return r.text();
+    }).then(function(txt){
+      if (my !== seq) return;
+      var d = JSON.parse(txt);
+      if (!d || typeof d !== "object") throw new Error("bad json");
+      var changed = txt !== rawLast;
+      rawLast = txt;
       state.data = d; state.source = "live";
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch(e){}
-      render();
+      if (!changed){ freshness(); return; }
+      try { localStorage.setItem(CACHE_KEY, txt); } catch(e){}
+      try { render(); } catch(e){ console.error(e); }
     }).catch(function(){
+      if (my !== seq) return;
       var cached = null;
       try { cached = localStorage.getItem(CACHE_KEY); } catch(e){}
       if (cached){
         try { state.data = JSON.parse(cached); state.source = "cache"; render(); return; } catch(e){}
       }
-      state.data = null; render();
+      state.data = null; state.source = "error"; render();
     });
   }
 
@@ -527,7 +539,7 @@
     var vs = v.versions || {};
     var out = '<div class="versions">';
     [["9:16","9:16"],["4:5","4:5"]].forEach(function(d){
-      var url = vs[d[0]];
+      var url = safeUrl(vs[d[0]]);
       if (url) out += '<a class="ver on" href="' + esc(url) + '" target="_blank" rel="noopener">▸ نسخة ' + d[1] + '</a>';
       else out += '<span class="ver off">نسخة ' + d[1] + ' · غير متوفر</span>';
     });
@@ -617,24 +629,31 @@
       : '<div class="empty">' + (main.length ? "ما في فيديو بهذي الحالة." : "ما في بيانات فيديوهات بعد.") + '</div>';
 
     if (archived.length && state.filter === "all"){
-      var total = archived.reduce(function(a, v){ return a + (v.count || 1); }, 0);
-      html += '<details class="archivebox"><summary>أرشيف · ' + total + ' ملف (اضغط للفتح)</summary>' +
+      var total = archived.reduce(function(s2, v){ var c = Math.floor(Number(v.count)); return s2 + (isFinite(c) && c > 0 ? c : 1); }, 0);
+      html += '<details class="archivebox"><summary>أرشيف · ' + esc(total) + ' ملف (اضغط للفتح)</summary>' +
         '<div class="archiveinner">' + archived.map(videoCard).join("") + '</div></details>';
     }
     $("videoList").innerHTML = html;
   }
 
   /* ---------- 3D office (office.js) ---------- */
-  var office = null;
+  var office = null, noGL = false;
   function renderOffice(){
-    var agents = (state.data && state.data.agents) || [];
-    if (!window.Office3) return;
-    if (!office){
-      office = window.Office3.build({canvas:$("scene"), labels:$("labels"), agents:agents, hint:$("hint")});
-      if (!office) $("stage").innerHTML = '<div class="nogl">جهازك ما بيدعم WebGL. القائمة تحت فيها كل الوكلاء.</div>';
-    } else {
-      office.update(agents);
+    var agents = (state.data && Array.isArray(state.data.agents)) ? state.data.agents.filter(Boolean) : [];
+    if (!window.Office3 || noGL) return;
+    var sig = agents.map(function(a){ return a && a.id; }).join("|");
+    if (office && office.sig !== sig){
+      if (office.dispose) office.dispose();
+      office = null;
+      var c = $("scene"), n = c.cloneNode(false);
+      c.parentNode.replaceChild(n, c);
     }
+    if (!office){
+      if (!agents.length) return;
+      office = window.Office3.build({canvas:$("scene"), labels:$("labels"), agents:agents, hint:$("hint")});
+      if (!office){ noGL = true; $("stage").innerHTML = '<div class="nogl">جهازك ما بيدعم WebGL. القائمة تحت فيها كل الوكلاء.</div>'; return; }
+      office.sig = sig;
+    } else office.update(agents);
   }
 
   /* ---------- views ---------- */
@@ -699,7 +718,9 @@
   window.addEventListener("hashchange", function(){
     setView(location.hash === "#videos" ? "videos" : "agents");
   });
-  setInterval(function(){ if (state.source === "live") load(); }, 60000);
+  setInterval(function(){ if (!document.hidden) load(); }, 60000);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) load(); });
+  window.addEventListener("online", load);
 })();
 </script>
 </body>
