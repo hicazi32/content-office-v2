@@ -1,4 +1,4 @@
-/* build 2026-12-20T07:12Z lamp-cones */
+/* build 2026-12-20T07:40Z idle-baseline-review */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -523,6 +523,7 @@
       for (var j3=0;j3<b.items.length;j3++){
         var it = b.items[j3];
         if (it.parent) it.parent.remove(it);
+        if (it.geometry && it.geometry.dispose) it.geometry.dispose();
       }
       root.add(mm);
     }
@@ -688,13 +689,13 @@
   function build(opt){
     var canvas = opt.canvas;
     if (!T) return null;
+    var small = Math.min(window.innerWidth, window.innerHeight) < 560;
     var renderer;
     try {
       renderer = new T.WebGLRenderer({canvas:canvas, antialias:true, alpha:false, powerPreference:"high-performance"});
     } catch(e){ return null; }
     if (!renderer.getContext()) return null;
-
-    var small = Math.min(window.innerWidth, window.innerHeight) < 560;
+    var rafId = 0, running = true, disposed = false;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.0 : 1.5));
     if ("outputEncoding" in renderer && T.sRGBEncoding) renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -864,11 +865,23 @@
     canvas.addEventListener("pointerdown", onDown, {passive:true});
     canvas.addEventListener("pointermove", onMove, {passive:true});
     canvas.addEventListener("pointerup", onUp, {passive:true});
-    canvas.addEventListener("pointercancel", onUp, {passive:true});
+    function onCancel(e){
+      delete pointers[e.pointerId];
+      if (Object.keys(pointers).length === 0) pinchStart = 0;
+      pinched = false; dragged = false;
+    }
+    canvas.addEventListener("pointercancel", onCancel, {passive:true});
+    function onCtxLost(e){ e.preventDefault(); running = false; }
+    function onCtxRestored(){ if (disposed) return; running = true; needsRender = true; rafId = requestAnimationFrame(tick); }
+    canvas.addEventListener("webglcontextlost", onCtxLost, false);
+    canvas.addEventListener("webglcontextrestored", onCtxRestored, false);
 
     function resize(){
       var w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
+      /* device class and pixel ratio can change on rotation or when a window is resized */
+      var smallNow = Math.min(w, h) < 560;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, smallNow ? 1.0 : 1.5));
       renderer.setSize(w, h, false);
       /* labels sit inside the stage, which runs under the fixed tab bar on phones: keep them clear of it */
       labelMaxY = h - 30;
@@ -936,7 +949,7 @@
           P.headG.rotation.y = d.on ? Math.sin(t*0.8+ph)*0.08 : Math.sin(t*0.45+ph)*0.3;
         }
         for (var s2=0;s2<d.screens.length;s2++){
-          d.screens[s2].material.color.setScalar(d.on ? (1.0+Math.sin(t*7+ph)*0.04) : (0.24+Math.sin(t*1.8+ph)*0.03));
+          d.screens[s2].material.color.setScalar(d.on ? (1.0+Math.sin(t*7+ph)*0.04) : (0.46+Math.sin(t*1.8+ph)*0.03));
         }
         if (d.on){
           var pulse = 0.82 + Math.sin(t*2.2+ph)*0.18;
@@ -947,7 +960,8 @@
     }
 
     function tick(){
-      requestAnimationFrame(tick);
+      if (!running) return;
+      rafId = requestAnimationFrame(tick);
       if (document.hidden || !canvas.clientWidth) return;
       var now = (window.performance && performance.now()) ? performance.now() : Date.now();
       if (!needsRender && now-lastDraw < 33) return;
@@ -968,7 +982,7 @@
       if (labelTick % 18 === 0 && desks.length){
         screenIdx = (screenIdx + 1) % desks.length;
         var sd = desks[screenIdx];
-        if (sd.screens) for (var si = 0; si < sd.screens.length; si++) paintScreen(sd.screens[si].userData.screen, sd.agent, sd.on, t);
+        if (sd.on && sd.screens) for (var si = 0; si < sd.screens.length; si++) paintScreen(sd.screens[si].userData.screen, sd.agent, sd.on, t);
       }
       if (labelTick % 60 === 0) renderer.shadowMap.needsUpdate = true;
       labelTick++;
@@ -980,8 +994,8 @@
       }
     }
 
-    document.addEventListener("closeagent", function(){ selectedId = null; needsRender = true; });
-    document.addEventListener("openagent", function(e){
+    function onCloseAgent(){ selectedId = null; needsRender = true; }
+    function onOpenAgent(e){
       selectedId = e.detail;
       for (var i=0;i<desks.length;i++){
         if (desks[i].agent.id === e.detail){
@@ -989,7 +1003,9 @@
           tgtT.set(p.x*0.7, 1.1, p.z*0.7); rT = Math.min(rT, 9.5); autoSpin = false; needsRender = true;
         }
       }
-    });
+    }
+    document.addEventListener("closeagent", onCloseAgent);
+    document.addEventListener("openagent", onOpenAgent);
 
     function applyStates(list){
       var byId = {}; (list||[]).forEach(function(a){ byId[a.id] = a; });
@@ -999,12 +1015,13 @@
         d.agent = a;
         var on = (a.state === "working");
         d.on = on;
-        d.bulbMat.color.setHex(on ? 0xff5566 : 0x6a6a72);
+        d.bulbMat.color.setHex(on ? 0xff5566 : 0x9a8d7e);
         d.halo.visible = on; d.pool.visible = on; if (d.cone) d.cone.visible = on;
         d.halo.material.opacity = on ? 0.42 : 0;
         d.pool.material.opacity = on ? 0.38 : 0;
-        d.shade.material.emissive.setHex(on ? 0x3a0b12 : 0x000000);
+        d.shade.material.emissive.setHex(on ? 0x3a0b12 : 0x1a120e);
         setLabel(d.label, a.name, on);
+        if (d.screens) for (var sk = 0; sk < d.screens.length; sk++) paintScreen(d.screens[sk].userData.screen, a, on, 0);
         if (on) working.push(d);
       }
       for (var s=0;s<spots.length;s++){
@@ -1026,8 +1043,40 @@
       var pd = desks[pi];
       if (pd.screens) for (var pj = 0; pj < pd.screens.length; pj++) paintScreen(pd.screens[pj].userData.screen, pd.agent, pd.on, 0);
     }
-    requestAnimationFrame(tick);
-    return {update: applyStates, dispose: function(){}};
+    rafId = requestAnimationFrame(tick);
+
+    /* full teardown: the page rebuilds the scene whenever the agent list changes */
+    function dispose(){
+      if (disposed) return;
+      disposed = true; running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      document.removeEventListener("closeagent", onCloseAgent);
+      document.removeEventListener("openagent", onOpenAgent);
+      window.removeEventListener("resize", resize);
+      if (window.visualViewport) window.visualViewport.removeEventListener("resize", resize);
+      canvas.removeEventListener("pointerdown", onDown);
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerup", onUp);
+      canvas.removeEventListener("pointercancel", onCancel);
+      canvas.removeEventListener("webglcontextlost", onCtxLost);
+      canvas.removeEventListener("webglcontextrestored", onCtxRestored);
+      scene.traverse(function(o){
+        if (o.geometry && o.geometry.dispose) o.geometry.dispose();
+        var m = o.material;
+        if (!m) return;
+        (Array.isArray(m) ? m : [m]).forEach(function(mm){
+          ["map","emissiveMap","alphaMap","lightMap","envMap"].forEach(function(k){
+            if (mm[k] && mm[k].dispose) mm[k].dispose();
+          });
+          if (mm.dispose) mm.dispose();
+        });
+      });
+      try { if (scene.environment && scene.environment.dispose) scene.environment.dispose(); } catch(e){}
+      try { renderer.dispose(); } catch(e){}
+      try { if (renderer.forceContextLoss) renderer.forceContextLoss(); } catch(e){}
+      if (window.__dbg && window.__dbg.renderer === renderer) window.__dbg = null;
+    }
+    return {update: applyStates, dispose: dispose};
   }
 
   window.Office3 = {build: build};

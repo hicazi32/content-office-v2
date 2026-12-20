@@ -501,7 +501,7 @@
   }
 
   function renderAgents(){
-    var agents = (state.data && state.data.agents) || [];
+    var agents = (state.data && Array.isArray(state.data.agents)) ? state.data.agents.filter(Boolean) : [];
     var counts = {working:0, idle:0, stopped:0, unknown:0};
     agents.forEach(function(a){ counts[a.state] = (counts[a.state] || 0) + 1; });
 
@@ -548,7 +548,7 @@
   }
 
   function platsBlock(v){
-    var pl = v.platforms || [];
+    var pl = Array.isArray(v.platforms) ? v.platforms.filter(Boolean) : [];
     if (!pl.length) return "";
     var out = '<div class="plats">';
     pl.forEach(function(p){
@@ -597,7 +597,7 @@
   }
 
   function renderVideos(){
-    var vids = (state.data && state.data.videos) || [];
+    var vids = (state.data && Array.isArray(state.data.videos)) ? state.data.videos.filter(Boolean) : [];
     var counts = {working:0, rejected:0, scheduled:0, published:0};
     vids.forEach(function(v){
       if (["script","voice","render","qa"].indexOf(v.status) > -1) counts.working++;
@@ -642,7 +642,7 @@
   function renderOffice(){
     var agents = (state.data && Array.isArray(state.data.agents)) ? state.data.agents.filter(Boolean) : [];
     if (!window.Office3 || noGL) return;
-    var sig = agents.map(function(a){ return a && a.id; }).join("|");
+    var sig = JSON.stringify(agents.map(function(a){ return (a && a.id) || ""; }));
     if (office && office.sig !== sig){
       if (office.dispose) office.dispose();
       office = null;
