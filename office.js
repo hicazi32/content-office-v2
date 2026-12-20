@@ -356,9 +356,9 @@
       part("elbowBall", skinC, 0, 0, 0, elbow);
       if (!PGEO.sleeve) PGEO.sleeve = new T.CapsuleGeometry(0.046, 0.06, 5, 10);
       part("sleeve", shirtC, 0, -0.04, 0, elbow);
-      if (!PGEO.fore) PGEO.fore = new T.CapsuleGeometry(0.036, 0.075, 5, 10);
+      if (!PGEO.fore) PGEO.fore = new T.CapsuleGeometry(0.040, 0.075, 5, 10);
       part("fore", skinC, 0, -0.115, 0, elbow);
-      if (!PGEO.hand) PGEO.hand = new T.SphereGeometry(0.044, 12, 10);
+      if (!PGEO.hand) PGEO.hand = new T.SphereGeometry(0.046, 12, 10);
       var hand = part("hand", skinC, 0, -0.175, -0.012, elbow, 1.05, 0.7, 1.2);
       return {shoulder:shoulder, elbow:elbow, hand:hand};
     }
