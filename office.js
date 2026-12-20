@@ -1,4 +1,4 @@
-/* build 2026-12-20T06:57Z perf-merge */
+/* build 2026-12-20T07:12Z lamp-cones */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -215,6 +215,16 @@
       r.addColorStop(0.25,"rgba(255,120,130,.7)");
       r.addColorStop(1,"rgba(224,27,43,0)");
       g.fillStyle = r; g.fillRect(0,0,w,h);
+    });
+  }
+
+  function coneTex(){
+    return cv(64,128,function(g,w,h){
+      var gr = g.createLinearGradient(0,0,0,h);
+      gr.addColorStop(0,"rgba(255,255,255,.95)");
+      gr.addColorStop(0.5,"rgba(255,160,170,.5)");
+      gr.addColorStop(1,"rgba(255,90,110,0)");
+      g.fillStyle = gr; g.fillRect(0,0,w,h);
     });
   }
 
@@ -741,7 +751,7 @@
     }
 
 
-    var glowT = glowTex();
+    var glowT = glowTex(), coneGrad = null;
     for (var i = 0; i < Math.min(agents.length, SLOTS.length); i++){
       var a = agents[i], slot = SLOTS[i];
       var d = makeDesk(i);
@@ -767,6 +777,10 @@
       halo.scale.set(2.6, 2.6, 1); halo.position.y = 2.34; lamp.add(halo);
       var pool = new T.Mesh(new T.PlaneGeometry(2.2, 2.2), new T.MeshBasicMaterial({map:glowT, color:0xff5566, transparent:true, opacity:0, depthWrite:false, blending:T.AdditiveBlending}));
       pool.rotation.x = -Math.PI/2; pool.position.set(0, d.topY + 0.012, 0); pool.visible = false; lamp.add(pool);
+      if (!coneGrad) coneGrad = coneTex();
+      var coneH = Math.max(0.9, 2.4 - d.topY);
+      var cone = new T.Mesh(new T.ConeGeometry(0.82, coneH, 24, 1, true), new T.MeshBasicMaterial({map:coneGrad, color:0xff97a0, transparent:true, opacity:0.28, depthWrite:false, blending:T.AdditiveBlending, side:T.DoubleSide, toneMapped:false}));
+      cone.position.y = 2.4 - coneH/2; cone.scale.set(1.42, 1, 0.44); cone.visible = false; cone.renderOrder = 2; lamp.add(cone);
 
       var el = document.createElement("div");
       el.setAttribute("data-id", a.id);
@@ -775,7 +789,7 @@
       labelsEl.appendChild(el);
 
       desks.push({group:d.group, screens:d.screens, person:d.person, topY:d.topY, agent:a,
-        bulb:bulb, bulbMat:bulbMat, shade:shade, halo:halo, pool:pool, label:el, on:false, phase:i*0.77,
+        bulb:bulb, bulbMat:bulbMat, shade:shade, halo:halo, pool:pool, cone:cone, label:el, on:false, phase:i*0.77,
         anchor:new T.Vector3(slot[0], 1.42, slot[1] + (slot[2] ? -0.62 : 0.62))});
     }
 
@@ -986,7 +1000,7 @@
         var on = (a.state === "working");
         d.on = on;
         d.bulbMat.color.setHex(on ? 0xff5566 : 0x6a6a72);
-        d.halo.visible = on; d.pool.visible = on;
+        d.halo.visible = on; d.pool.visible = on; if (d.cone) d.cone.visible = on;
         d.halo.material.opacity = on ? 0.42 : 0;
         d.pool.material.opacity = on ? 0.38 : 0;
         d.shade.material.emissive.setHex(on ? 0x3a0b12 : 0x000000);
