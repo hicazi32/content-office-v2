@@ -102,6 +102,7 @@
   }
   .lbl .ld{width:6px;height:6px;border-radius:50%;background:#4a4a52;flex:0 0 auto}
   .lbl.on{border-color:rgba(224,27,43,.7);background:rgba(28,6,10,.86);box-shadow:0 0 12px rgba(224,27,43,.35)}
+  .lbl:not(.on){opacity:.62}
   .lbl.on .ld{background:var(--red2);box-shadow:0 0 7px var(--red2)}
   .hint{
     position:absolute;z-index:3;bottom:calc(10px + var(--barH));inset-inline-start:50%;transform:translateX(50%);
@@ -327,7 +328,7 @@
 </nav>
 
 <script src="three.min.js?v=2026-12-20T10:05Z"></script>
-<script src="office.js?v=2026-12-20T21:20Z"></script>
+<script src="office.js?v=2026-12-20T21:25Z"></script>
 <script>
 (function(){
   "use strict";
@@ -379,7 +380,8 @@
     perplexity:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
     grok:'<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></svg>',
     deepseek:'<svg viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg>',
-    kimi:'<svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>'
+    kimi:'<svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>',
+    copilot:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>'
   };
 
   var PLATFORMS = {
