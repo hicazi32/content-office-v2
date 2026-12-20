@@ -1,4 +1,4 @@
-/* build 2026-12-20T07:40Z idle-baseline-review */
+/* build 2026-12-20T07:52Z instancing-people-furniture */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -250,58 +250,71 @@
   var SHIRTS = [0x3f6f9a, 0x8a4a3a, 0x4a7a5a, 0x6a5a8a, 0x9a7b3a, 0x2f5f6a, 0xa8503f, 0x556074, 0x7a3f5a, 0x3f7a72];
   var PANTS  = [0x2a2f3a, 0x3a3028, 0x22252c, 0x3c3a34, 0x2c2a38];
 
+  /* people are drawn as one InstancedMesh per body part for the whole room:
+     the rig built here carries only transforms, the geometry lives in those meshes */
+  var PERSON_KINDS = {}, PGEO = {};
+  var PROUGH = {shoe:[0.7,0.1], thigh:[0.9,0.02], shin:[0.9,0.02], hips:[0.9,0.02], leg:[0.9,0.02],
+    chest:[0.88,0.02], collar:[0.88,0.02], upArm:[0.88,0.02], head:[0.85,0.02], fore:[0.85,0.02], hand:[0.85,0.02],
+    hair:[0.9,0], bun:[0.9,0], beard:[0.9,0], glasses:[0.3,0.6]};
+
+  function part(kind, color, x, y, z, parent, sx, sy, sz){
+    var n = new T.Object3D();
+    n.position.set(x || 0, y || 0, z || 0);
+    if (sx != null) n.scale.set(sx, sy, sz);
+    var list = PERSON_KINDS[kind] || (PERSON_KINDS[kind] = []);
+    list.push({node:n, color:color});
+    if (parent) parent.add(n);
+    return n;
+  }
+
   function makePerson(i, standing){
-    var skin = std(SKINS[i % SKINS.length], 0.85, 0.02);
-    var hair = std(HAIRS[i % HAIRS.length], 0.9, 0.0);
-    var shirt = std(SHIRTS[i % SHIRTS.length], 0.88, 0.02);
-    var pants = std(PANTS[i % PANTS.length], 0.9, 0.02);
-    var shoe  = std(0x15151a, 0.7, 0.1);
+    var skinC = SKINS[i % SKINS.length], hairC = HAIRS[i % HAIRS.length],
+        shirtC = SHIRTS[i % SHIRTS.length], pantsC = PANTS[i % PANTS.length], shoeC = 0x15151a;
     var g = new T.Group();
     var P = {};
     var seat = standing ? 0 : 0.44;
     var hipsY = standing ? 0.92 : seat + 0.06;
 
-    function bx(w,h,d,mat,x,y,z){
-      var m = new T.Mesh(new T.BoxGeometry(w,h,d), mat);
-      m.position.set(x,y,z); m.castShadow = true; m.receiveShadow = true; g.add(m); return m;
+    function bx(kind, w, h, d, color, x, y, z){
+      if (!PGEO[kind]) PGEO[kind] = new T.BoxGeometry(w, h, d);
+      return part(kind, color, x, y, z, g);
     }
     if (standing){
       [-0.1, 0.1].forEach(function(x){
-        bx(0.14, 0.78, 0.16, pants, x, 0.46, 0);
-        bx(0.15, 0.07, 0.24, shoe, x, 0.035, -0.03);
+        bx("leg", 0.14, 0.78, 0.16, pantsC, x, 0.46, 0);
+        bx("shoe", 0.15, 0.07, 0.24, shoeC, x, 0.035, -0.03);
       });
     } else {
       [-0.1, 0.1].forEach(function(x){
-        bx(0.15, 0.14, 0.4, pants, x, hipsY - 0.04, -0.19);
-        bx(0.13, 0.42, 0.14, pants, x, 0.24, -0.38);
-        bx(0.14, 0.07, 0.24, shoe, x, 0.035, -0.42);
+        bx("thigh", 0.15, 0.14, 0.4, pantsC, x, hipsY - 0.04, -0.19);
+        bx("shin", 0.13, 0.42, 0.14, pantsC, x, 0.24, -0.38);
+        bx("shoe", 0.15, 0.07, 0.24, shoeC, x, 0.035, -0.42);
       });
     }
-    bx(0.34, 0.16, 0.26, pants, 0, hipsY, 0);
+    bx("hips", 0.34, 0.16, 0.26, pantsC, 0, hipsY, 0);
 
     var torso = new T.Group(); g.add(torso);
-    var chest = new T.Mesh(new T.CapsuleGeometry(0.155, 0.3, 5, 12), shirt);
-    chest.position.set(0, hipsY + 0.26, 0); chest.scale.set(1.2, 1, 0.85);
-    chest.castShadow = true; chest.receiveShadow = true; torso.add(chest);
-    var collar = new T.Mesh(new T.CylinderGeometry(0.075, 0.09, 0.08, 12), shirt);
-    collar.position.set(0, hipsY + 0.47, 0); torso.add(collar);
+    if (!PGEO.chest) PGEO.chest = new T.CapsuleGeometry(0.155, 0.3, 5, 12);
+    part("chest", shirtC, 0, hipsY + 0.26, 0, torso, 1.2, 1, 0.85);
+    if (!PGEO.collar) PGEO.collar = new T.CylinderGeometry(0.075, 0.09, 0.08, 12);
+    part("collar", shirtC, 0, hipsY + 0.47, 0, torso);
 
     var headG = new T.Group(); headG.position.set(0, hipsY + 0.56, 0); torso.add(headG);
-    var head = new T.Mesh(new T.SphereGeometry(0.135, 18, 14), skin);
-    head.scale.set(0.95, 1.06, 0.96); head.castShadow = true; headG.add(head);
-    var hairCap = new T.Mesh(new T.SphereGeometry(0.142, 16, 12, 0, Math.PI*2, 0, Math.PI*0.6), hair);
-    hairCap.position.y = 0.008; hairCap.castShadow = true; headG.add(hairCap);
+    if (!PGEO.head) PGEO.head = new T.SphereGeometry(0.135, 18, 14);
+    part("head", skinC, 0, 0, 0, headG, 0.95, 1.06, 0.96);
+    if (!PGEO.hair) PGEO.hair = new T.SphereGeometry(0.142, 16, 12, 0, Math.PI*2, 0, Math.PI*0.6);
+    part("hair", hairC, 0, 0.008, 0, headG);
     if (i % 3 === 1){
-      var bun = new T.Mesh(new T.SphereGeometry(0.06, 12, 10), hair);
-      bun.position.set(0, 0.01, 0.14); headG.add(bun);
+      if (!PGEO.bun) PGEO.bun = new T.SphereGeometry(0.06, 12, 10);
+      part("bun", hairC, 0, 0.01, 0.14, headG);
     }
     if (i % 4 === 2){
-      var beard = new T.Mesh(new T.SphereGeometry(0.095, 12, 10, 0, Math.PI*2, Math.PI*0.52, Math.PI*0.48), hair);
-      beard.position.set(0, -0.02, -0.02); beard.scale.set(0.95, 0.8, 0.95); headG.add(beard);
+      if (!PGEO.beard) PGEO.beard = new T.SphereGeometry(0.095, 12, 10, 0, Math.PI*2, Math.PI*0.52, Math.PI*0.48);
+      part("beard", hairC, 0, -0.02, -0.02, headG, 0.95, 0.8, 0.95);
     }
     if (i % 5 === 0){
-      var gl = new T.Mesh(new T.BoxGeometry(0.21, 0.04, 0.015), std(0x101014, 0.3, 0.6));
-      gl.position.set(0, 0.008, -0.13); headG.add(gl);
+      if (!PGEO.glasses) PGEO.glasses = new T.BoxGeometry(0.21, 0.04, 0.015);
+      part("glasses", 0x101014, 0, 0.008, -0.13, headG);
     }
     P.headG = headG;
 
@@ -309,13 +322,13 @@
       var shoulder = new T.Group();
       shoulder.position.set(side * 0.19, hipsY + 0.36, 0);
       torso.add(shoulder);
-      var upper = new T.Mesh(new T.CapsuleGeometry(0.052, 0.19, 4, 8), shirt);
-      upper.position.set(0, -0.12, 0); upper.castShadow = true; shoulder.add(upper);
+      if (!PGEO.upArm) PGEO.upArm = new T.CapsuleGeometry(0.052, 0.19, 4, 8);
+      part("upArm", shirtC, 0, -0.12, 0, shoulder);
       var elbow = new T.Group(); elbow.position.set(0, -0.23, 0); shoulder.add(elbow);
-      var fore = new T.Mesh(new T.CapsuleGeometry(0.045, 0.17, 4, 8), skin);
-      fore.position.set(0, -0.1, 0); fore.castShadow = true; elbow.add(fore);
-      var hand = new T.Mesh(new T.SphereGeometry(0.055, 10, 8), skin);
-      hand.position.set(0, -0.21, 0); hand.scale.set(0.9, 1.2, 0.75); elbow.add(hand);
+      if (!PGEO.fore) PGEO.fore = new T.CapsuleGeometry(0.045, 0.17, 4, 8);
+      part("fore", skinC, 0, -0.1, 0, elbow);
+      if (!PGEO.hand) PGEO.hand = new T.SphereGeometry(0.055, 10, 8);
+      var hand = part("hand", skinC, 0, -0.21, 0, elbow, 0.9, 1.2, 0.75);
       return {shoulder:shoulder, elbow:elbow, hand:hand};
     }
     var armL = arm(-1), armR = arm(1);
@@ -475,57 +488,88 @@
 
   /* ---------- room ---------- */
 
-  /* collapse static meshes that share a material into one mesh (draw-call reduction) */
+  /* collapse static meshes that share a finish into one vertex-coloured mesh (draw-call reduction) */
+  var MAT_BUCKETS = null;
+  function bucketMats(){
+    if (!MAT_BUCKETS) MAT_BUCKETS = {
+      matte: std(0xffffff, 0.85, 0.05, {vertexColors:true}),
+      satin: std(0xffffff, 0.58, 0.05, {vertexColors:true}),
+      metal: std(0xffffff, 0.35, 0.85, {vertexColors:true})
+    };
+    return MAT_BUCKETS;
+  }
+
   function mergeStatic(root, skip){
     root.updateMatrixWorld(true);
     var inv = new T.Matrix4().copy(root.matrixWorld).invert();
     var list = [];
     root.traverse(function(o){
       if (!o.isMesh || o.isInstancedMesh || Array.isArray(o.material)) return;
+      var m = o.material;
+      if (!m || m.map || m.transparent || m.isMeshBasicMaterial || m.side === T.DoubleSide) return;
       if (skip && skip(o)) return;
       list.push(o);
     });
     var buckets = {}, order = [];
     for (var i=0;i<list.length;i++){
-      var o = list[i], key = o.material.uuid;
-      if (!buckets[key]) { buckets[key] = {mat:o.material, items:[]}; order.push(key); }
-      buckets[key].items.push(o);
+      var o = list[i], m = o.material;
+      var fin = (m.metalness >= 0.5) ? "metal" : (m.roughness < 0.7 ? "satin" : "matte");
+      /* keep shadow casters apart: the ceiling must not swallow the key light */
+      var key = fin + (o.castShadow ? "|c" : "|n");
+      if (!buckets[key]) { buckets[key] = []; order.push(key); }
+      buckets[key].push(o);
     }
+    var mats = bucketMats(), dead = [];
     for (var k=0;k<order.length;k++){
-      var b = buckets[order[k]];
-      if (b.items.length < 2) continue;
-      var geos = [], total = 0, hasUV = true;
-      for (var j=0;j<b.items.length;j++){
-        var src = b.items[j];
+      var items = buckets[order[k]];
+      if (items.length < 2) continue;
+      var parts = [], total = 0;
+      for (var j=0;j<items.length;j++){
+        var src = items[j];
         var g2 = src.geometry.index ? src.geometry.toNonIndexed() : src.geometry.clone();
         g2.applyMatrix4(new T.Matrix4().copy(inv).multiply(src.matrixWorld));
-        if (!g2.attributes.uv) hasUV = false;
+        parts.push({g:g2, c:src.material.color});
         total += g2.attributes.position.count;
-        geos.push(g2);
       }
-      var pos = new Float32Array(total*3), nor = new Float32Array(total*3);
-      var uv = hasUV ? new Float32Array(total*2) : null;
+      var pos = new Float32Array(total*3), nor = new Float32Array(total*3), col = new Float32Array(total*3);
       var off = 0;
-      for (var j2=0;j2<geos.length;j2++){
-        var gg = geos[j2];
+      for (var j2=0;j2<parts.length;j2++){
+        var gg = parts[j2].g, cc = parts[j2].c, n = gg.attributes.position.count;
         pos.set(gg.attributes.position.array, off*3);
-        nor.set(gg.attributes.normal.array, off*3);
-        if (uv) uv.set(gg.attributes.uv.array, off*2);
-        off += gg.attributes.position.count;
+        if (gg.attributes.normal) nor.set(gg.attributes.normal.array, off*3);
+        for (var v=0; v<n; v++){
+          col[(off+v)*3] = cc.r; col[(off+v)*3+1] = cc.g; col[(off+v)*3+2] = cc.b;
+        }
+        off += n;
         gg.dispose();
       }
       var merged = new T.BufferGeometry();
       merged.setAttribute('position', new T.BufferAttribute(pos, 3));
       merged.setAttribute('normal', new T.BufferAttribute(nor, 3));
-      if (uv) merged.setAttribute('uv', new T.BufferAttribute(uv, 2));
-      var mm = new T.Mesh(merged, b.mat);
-      mm.castShadow = true; mm.receiveShadow = true;
-      for (var j3=0;j3<b.items.length;j3++){
-        var it = b.items[j3];
+      merged.setAttribute('color', new T.BufferAttribute(col, 3));
+      var mm = new T.Mesh(merged, mats[order[k].split("|")[0]]);
+      mm.castShadow = order[k].indexOf("|c") > 0; mm.receiveShadow = true;
+      for (var j3=0;j3<items.length;j3++){
+        var it = items[j3];
         if (it.parent) it.parent.remove(it);
         if (it.geometry && it.geometry.dispose) it.geometry.dispose();
+        if (it.material) dead.push(it.material);
       }
       root.add(mm);
+    }
+    /* release source materials nothing else still uses */
+    if (dead.length){
+      var top = root; while (top.parent) top = top.parent;
+      var used = {};
+      top.traverse(function(o){
+        var m = o.material;
+        if (!m) return;
+        (Array.isArray(m) ? m : [m]).forEach(function(mm){ used[mm.uuid] = 1; });
+      });
+      for (var d=0;d<dead.length;d++){
+        var dm = dead[d];
+        if (!used[dm.uuid] && dm.dispose) dm.dispose();
+      }
     }
   }
 
@@ -742,6 +786,8 @@
     ];
     var agents = opt.agents || [];
     var desks = [], labelsEl = opt.labels, selectedId = null, introLabels = false;
+    var lampPos = [];
+    PERSON_KINDS = {}; MAT_BUCKETS = null;
     labelsEl.innerHTML = "";
 
     var spots = [];
@@ -763,16 +809,13 @@
       d.agent = a;
 
       var lamp = new T.Group(); lamp.position.set(slot[0], 0, slot[1]); scene.add(lamp);
-      var cord = new T.Mesh(new T.CylinderGeometry(0.008,0.008, 1.0, 6), std(0x1a1b20, 0.7, 0.4));
-      cord.position.y = 3.1; lamp.add(cord);
       var shadeMat = std(0x2a2b31, 0.5, 0.5, {side:T.DoubleSide});
       var shade = new T.Mesh(new T.ConeGeometry(0.3, 0.24, 24, 1, true), shadeMat);
       shade.position.y = 2.5; shade.rotation.x = Math.PI; lamp.add(shade);
-      var capm = new T.Mesh(new T.CylinderGeometry(0.3,0.3,0.03,24), std(0x232429, 0.6, 0.5));
-      capm.position.y = 2.62; lamp.add(capm);
-      var bulbMat = new T.MeshBasicMaterial({color:0x6a6a72, toneMapped:false});
+      var bulbMat = new T.MeshBasicMaterial({color:0x9a8d7e, toneMapped:false});
       var bulb = new T.Mesh(new T.SphereGeometry(0.1, 14, 10), bulbMat);
       bulb.position.y = 2.4; lamp.add(bulb);
+      lampPos.push([slot[0], slot[1]]);
       var halo = new T.Sprite(new T.SpriteMaterial({map:glowT, color:0xffffff, transparent:true, opacity:0, depthWrite:false, blending:T.AdditiveBlending}));
       halo.visible = false;
       halo.scale.set(2.6, 2.6, 1); halo.position.y = 2.34; lamp.add(halo);
@@ -793,6 +836,50 @@
         bulb:bulb, bulbMat:bulbMat, shade:shade, halo:halo, pool:pool, cone:cone, label:el, on:false, phase:i*0.77,
         anchor:new T.Vector3(slot[0], 1.42, slot[1] + (slot[2] ? -0.62 : 0.62))});
     }
+
+    /* cords and caps are identical in every lamp: one instanced mesh each */
+    if (lampPos.length){
+      var lq = new T.Quaternion(), ls = new T.Vector3(1,1,1), lp = new T.Vector3(), lm = new T.Matrix4();
+      var lampInst = function(geo, mat, y){
+        var im = new T.InstancedMesh(geo, mat, lampPos.length);
+        im.castShadow = true; im.receiveShadow = false; im.frustumCulled = false;
+        for (var li=0; li<lampPos.length; li++){
+          lp.set(lampPos[li][0], y, lampPos[li][1]);
+          lm.compose(lp, lq, ls);
+          im.setMatrixAt(li, lm);
+        }
+        scene.add(im);
+        return im;
+      };
+      lampInst(new T.CylinderGeometry(0.008,0.008,1.0,6), std(0x1a1b20,0.7,0.4), 3.1);
+      lampInst(new T.CylinderGeometry(0.3,0.3,0.03,24), std(0x232429,0.6,0.5), 2.62);
+    }
+
+    /* every person in the room shares one instanced mesh per body part */
+    var peopleMeshes = [];
+    for (var pk in PERSON_KINDS){
+      var plist = PERSON_KINDS[pk];
+      if (!plist.length || !PGEO[pk]) continue;
+      var prg = PROUGH[pk] || [0.88, 0.02];
+      var pim = new T.InstancedMesh(PGEO[pk], new T.MeshStandardMaterial({color:0xffffff, roughness:prg[0], metalness:prg[1]}), plist.length);
+      pim.castShadow = true; pim.receiveShadow = true; pim.frustumCulled = false;
+      pim.instanceMatrix.setUsage(T.DynamicDrawUsage);
+      var pcol = new T.Color();
+      for (var pj=0; pj<plist.length; pj++) pim.setColorAt(pj, pcol.setHex(plist[pj].color));
+      if (pim.instanceColor) pim.instanceColor.needsUpdate = true;
+      pim.userData.kind = pk;
+      scene.add(pim);
+      peopleMeshes.push(pim);
+    }
+    function updatePeople(){
+      for (var i2=0; i2<desks.length; i2++) desks[i2].group.updateMatrixWorld(true);
+      for (var k2=0; k2<peopleMeshes.length; k2++){
+        var im2 = peopleMeshes[k2], lst2 = PERSON_KINDS[im2.userData.kind];
+        for (var j2=0; j2<lst2.length; j2++) im2.setMatrixAt(j2, lst2[j2].node.matrixWorld);
+        im2.instanceMatrix.needsUpdate = true;
+      }
+    }
+    updatePeople();
 
     var dustGeo = new T.BufferGeometry(), N = 180, pos = new Float32Array(N*3);
     for (var k=0;k<N;k++){ pos[k*3]=(Math.random()-0.5)*22; pos[k*3+1]=Math.random()*3.4; pos[k*3+2]=(Math.random()-0.5)*18; }
@@ -977,6 +1064,7 @@
       az += (azT-az)*0.12; pol += (polT-pol)*0.12; radius += (rT-radius)*0.12;
       target.lerp(tgtT, 0.1);
       animatePeople(t);
+      updatePeople();
       dust.rotation.y = t*0.01;
       applyCamera();
       if (labelTick % 18 === 0 && desks.length){
