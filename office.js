@@ -467,9 +467,9 @@
 
     var led = new T.MeshBasicMaterial({color:0xff2b3c, toneMapped:false});
     var l1 = new T.Mesh(new T.BoxGeometry(9.0, 0.04, 0.04), led); l1.position.set(0, 2.7, -D/2 + 0.17); g.add(l1);
-    var l2 = new T.Mesh(new T.BoxGeometry(0.04, 0.04, D), led); l2.position.set(-W/2 + 0.16, 3.12, 0); g.add(l2);
-    var l3 = new T.Mesh(new T.BoxGeometry(0.04, 0.04, D), led); l3.position.set(W/2 - 0.16, 3.12, 0); g.add(l3);
-    var l4 = new T.Mesh(new T.BoxGeometry(W, 0.04, 0.04), led); l4.position.set(0, 3.12, -D/2 + 0.17); g.add(l4);
+    var l2 = new T.Mesh(new T.BoxGeometry(0.04, 0.04, D), led); l2.position.set(-W/2 + 0.16, H - 0.18, 0); g.add(l2);
+    var l3 = new T.Mesh(new T.BoxGeometry(0.04, 0.04, D), led); l3.position.set(W/2 - 0.16, H - 0.18, 0); g.add(l3);
+    var l4 = new T.Mesh(new T.BoxGeometry(W, 0.04, 0.04), led); l4.position.set(0, H - 0.18, -D/2 + 0.17); g.add(l4);
 
     var signTex = cv(1024,256,function(x,w,h){
       x.clearRect(0,0,w,h);
@@ -633,8 +633,8 @@
     var downlights = [];
     for (var dl = 0; dl < 3; dl++){
       var dsp = new T.SpotLight(0xffd9b8, 0.85, 9, 0.95, 0.95, 1.5);
-      dsp.position.set([-5.4, 0, 5.4][dl], 3.15, [ -2.2, 0.6, -1.0 ][dl]);
-      dsp.target.position.set([-5.4, 0, 5.4][dl], 0, [ -2.2, 0.6, -1.0 ][dl]);
+      dsp.position.set([-5.4, 0, 5.4][dl], 3.1, [-2.2, 0.6, -1.0][dl]);
+      dsp.target.position.set([-5.4, 0, 5.4][dl], 0, [-2.2, 0.6, -1.0][dl]);
       scene.add(dsp); scene.add(dsp.target); downlights.push(dsp);
     }
 
@@ -682,9 +682,10 @@
     var dust = new T.Points(dustGeo, new T.PointsMaterial({color:0xffd8c8, size:0.028, transparent:true, opacity:0.3, depthWrite:false, blending:T.AdditiveBlending}));
     scene.add(dust);
 
-    var az = 0.40, pol = 1.02, radius = 12.4;
+    var narrow = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
+    var az = 0.40, pol = 1.02, radius = narrow ? 8.6 : 12.4;
     var azMin = -0.6, azMax = 1.3, polMin = 0.5, polMax = 1.26, rMin = 6, rMax = 26;
-    var azT = az, polT = pol, rT = radius;
+    var azT = az, polT = pol, rT = radius, rHome = radius;
     var target = new T.Vector3(0, 1.05, 0.2), tgtT = target.clone();
     var autoSpin = true;
     var pointers = {}, lastX = 0, lastY = 0, pinchStart = 0, rStart = 0, dragged = false, pinched = false, downX = 0, downY = 0;
@@ -752,7 +753,7 @@
       camera.aspect = w/h;
       var hfov = 62*Math.PI/180;
       var fov = 2*Math.atan(Math.tan(hfov/2)/Math.max(0.42, camera.aspect))*180/Math.PI;
-      camera.fov = Math.max(42, Math.min(92, fov));
+      camera.fov = Math.max(42, Math.min(72, fov));
       camera.updateProjectionMatrix();
       needsRender = true;
     }
