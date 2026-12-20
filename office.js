@@ -256,7 +256,7 @@
   var PROUGH = {shoe:[0.7,0.1], thigh:[0.9,0.02], shin:[0.9,0.02], hips:[0.9,0.02], leg:[0.9,0.02],
     chest:[0.88,0.02], collar:[0.88,0.02], upArm:[0.88,0.02], head:[0.85,0.02], fore:[0.85,0.02], hand:[0.85,0.02],
     hair:[0.9,0], bun:[0.9,0], beard:[0.9,0], glasses:[0.3,0.6],
-    neck:[0.85,0.02], shoulder:[0.88,0.02], belt:[0.6,0.2]};
+    neck:[0.85,0.02], shoulder:[0.88,0.02], belt:[0.6,0.2], elbowBall:[0.85,0.02], sleeve:[0.88,0.02]};
 
   function part(kind, color, x, y, z, parent, sx, sy, sz){
     var n = new T.Object3D();
@@ -273,12 +273,16 @@
         shirtC = SHIRTS[i % SHIRTS.length], pantsC = PANTS[i % PANTS.length], shoeC = 0x15151a;
     var g = new T.Group();
     var P = {};
-    var seat = standing ? 0 : 0.44;
+    var seat = standing ? 0 : 0.72;
     var hipsY = standing ? 0.92 : seat + 0.06;
 
     function bx(kind, w, h, d, color, x, y, z){
       if (!PGEO[kind]) PGEO[kind] = new T.BoxGeometry(w, h, d);
       return part(kind, color, x, y, z, g);
+    }
+    function bxIn(kind, w, h, d, color, x, y, z, parent){
+      if (!PGEO[kind]) PGEO[kind] = new T.BoxGeometry(w, h, d);
+      return part(kind, color, x, y, z, parent);
     }
     if (standing){
       [-0.1, 0.1].forEach(function(x){
@@ -286,22 +290,37 @@
         bx("shoe", 0.15, 0.07, 0.24, shoeC, x, 0.035, -0.03);
       });
     } else {
-      [-0.1, 0.1].forEach(function(x){
-        bx("thigh", 0.15, 0.14, 0.4, pantsC, x, hipsY - 0.04, -0.19);
-        bx("shin", 0.13, 0.42, 0.14, pantsC, x, 0.24, -0.38);
-        bx("shoe", 0.15, 0.07, 0.24, shoeC, x, 0.035, -0.42);
+      /* seated legs are rigged: hip group -> thigh, knee group -> shin and shoe,
+         so a shift of weight or a foot tap moves the whole leg instead of a loose box */
+      var legs = {};
+      var kneeY = hipsY - 0.04;                 /* knees ride at hip height */
+      var shinLen = kneeY - 0.075;              /* long enough to keep the foot on the floor */
+      var shinKey = "shin" + Math.round(shinLen * 1000);
+      if (!PGEO[shinKey]) PGEO[shinKey] = new T.CapsuleGeometry(0.062, Math.max(0.06, shinLen - 0.11), 5, 10);
+      [-1, 1].forEach(function(side){
+        var leg = new T.Group();
+        leg.position.set(side * 0.1, kneeY, 0);
+        g.add(leg);
+        bxIn("thigh", 0.15, 0.14, 0.4, pantsC, 0, 0, -0.19, leg);
+        var knee = new T.Group();
+        knee.position.set(0, 0, -0.38);
+        leg.add(knee);
+        part(shinKey, pantsC, 0, -shinLen / 2, 0, knee);
+        bxIn("shoe", 0.15, 0.07, 0.24, shoeC, 0, -shinLen - 0.015, -0.04, knee);
+        legs[side < 0 ? "L" : "R"] = {leg: leg, knee: knee};
       });
+      P.legL = legs.L; P.legR = legs.R;
     }
     bx("hips", 0.34, 0.16, 0.26, pantsC, 0, hipsY, 0);
     bx("belt", 0.355, 0.045, 0.275, 0x14151a, 0, hipsY + 0.075, 0);
 
     var torso = new T.Group(); g.add(torso);
     if (!PGEO.chest) PGEO.chest = new T.CapsuleGeometry(0.155, 0.3, 5, 12);
-    part("chest", shirtC, 0, hipsY + 0.26, 0, torso, 1.2, 1, 0.85);
+    part("chest", shirtC, 0, hipsY + 0.26, 0, torso, 1.08, 1, 0.8);
     if (!PGEO.collar) PGEO.collar = new T.CylinderGeometry(0.075, 0.09, 0.08, 12);
     part("collar", shirtC, 0, hipsY + 0.47, 0, torso);
 
-    var headG = new T.Group(); headG.position.set(0, hipsY + 0.56, 0); torso.add(headG);
+    var headG = new T.Group(); headG.position.set(0, hipsY + 0.545, 0); torso.add(headG);
     if (!PGEO.head) PGEO.head = new T.SphereGeometry(0.135, 18, 14);
     part("head", skinC, 0, 0, 0, headG, 0.95, 1.06, 0.96);
     if (!PGEO.hair) PGEO.hair = new T.SphereGeometry(0.142, 16, 12, 0, Math.PI*2, 0, Math.PI*0.6);
@@ -318,29 +337,38 @@
       if (!PGEO.glasses) PGEO.glasses = new T.BoxGeometry(0.21, 0.04, 0.015);
       part("glasses", 0x101014, 0, 0.008, -0.13, headG);
     }
-    if (!PGEO.neck) PGEO.neck = new T.CylinderGeometry(0.052, 0.062, 0.09, 10);
-    part("neck", skinC, 0, hipsY + 0.49, 0, torso);
+    if (!PGEO.neck) PGEO.neck = new T.CylinderGeometry(0.055, 0.07, 0.14, 12);
+    part("neck", skinC, 0, hipsY + 0.47, 0, torso);
     P.headG = headG;
 
     function arm(side){
+      /* shoulder starts inside the chest, so the sleeve grows out of the body with no gap */
       var shoulder = new T.Group();
-      shoulder.position.set(side * 0.19, hipsY + 0.36, 0);
+      shoulder.position.set(side * 0.145, hipsY + 0.33, 0);
       torso.add(shoulder);
-      if (!PGEO.shoulder) PGEO.shoulder = new T.SphereGeometry(0.072, 12, 10);
-      part("shoulder", shirtC, 0, 0.01, 0, shoulder, 1, 0.9, 0.95);
-      if (!PGEO.upArm) PGEO.upArm = new T.CapsuleGeometry(0.052, 0.19, 4, 8);
-      part("upArm", shirtC, 0, -0.12, 0, shoulder);
-      var elbow = new T.Group(); elbow.position.set(0, -0.23, 0); shoulder.add(elbow);
-      if (!PGEO.fore) PGEO.fore = new T.CapsuleGeometry(0.045, 0.17, 4, 8);
-      part("fore", skinC, 0, -0.1, 0, elbow);
-      if (!PGEO.hand) PGEO.hand = new T.SphereGeometry(0.055, 10, 8);
-      var hand = part("hand", skinC, 0, -0.21, 0, elbow, 0.9, 1.2, 0.75);
+      if (!PGEO.shoulderCap) PGEO.shoulderCap = new T.SphereGeometry(0.07, 14, 12);
+      part("shoulderCap", shirtC, 0, 0.01, 0, shoulder, 1.0, 0.95, 1.0);
+      if (!PGEO.upArm) PGEO.upArm = new T.CapsuleGeometry(0.048, 0.155, 5, 10);
+      part("upArm", shirtC, 0, -0.085, 0, shoulder);
+      /* elbow: a small joint ball the forearm turns on */
+      var elbow = new T.Group(); elbow.position.set(0, -0.205, 0); shoulder.add(elbow);
+      if (!PGEO.elbowBall) PGEO.elbowBall = new T.SphereGeometry(0.045, 12, 10);
+      part("elbowBall", skinC, 0, 0, 0, elbow);
+      if (!PGEO.sleeve) PGEO.sleeve = new T.CapsuleGeometry(0.046, 0.06, 5, 10);
+      part("sleeve", shirtC, 0, -0.04, 0, elbow);
+      if (!PGEO.fore) PGEO.fore = new T.CapsuleGeometry(0.036, 0.075, 5, 10);
+      part("fore", skinC, 0, -0.115, 0, elbow);
+      if (!PGEO.hand) PGEO.hand = new T.SphereGeometry(0.044, 12, 10);
+      var hand = part("hand", skinC, 0, -0.175, -0.012, elbow, 1.05, 0.7, 1.2);
       return {shoulder:shoulder, elbow:elbow, hand:hand};
     }
     var armL = arm(-1), armR = arm(1);
     if (!standing){
-      armL.shoulder.rotation.x = 1.0; armR.shoulder.rotation.x = 1.0;
-      armL.elbow.rotation.x = -0.62; armR.elbow.rotation.x = -0.62;
+      /* seated at a desk: upper arm a little forward, elbow flexed so the forearm
+         comes up to the keyboard. Both arms bend the same way a person's do. */
+      armL.shoulder.rotation.x = 0.26; armR.shoulder.rotation.x = 0.26;
+      armL.elbow.rotation.x = 0.85; armR.elbow.rotation.x = 0.85;
+      armL.shoulder.rotation.z = 0.16; armR.shoulder.rotation.z = -0.16;
     } else {
       armL.shoulder.rotation.x = 0.12; armR.shoulder.rotation.x = 0.12;
     }
@@ -381,6 +409,7 @@
 
     /* top */
     box(dW, 0.09, dD, topMat, 0, topY, 0);
+    var surf = topY + 0.045;   /* the real top face: props sit on this, not inside the slab */
     if (v === 1){
       box(0.85, 0.06, 0.95, topMat, -dW/2 + 0.42, topY, 0.65);
       box(0.07, topY - 0.06, 0.07, metal, -dW/2 + 0.42, (topY-0.06)/2, 1.05);
@@ -432,7 +461,7 @@
     function addScreen(cx, w, h, kind){
       var neck = new T.Mesh(new T.CylinderGeometry(0.022, 0.03, 0.22, 8), metal);
       neck.position.set(cx, topY + 0.11, -dD/2 + 0.2); neck.castShadow = true; g.add(neck);
-      box(0.26, 0.02, 0.14, metal, cx, topY + 0.01, -dD/2 + 0.2);
+      box(0.26, 0.02, 0.14, metal, cx, surf + 0.01, -dD/2 + 0.2);
       box(w, h, 0.035, dark, cx, topY + 0.2 + h/2, -dD/2 + 0.2);
       /* bezel: a thin frame so the panel reads as a monitor, not a sticker */
       box(w, 0.018, 0.045, dark, cx, topY + 0.2 + h + 0.008, -dD/2 + 0.203);
@@ -454,19 +483,31 @@
     else { addScreen(0, 0.78, 0.46, kinds[i%4]); }
 
     if (i % 5 === 2){
-      box(0.42, 0.025, 0.3, metal, -0.6, topY + 0.02, 0.12);
-      var ls = box(0.4, 0.26, 0.02, dark, -0.6, topY + 0.15, -0.03);
+      box(0.42, 0.025, 0.3, metal, -0.6, surf + 0.012, 0.12);
+      var ls = box(0.4, 0.26, 0.02, dark, -0.6, surf + 0.15, -0.03);
       ls.rotation.x = -0.22;
     }
 
-    /* keyboard, mouse, props */
-    box(0.44, 0.022, 0.15, dark, 0, topY + 0.015, 0.06);
-    var mouse = new T.Mesh(new T.SphereGeometry(0.035, 10, 8), dark);
-    mouse.scale.set(1, 0.65, 1.3); mouse.position.set(0.33, topY + 0.025, 0.06); mouse.castShadow = true; g.add(mouse);
+    /* keyboard, mouse, props — everything rests on the desk surface, in front of the screen */
+    box(0.46, 0.016, 0.16, std(0x1c1e24, 0.5, 0.35), 0, surf + 0.008, 0.20);
+    for (var kr = 0; kr < 4; kr++){
+      box(0.41, 0.008, 0.022, std(0xe9e9ee, 0.65, 0.02), 0, surf + 0.019, 0.146 + kr * 0.036);
+    }
+    box(0.22, 0.005, 0.17, std(0x17181d, 0.9, 0), 0.36, surf + 0.003, 0.20);
+    var mouse = new T.Mesh(new T.SphereGeometry(0.032, 12, 10), std(0xe4e4e8, 0.45, 0.05));
+    mouse.scale.set(1, 0.55, 1.35); mouse.position.set(0.36, surf + 0.021, 0.20); mouse.castShadow = true; g.add(mouse);
     var mug = new T.Mesh(new T.CylinderGeometry(0.042, 0.036, 0.1, 14), std(i%2?0xf0eee8:0xd0202f, 0.5, 0.05));
-    mug.position.set(-0.66, topY + 0.05, 0.06); mug.castShadow = true; g.add(mug);
-    var papers = box(0.24, 0.008, 0.17, std(0xe8e5dc, 0.9, 0), 0.6, topY + 0.015, 0.1);
-    papers.rotation.y = 0.2;
+    mug.position.set(-0.62, surf + 0.05, 0.20); mug.castShadow = true; g.add(mug);
+    var papers = box(0.24, 0.008, 0.17, std(0xe8e5dc, 0.9, 0), 0.66, surf + 0.004, 0.20);
+    papers.rotation.y = 0.16;
+    if (i % 2 === 0){
+      var pad = box(0.18, 0.012, 0.24, std(0x3a3d46, 0.85, 0.02), -0.62, surf + 0.006, -0.02);
+      pad.rotation.y = -0.08;
+    }
+    if (i % 3 === 1){
+      var glass = new T.Mesh(new T.CylinderGeometry(0.033, 0.028, 0.11, 12), std(0xdfe7ea, 0.25, 0.1));
+      glass.position.set(-0.42, surf + 0.055, 0.24); glass.castShadow = true; g.add(glass);
+    }
     var potG = new T.Group(); potG.position.set(-0.8, topY + 0.03, -0.16); g.add(potG);
     potG.add(new T.Mesh(new T.CylinderGeometry(0.065, 0.05, 0.09, 12), std(0x2a2320, 0.8, 0.05)));
     var leafM = std(0x2f5a3a, 0.8, 0.02);
@@ -476,7 +517,7 @@
     });
     if (i % 3 === 0){
       for (var b=0;b<3;b++){
-        var bk = box(0.18, 0.03, 0.13, std([0x8c1a24,0x3a3a44,0x6b6b74][b], 0.85, 0.02), 0.78, topY + 0.03 + b*0.03, -0.14);
+        var bk = box(0.18, 0.03, 0.13, std([0x8c1a24,0x3a3a44,0x6b6b74][b], 0.85, 0.02), 0.78, surf + 0.015 + b*0.03, -0.14);
         bk.rotation.y = (b-1)*0.09;
       }
     }
@@ -487,7 +528,7 @@
 
     /* chair */
     if (!standing){
-      var chair = new T.Group(); chair.position.set(0, 0, 0.92); g.add(chair);
+      var chair = new T.Group(); chair.position.set(0, 0, 0.42); g.add(chair);
       var cc = std(CHAIRCOL[i % CHAIRCOL.length], 0.85, 0.05);
       var cb = new T.Mesh(new T.CylinderGeometry(0.2,0.2,0.03,16), dark); cb.position.y = 0.035; chair.add(cb);
       for (var s5=0;s5<5;s5++){
@@ -496,21 +537,21 @@
         spk.position.set(Math.cos(ang)*0.16, 0.035, Math.sin(ang)*0.16);
         spk.rotation.y = -ang; chair.add(spk);
       }
-      var col2 = new T.Mesh(new T.CylinderGeometry(0.032,0.032,0.24,10), metal); col2.position.y = 0.18; chair.add(col2);
-      var seat = new T.Mesh(new T.BoxGeometry(0.5,0.07,0.46), cc); seat.position.y = 0.42; seat.castShadow = true; chair.add(seat);
-      var back = new T.Mesh(new T.BoxGeometry(0.48,0.54,0.06), cc); back.position.set(0,0.7,0.24); back.rotation.x = -0.09; back.castShadow = true; chair.add(back);
-      var rail = new T.Mesh(new T.BoxGeometry(0.5,0.07,0.09), cc); rail.position.set(0,0.965,0.285); rail.rotation.x = -0.09; rail.castShadow = true; chair.add(rail);
+      var col2 = new T.Mesh(new T.CylinderGeometry(0.032,0.032,0.54,10), metal); col2.position.y = 0.33; chair.add(col2);
+      var seat = new T.Mesh(new T.BoxGeometry(0.44,0.055,0.4), cc); seat.position.y = 0.70; seat.castShadow = true; chair.add(seat);
+      var back = new T.Mesh(new T.BoxGeometry(0.32,0.34,0.026), cc); back.position.set(0,0.90,0.205); back.rotation.x = -0.09; back.castShadow = true; chair.add(back);
+      var rail = new T.Mesh(new T.BoxGeometry(0.34,0.03,0.04), cc); rail.position.set(0,1.075,0.235); rail.rotation.x = -0.09; rail.castShadow = true; chair.add(rail);
       [-1, 1].forEach(function(sd){
         var wing = new T.Mesh(new T.BoxGeometry(0.16,0.5,0.055), cc);
-        wing.position.set(sd*0.25, 0.7, 0.215); wing.rotation.set(-0.09, -sd*0.42, 0); wing.castShadow = true; chair.add(wing);
+        wing.position.set(sd*0.19, 0.9, 0.215); wing.rotation.set(-0.09, -sd*0.42, 0); wing.castShadow = true; chair.add(wing);
       });
-      var lip = new T.Mesh(new T.BoxGeometry(0.52,0.05,0.07), cc); lip.position.set(0,0.44,-0.24); lip.castShadow = true; chair.add(lip);
-      [-0.28,0.28].forEach(function(x){ var ar = new T.Mesh(new T.BoxGeometry(0.05,0.05,0.3), dark); ar.position.set(x,0.52,0.04); chair.add(ar); });
+      var lip = new T.Mesh(new T.BoxGeometry(0.52,0.05,0.07), cc); lip.position.set(0,0.72,-0.24); lip.castShadow = true; chair.add(lip);
+      [-0.28,0.28].forEach(function(x){ var ar = new T.Mesh(new T.BoxGeometry(0.05,0.05,0.3), dark); ar.position.set(x,0.80,0.04); chair.add(ar); });
     }
 
     /* person */
     var pp = makePerson(i, standing);
-    pp.group.position.set(0, 0, standing ? 0.4 : 0.92);
+    pp.group.position.set(0, 0, standing ? 0.4 : 0.42);
     if (standing) pp.group.rotation.y = Math.PI;
     g.add(pp.group);
 
@@ -831,7 +872,7 @@
 
     var SLOTS = [
       [-6.4, -2.4, Math.PI], [-3.2, -2.4, Math.PI], [0, -2.4, Math.PI], [3.2, -2.4, Math.PI], [6.4, -2.4, Math.PI],
-      [-6.4, 0.8, 0], [-3.2, 0.8, 0], [0, 0.8, 0], [3.2, 0.8, 0], [6.4, 0.8, 0]
+      [-4.8, 0.8, 0], [-1.6, 0.8, 0], [1.6, 0.8, 0], [4.8, 0.8, 0], [6.4, 0.8, 0]
     ];
     var agents = opt.agents || [];
     var desks = [], labelsEl = opt.labels, selectedId = null, introLabels = false;
@@ -881,7 +922,8 @@
       el.addEventListener("click", (function(id){ return function(ev){ ev.stopPropagation(); document.dispatchEvent(new CustomEvent("openagent", {detail:id})); }; })(a.id));
       labelsEl.appendChild(el);
 
-      desks.push({group:d.group, screens:d.screens, person:d.person, topY:d.topY, agent:a,
+      var deskRnd = mulberry(0x9e3779b9 ^ (i * 2654435761));
+      desks.push({group:d.group, screens:d.screens, person:d.person, topY:d.topY, agent:a, rnd:deskRnd,
         bulb:bulb, bulbMat:bulbMat, shade:shade, halo:halo, pool:pool, cone:cone, label:el, on:false, phase:i*0.77,
         sA:seedOf(i,1), sB:seedOf(i,2), sC:seedOf(i,3),
         anchor:new T.Vector3(slot[0], 1.42, slot[1] + (slot[2] ? -0.62 : 0.62))});
@@ -1088,7 +1130,9 @@
       for (var i=0;i<desks.length;i++){
         var d = desks[i];
         v3.copy(d.anchor).project(camera);
-        var vis = d.on || (selectedId != null && d.agent.id === selectedId);
+        /* every desk is named, so the whole team reads at a glance;
+           the working ones stay red and bright, the rest sit back at lower contrast */
+        var vis = true;
         if (v3.z > 1 || !vis){ d.label.style.display = "none"; continue; }
         d.label.style.display = "block";
         var lw = (d.label._w || d.label.offsetWidth || 90) / 2 + 5;
@@ -1110,59 +1154,139 @@
       return Math.sin(Math.PI * (p / dur));
     }
 
+    /* ---------- behaviour ----------
+       One small clock per person. A person is always in one of a few states (typing,
+       paused, looking, reaching, leaning back, resting); each state lasts a random
+       while and the body eases toward that state's pose. Nothing is a metronome, and
+       two people never share a rhythm. */
+    function mulberry(seed){
+      var a = seed >>> 0;
+      return function(){
+        a = (a + 0x6D2B79F5) >>> 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function pickBehaviour(d, t){
+      var r = d.rnd, on = d.on;
+      var opts = on
+        ? ["type","type","type","pause","look","reach","lean"]
+        : ["rest","rest","look","lean","pause"];
+      var st = opts[Math.floor(r() * opts.length)];
+      d.beh = st;
+      d.behFrom = t;
+      d.behUntil = t + (st === "type"  ? 3.0 + r() * 4.5
+                      : st === "pause" ? 1.0 + r() * 1.8
+                      : st === "look"  ? 2.0 + r() * 2.6
+                      : st === "reach" ? 1.8 + r() * 1.4
+                      : st === "lean"  ? 2.4 + r() * 3.0
+                      :                   2.2 + r() * 3.4);
+      if (st === "reach") d.reachSide = r() < 0.5 ? -1 : 1;
+      if (st === "look")  d.lookTo = r() * 2 - 1;
+      if (st === "type")  d.tapRate = 1.5 + r() * 0.9;
+    }
+
+    /* slow, incommensurate drift: never repeats on a human timescale */
+    function drift(t, ph, k){
+      return Math.sin(t * 0.31 * k + ph) * 0.5 + Math.sin(t * 0.53 * k + ph * 1.7) * 0.3 +
+             Math.sin(t * 0.87 * k + ph * 2.3) * 0.2;
+    }
+
     function animatePeople(t){
-      for (var i=0;i<desks.length;i++){
+      for (var i = 0; i < desks.length; i++){
         var d = desks[i], P = d.person, ph = d.phase;
-        var on = d.on, sA = d.sA, sB = d.sB, sC = d.sC;
-        /* each person types at their own rate, pauses on their own clock */
-        var typeRate = 7.2 + sA * 4.6;
-        var pause = on ? env(t, 6.0 + sB * 5.0, 0.9 + sC * 0.8, ph * 2.7) : 0;
-        var reach = on ? env(t, 15.0 + sC * 9.0, 1.5, ph * 4.1) : 0;
-        var settle = on ? 0 : env(t, 12.0 + sB * 7.0, 2.2, ph * 1.9);
+        if (!d.beh || t >= d.behUntil) pickBehaviour(d, t);
+        var dt = d.lastT == null ? 0.016 : Math.min(0.05, Math.max(0, t - d.lastT));
+        d.lastT = t;
+        var e = 1 - Math.exp(-dt * 3.2);          /* ease factor, ~0.3 s to settle */
+        var beh = d.beh, on = d.on;
+        var breathe = Math.sin(t * (2 * Math.PI / 4.6) + ph);   /* one slow breath every 4.6 s */
+        var micro = drift(t, ph, 1) * 0.5;
+
+        /* ---- targets ---- */
+        var aLx = 0.26, aLe = 0.85, aLz = 0.16;
+        var aRx = 0.26, aRe = 0.85, aRz = -0.16;
+        var tX = 0, tY = 0, hX = 0.10, hY = 0;
+        var lL = 0, kL = 0, lR = 0, kR = 0;
+
+        if (beh === "type"){
+          var rate = d.tapRate || 1.8;
+          var w1 = Math.sin(t * 2 * Math.PI * rate + ph * 5.1);
+          var w2 = Math.sin(t * 2 * Math.PI * rate * 0.97 + ph * 5.1 + 1.9);
+          aLx += w1 * 0.012; aLe += w1 * 0.045;
+          aRx += w2 * 0.012; aRe += w2 * 0.045;
+          hX = 0.13 + micro * 0.02;
+        } else if (beh === "pause"){
+          aLx = 0.24; aRx = 0.25; aLe = 0.90; aRe = 0.88;
+          hX = 0.06; hY = micro * 0.05;
+          kR = Math.sin(t * 2 * Math.PI * 1.3 + ph) * 0.012;   /* a slow foot tap */
+        } else if (beh === "look"){
+          aLx = 0.26; aRx = 0.27; aLe = 0.87; aRe = 0.87;
+          hY = (d.lookTo || 0) * 0.30 + micro * 0.04;
+          hX = 0.05 + micro * 0.02;
+          tY = (d.lookTo || 0) * 0.05;
+        } else if (beh === "reach"){
+          var side = d.reachSide || 1;
+          if (side > 0){ aRx = 0.55; aRe = 0.55; aRz = -0.22; }
+          else { aLx = 0.55; aLe = 0.55; aLz = 0.22; }
+          hX = 0.11; hY = side * 0.10;
+        } else if (beh === "lean"){
+          aLx = 0.18; aRx = 0.19; aLe = 0.95; aRe = 0.95;
+          tX = -0.055; hX = -0.02; hY = micro * 0.06;
+          lL = 0.03; lR = 0.03;
+        } else { /* rest */
+          aLx = 0.25; aRx = 0.26; aLe = 0.86; aRe = 0.86;
+          hX = 0.02 + micro * 0.03; hY = drift(t, ph, 0.6) * 0.12;
+        }
+
+        /* breathing rides on top of whatever the person is doing */
+        aLx += breathe * 0.008; aRx += breathe * 0.008;
+        tX += breathe * 0.004; tY += breathe * 0.003;
+
+        /* ---- ease toward the target, then apply ---- */
+        if (!d.pose) d.pose = {aLx:aLx, aLe:aLe, aLz:aLz, aRx:aRx, aRe:aRe, aRz:aRz, tX:0, tY:0, hX:hX, hY:0, lL:0, kL:0, lR:0, kR:0};
+        var pz = d.pose;
+        pz.aLx += (aLx - pz.aLx) * e; pz.aLe += (aLe - pz.aLe) * e; pz.aLz += (aLz - pz.aLz) * e;
+        pz.aRx += (aRx - pz.aRx) * e; pz.aRe += (aRe - pz.aRe) * e; pz.aRz += (aRz - pz.aRz) * e;
+        pz.tX += (tX - pz.tX) * e; pz.tY += (tY - pz.tY) * e;
+        pz.hX += (hX - pz.hX) * e; pz.hY += (hY - pz.hY) * e;
+        pz.lL += (lL - pz.lL) * e; pz.lR += (lR - pz.lR) * e;
+        pz.kL += (kL - pz.kL) * e; pz.kR += (kR - pz.kR) * e;
+
         if (P.armL){
-          var baseS = P.standing ? 0.12 : 1.0, baseE = P.standing ? 0 : -0.62;
-          if (on && !P.standing){
-            /* typing: small alternating elbow taps, hands stay on the keyboard */
-            var l = Math.sin(t*typeRate + ph*6.1) * 0.05 * (1 - pause*0.75);
-            var r = Math.sin(t*typeRate*1.09 + ph*6.1 + 2.0) * 0.05 * (1 - pause*0.75);
-            P.armL.shoulder.rotation.x = baseS + l*0.35 - pause*0.05;
-            P.armR.shoulder.rotation.x = baseS + r*0.35 - pause*0.05;
-            P.armL.elbow.rotation.x = baseE + l - pause*0.10;
-            P.armR.elbow.rotation.x = baseE + r - pause*0.10 + reach*0.22;
-            P.armL.shoulder.rotation.z = 0.02;
-            P.armR.shoulder.rotation.z = -0.02 - reach*0.10;
-          } else if (!on){
-            /* at rest: breathe, and once in a while settle back a little */
-            var br = Math.sin(t*1.1 + ph)*0.014;
-            P.armL.shoulder.rotation.x = baseS + br + settle*0.05;
-            P.armR.shoulder.rotation.x = baseS + br*0.9 + settle*0.04;
-            P.armL.elbow.rotation.x = baseE + Math.sin(t*1.05 + ph)*0.02;
-            P.armR.elbow.rotation.x = baseE + Math.sin(t*1.0 + ph*1.3)*0.02;
-            P.armL.shoulder.rotation.z = settle*0.05;
-            P.armR.shoulder.rotation.z = -settle*0.05;
-          } else {
-            P.armL.shoulder.rotation.x = baseS + Math.sin(t*1.1 + ph)*0.03;
-            P.armR.shoulder.rotation.x = baseS + Math.sin(t*1.05 + ph*1.4)*0.03;
-            P.armL.elbow.rotation.x = baseE; P.armR.elbow.rotation.x = baseE;
-            P.armL.shoulder.rotation.z = 0; P.armR.shoulder.rotation.z = 0;
-          }
+          P.armL.shoulder.rotation.x = pz.aLx;
+          P.armL.elbow.rotation.x = pz.aLe;
+          P.armL.shoulder.rotation.z = pz.aLz;
+          P.armR.shoulder.rotation.x = pz.aRx;
+          P.armR.elbow.rotation.x = pz.aRe;
+          P.armR.shoulder.rotation.z = pz.aRz;
         }
         if (P.torso){
-          P.torso.position.y = Math.sin(t*(on ? 2.4 : 1.4) + ph)*0.006;
-          P.torso.rotation.y = on ? Math.sin(t*0.6+ph)*0.035 : Math.sin(t*0.3+ph)*0.07;
-          P.torso.rotation.x = -pause*0.05 - settle*0.05;
+          P.torso.rotation.x = pz.tX;
+          P.torso.rotation.y = pz.tY;
+          P.torso.position.y = breathe * 0.004;
         }
         if (P.headG){
-          P.headG.rotation.x = on ? 0.09 + Math.sin(t*1.4+ph)*0.02 + pause*0.10 : 0.01 + Math.sin(t*0.8+ph)*0.03;
-          P.headG.rotation.y = on ? Math.sin(t*0.7+ph)*0.06 : Math.sin(t*0.42+ph)*0.26;
+          P.headG.rotation.x = pz.hX;
+          P.headG.rotation.y = pz.hY;
         }
-        for (var s2=0;s2<d.screens.length;s2++){
-          d.screens[s2].material.color.setScalar(d.on ? (1.0+Math.sin(t*7+ph)*0.04) : (0.46+Math.sin(t*1.8+ph)*0.03));
+        if (P.legL){
+          P.legL.leg.rotation.x = pz.lL;
+          P.legL.knee.rotation.x = pz.kL;
+          P.legR.leg.rotation.x = pz.lR;
+          P.legR.knee.rotation.x = pz.kR;
         }
-        if (d.on){
-          var pulse = 0.82 + Math.sin(t*2.2+ph)*0.18;
-          d.halo.material.opacity = 0.5*pulse;
-          d.pool.material.opacity = 0.45*pulse;
+
+        /* screens and lamps */
+        for (var s2 = 0; s2 < d.screens.length; s2++){
+          d.screens[s2].material.color.setScalar(on ? (1.0 + Math.sin(t * 7 + ph) * 0.04) : (0.46 + Math.sin(t * 1.8 + ph) * 0.03));
+        }
+        if (on){
+          var pulse = 0.82 + Math.sin(t * 2.2 + ph) * 0.18;
+          d.halo.material.opacity = 0.5 * pulse;
+          d.pool.material.opacity = 0.45 * pulse;
         }
       }
     }
