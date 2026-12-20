@@ -1,4 +1,4 @@
-/* build 2026-12-20T07:52Z instancing-people-furniture */
+/* build 2026-12-20T07:58Z form-furniture-characters */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -255,7 +255,8 @@
   var PERSON_KINDS = {}, PGEO = {};
   var PROUGH = {shoe:[0.7,0.1], thigh:[0.9,0.02], shin:[0.9,0.02], hips:[0.9,0.02], leg:[0.9,0.02],
     chest:[0.88,0.02], collar:[0.88,0.02], upArm:[0.88,0.02], head:[0.85,0.02], fore:[0.85,0.02], hand:[0.85,0.02],
-    hair:[0.9,0], bun:[0.9,0], beard:[0.9,0], glasses:[0.3,0.6]};
+    hair:[0.9,0], bun:[0.9,0], beard:[0.9,0], glasses:[0.3,0.6],
+    neck:[0.85,0.02], shoulder:[0.88,0.02], belt:[0.6,0.2]};
 
   function part(kind, color, x, y, z, parent, sx, sy, sz){
     var n = new T.Object3D();
@@ -292,6 +293,7 @@
       });
     }
     bx("hips", 0.34, 0.16, 0.26, pantsC, 0, hipsY, 0);
+    bx("belt", 0.355, 0.045, 0.275, 0x14151a, 0, hipsY + 0.075, 0);
 
     var torso = new T.Group(); g.add(torso);
     if (!PGEO.chest) PGEO.chest = new T.CapsuleGeometry(0.155, 0.3, 5, 12);
@@ -316,12 +318,16 @@
       if (!PGEO.glasses) PGEO.glasses = new T.BoxGeometry(0.21, 0.04, 0.015);
       part("glasses", 0x101014, 0, 0.008, -0.13, headG);
     }
+    if (!PGEO.neck) PGEO.neck = new T.CylinderGeometry(0.052, 0.062, 0.09, 10);
+    part("neck", skinC, 0, hipsY + 0.49, 0, torso);
     P.headG = headG;
 
     function arm(side){
       var shoulder = new T.Group();
       shoulder.position.set(side * 0.19, hipsY + 0.36, 0);
       torso.add(shoulder);
+      if (!PGEO.shoulder) PGEO.shoulder = new T.SphereGeometry(0.072, 12, 10);
+      part("shoulder", shirtC, 0, 0.01, 0, shoulder, 1, 0.9, 0.95);
       if (!PGEO.upArm) PGEO.upArm = new T.CapsuleGeometry(0.052, 0.19, 4, 8);
       part("upArm", shirtC, 0, -0.12, 0, shoulder);
       var elbow = new T.Group(); elbow.position.set(0, -0.23, 0); shoulder.add(elbow);
@@ -363,6 +369,10 @@
       var m = new T.Mesh(new T.BoxGeometry(w,h,d), mat);
       m.position.set(x,y,z); m.castShadow = true; m.receiveShadow = true; g.add(m); return m;
     }
+    function leg(r,h,mat,x,z){
+      var m = new T.Mesh(new T.CylinderGeometry(r, r*0.82, h, 10), mat);
+      m.position.set(x, h/2, z); m.castShadow = true; m.receiveShadow = true; g.add(m); return m;
+    }
 
     /* top */
     box(dW, 0.09, dD, topMat, 0, topY, 0);
@@ -372,26 +382,33 @@
     }
     var trim = box(dW + 0.02, 0.018, dD + 0.02, accent, 0, topY - 0.035, 0);
     trim.castShadow = false;
+    /* chamfer: a lit edge line so the top catches light instead of reading flat */
+    var edgeMat = std(new T.Color(topCol).lerp(new T.Color(0xffffff), 0.42).getHex(), 0.42, 0.05);
+    box(dW + 0.008, 0.014, 0.014, edgeMat, 0, topY + 0.044, dD/2);
+    box(dW + 0.008, 0.014, 0.014, edgeMat, 0, topY + 0.044, -dD/2);
+    box(0.014, 0.014, dD, edgeMat, dW/2, topY + 0.044, 0);
+    box(0.014, 0.014, dD, edgeMat, -dW/2, topY + 0.044, 0);
 
     /* base */
     if (v === 0){
       [-1, 1].forEach(function(k){
-        box(0.06, topY - 0.03, 0.06, metal, k*(dW/2 - 0.14), (topY-0.03)/2, -dD/2 + 0.12);
-        box(0.06, topY - 0.03, 0.06, metal, k*(dW/2 - 0.14), (topY-0.03)/2, dD/2 - 0.12);
+        leg(0.042, topY - 0.03, metal, k*(dW/2 - 0.14), -dD/2 + 0.12);
+        leg(0.042, topY - 0.03, metal, k*(dW/2 - 0.14), dD/2 - 0.12);
       });
-      box(dW - 0.24, 0.04, 0.04, metal, 0, 0.26, -dD/2 + 0.12);
+      box(dW - 0.24, 0.035, 0.035, metal, 0, 0.26, -dD/2 + 0.12);
     } else if (v === 1){
       [-1, 1].forEach(function(k){ box(0.35, topY - 0.03, dD - 0.08, metal, k*(dW/2 - 0.2), (topY-0.03)/2, 0); });
     } else if (v === 2){
       box(dW - 0.3, 0.05, 0.07, metal, 0, 0.05, 0);
-      [-1, 1].forEach(function(k){ box(0.06, topY - 0.07, 0.06, metal, k*(dW/2 - 0.2), (topY-0.07)/2, 0); });
+      [-1, 1].forEach(function(k){ leg(0.042, topY - 0.07, metal, k*(dW/2 - 0.2), 0); });
     } else if (v === 3){
       box(0.09, topY - 0.03, 0.09, metal, -dW/2 + 0.18, (topY-0.03)/2, -dD/2 + 0.14);
       box(0.09, topY - 0.03, 0.09, metal, dW/2 - 0.18, (topY-0.03)/2, -dD/2 + 0.14);
       box(dW - 0.36, 0.07, 0.09, metal, 0, 0.07, -dD/2 + 0.14);
       box(0.22, 0.36, 0.12, dark, 0, 0.38, -dD/2 + 0.24);
     } else {
-      [-1, 1].forEach(function(k){ box(0.06, topY - 0.03, dD - 0.16, metal, k*(dW/2 - 0.1), (topY-0.03)/2, 0); });
+      [-1, 1].forEach(function(k){ leg(0.046, topY - 0.03, metal, k*(dW/2 - 0.1), -dD/2 + 0.14); });
+      [-1, 1].forEach(function(k){ leg(0.046, topY - 0.03, metal, k*(dW/2 - 0.1), dD/2 - 0.14); });
       box(dW - 0.16, 0.05, 0.07, metal, 0, 0.16, dD/2 - 0.16);
     }
 
@@ -408,9 +425,13 @@
     /* monitors */
     var kinds = ["code","chart","video","dash"];
     function addScreen(cx, w, h, kind){
-      box(0.04, 0.2, 0.04, metal, cx, topY + 0.1, -dD/2 + 0.2);
+      var neck = new T.Mesh(new T.CylinderGeometry(0.022, 0.03, 0.22, 8), metal);
+      neck.position.set(cx, topY + 0.11, -dD/2 + 0.2); neck.castShadow = true; g.add(neck);
       box(0.26, 0.02, 0.14, metal, cx, topY + 0.01, -dD/2 + 0.2);
       box(w, h, 0.035, dark, cx, topY + 0.2 + h/2, -dD/2 + 0.2);
+      /* bezel: a thin frame so the panel reads as a monitor, not a sticker */
+      box(w, 0.018, 0.045, dark, cx, topY + 0.2 + h + 0.008, -dD/2 + 0.203);
+      box(w, 0.018, 0.045, dark, cx, topY + 0.2 - 0.008, -dD/2 + 0.203);
       var cvs = document.createElement("canvas"); cvs.width = 256; cvs.height = 160;
       var tex = new T.CanvasTexture(cvs);
       tex.minFilter = T.LinearFilter; tex.generateMipmaps = false;
@@ -469,6 +490,12 @@
       var col2 = new T.Mesh(new T.CylinderGeometry(0.032,0.032,0.24,10), metal); col2.position.y = 0.18; chair.add(col2);
       var seat = new T.Mesh(new T.BoxGeometry(0.5,0.07,0.46), cc); seat.position.y = 0.42; seat.castShadow = true; chair.add(seat);
       var back = new T.Mesh(new T.BoxGeometry(0.48,0.54,0.06), cc); back.position.set(0,0.7,0.24); back.rotation.x = -0.09; back.castShadow = true; chair.add(back);
+      var rail = new T.Mesh(new T.BoxGeometry(0.5,0.07,0.09), cc); rail.position.set(0,0.965,0.285); rail.rotation.x = -0.09; rail.castShadow = true; chair.add(rail);
+      [-1, 1].forEach(function(sd){
+        var wing = new T.Mesh(new T.BoxGeometry(0.16,0.5,0.055), cc);
+        wing.position.set(sd*0.25, 0.7, 0.215); wing.rotation.set(-0.09, -sd*0.42, 0); wing.castShadow = true; chair.add(wing);
+      });
+      var lip = new T.Mesh(new T.BoxGeometry(0.52,0.05,0.07), cc); lip.position.set(0,0.44,-0.24); lip.castShadow = true; chair.add(lip);
       [-0.28,0.28].forEach(function(x){ var ar = new T.Mesh(new T.BoxGeometry(0.05,0.05,0.3), dark); ar.position.set(x,0.52,0.04); chair.add(ar); });
     }
 
@@ -612,6 +639,11 @@
     /* side walls */
     wall(0.28, H, D, -W/2, H/2, 0, wallMat);
     wall(0.28, H, D, W/2, H/2, 0, wallMat);
+    /* skirting: grounds the walls against the floor */
+    var skirtMat = std(0x2b2d36, 0.6, 0.15);
+    wall(W - 0.1, 0.16, 0.05, 0, 0.08, -D/2 + 0.165, skirtMat);
+    wall(0.05, 0.16, D - 0.1, -W/2 + 0.165, 0.08, 0, skirtMat);
+    wall(0.05, 0.16, D - 0.1, W/2 - 0.165, 0.08, 0, skirtMat);
 
     var city = new T.Mesh(new T.PlaneGeometry(8.9, 1.7), new T.MeshBasicMaterial({map:cityTex(), toneMapped:false}));
     city.position.set(0, 1.75, -D/2 + 0.15); g.add(city);
