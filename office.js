@@ -1,4 +1,4 @@
-/* build 2026-12-20T06:36Z materials-screens */
+/* build 2026-12-20T06:48Z perf-baseline */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -633,7 +633,7 @@
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     renderer.shadowMap.autoUpdate = false;
 
-    var scene = new T.Scene();
+    var scene = new T.Scene(); window.__dbg = {renderer:renderer, scene:scene};
     scene.background = new T.Color(0x07070b);
     scene.fog = new T.Fog(0x07070b, 26, 60);
     var camera = new T.PerspectiveCamera(44, 1, 0.1, 160);
