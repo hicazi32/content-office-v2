@@ -1,4 +1,4 @@
-/* build 2026-12-20T06:13Z aisle-labels */
+/* build 2026-12-20T06:24Z phone-pullback */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -446,6 +446,18 @@
       var m = new T.Mesh(new T.BoxGeometry(w,h,d), mat || wallMat);
       m.position.set(x,y,z); m.receiveShadow = true; g.add(m); return m;
     }
+    /* phones look down from above the ceiling, so carry the walls up into shadow instead of showing empty sky */
+    if ((window.innerWidth / Math.max(1, window.innerHeight)) < 0.85){
+      var extTex = cv(8, 160, function(x,w,h){
+        var gd = x.createLinearGradient(0,0,0,h);
+        gd.addColorStop(0, "#07070a"); gd.addColorStop(0.6, "#101116"); gd.addColorStop(1, "#191a20");
+        x.fillStyle = gd; x.fillRect(0,0,w,h);
+      });
+      var extMat = new T.MeshBasicMaterial({map:extTex, toneMapped:false});
+      wall(W, 5.2, 0.28, 0, H + 2.6, -D/2, extMat).castShadow = false;
+      wall(0.28, 5.2, D, -W/2, H + 2.6, 0, extMat).castShadow = false;
+      wall(0.28, 5.2, D,  W/2, H + 2.6, 0, extMat).castShadow = false;
+    }
     /* back wall with window 9 wide, 0.9..2.6 */
     wall(4.5, H, 0.28, -6.75, H/2, -D/2, wallMat);
     wall(4.5, H, 0.28, 6.75, H/2, -D/2, wallMat);
@@ -692,10 +704,12 @@
     scene.add(dust);
 
     var narrow = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
-    var az = 0.40, pol = narrow ? 1.1 : 1.14, radius = narrow ? 5.6 : 12.4;
+    /* phone framing: pulled back far enough to hold the wall sign and both desk rows */
+    var PHONE = { r: 9, pol: 1.1, az: 0.22, fov: 78, ty: 1.0, tz: 0.4 };
+    var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.14, radius = narrow ? PHONE.r : 12.4;
     var azMin = -0.6, azMax = 1.3, polMin = 0.92, polMax = 1.2, rMin = 6, rMax = 19;
     var azT = az, polT = pol, rT = radius, rHome = radius;
-    var target = new T.Vector3(0, narrow ? 1.3 : 1.45, narrow ? -0.9 : 0.1), tgtT = target.clone();
+    var target = new T.Vector3(0, narrow ? PHONE.ty : 1.45, narrow ? PHONE.tz : 0.1), tgtT = target.clone();
     var autoSpin = true;
     var pointers = {}, lastX = 0, lastY = 0, pinchStart = 0, rStart = 0, dragged = false, pinched = false, downX = 0, downY = 0;
 
@@ -761,11 +775,18 @@
       var w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h, false);
+      /* labels sit inside the stage, which runs under the fixed tab bar on phones: keep them clear of it */
+      labelMaxY = h - 30;
+      var nav = document.querySelector("nav.tabs");
+      if (nav){
+        var cr = canvas.getBoundingClientRect(), nr = nav.getBoundingClientRect();
+        if (nr.height) labelMaxY = Math.min(labelMaxY, nr.top - cr.top - 14);
+      }
       camera.aspect = w/h;
       var hfov = 62*Math.PI/180;
       var fov = 2*Math.atan(Math.tan(hfov/2)/Math.max(0.42, camera.aspect))*180/Math.PI;
       /* tall screens: a narrower vertical fov so the room fills the stage instead of leaving a band */
-      camera.fov = (camera.aspect < 0.85) ? 54 : Math.max(42, Math.min(72, fov));
+      camera.fov = (camera.aspect < 0.85) ? PHONE.fov : Math.max(42, Math.min(72, fov));
       camera.updateProjectionMatrix();
       needsRender = true;
     }
@@ -780,7 +801,7 @@
       if (r < 0.32) o.castShadow = false;
     });
 
-    var needsRender = true, lastDraw = 0, labelTick = 0, degraded = false;
+    var needsRender = true, lastDraw = 0, labelTick = 0, degraded = false, labelMaxY = 1e4;
     var frameSum = 0, frameSamples = 0, v3 = new T.Vector3();
 
     function drawLabels(){
@@ -793,7 +814,7 @@
         d.label.style.display = "block";
         var lw = (d.label._w || d.label.offsetWidth || 90) / 2 + 5;
         var x = Math.max(lw, Math.min(w-lw, (v3.x*0.5+0.5)*w));
-        var y = Math.max(18, Math.min(h-30, (-v3.y*0.5+0.5)*h));
+        var y = Math.max(18, Math.min(labelMaxY, (-v3.y*0.5+0.5)*h));
         d.label.style.transform = "translate(-50%,-50%) translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
       }
     }
@@ -836,8 +857,10 @@
       if (gap > 0 && gap < 500) { frameSum += gap; frameSamples++; }
       var t = now/1000;
       if (autoSpin){
-        azT = Math.max(azMin, Math.min(azMax, 0.40 + 0.08*Math.sin(now/9000)));
-        polT = Math.max(polMin, Math.min(polMax, 1.14 + 0.02*Math.sin(now/12000)));
+        /* drift around whichever framing this device started on */
+        var bAz = narrow ? PHONE.az : 0.40, bPol = narrow ? PHONE.pol : 1.14;
+        azT = Math.max(azMin, Math.min(azMax, bAz + 0.08*Math.sin(now/9000)));
+        polT = Math.max(polMin, Math.min(polMax, bPol + 0.02*Math.sin(now/12000)));
       }
       az += (azT-az)*0.12; pol += (polT-pol)*0.12; radius += (rT-radius)*0.12;
       target.lerp(tgtT, 0.1);
