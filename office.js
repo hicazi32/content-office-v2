@@ -1,4 +1,4 @@
-/* build 2026-12-20T06:32Z phone-topdown2 */
+/* build 2026-12-20T06:36Z materials-screens */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -18,7 +18,7 @@
   /* ---------- textures ---------- */
   function floorTex(){
     return cv(512,512,function(g,w,h){
-      g.fillStyle = "#191a20"; g.fillRect(0,0,w,h);
+      g.fillStyle = "#111218"; g.fillRect(0,0,w,h);
       var n = 512 / 128;
       for (var i=0;i<2200;i++){
         var x = Math.random()*w, y = Math.random()*h, a = Math.random()*0.05;
@@ -101,6 +101,46 @@
       fog.addColorStop(0,"rgba(20,16,32,0)"); fog.addColorStop(1,"rgba(30,14,24,.85)");
       g.fillStyle = fog; g.fillRect(0,0,w,h);
     });
+  }
+
+  /* a monitor shows what its agent is actually doing: real state text, never invented numbers */
+  function paintScreen(scr, a, on, t){
+    if (!scr) return;
+    var c = scr.cv, g = scr.ctx, w = c.width, h = c.height;
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = on ? "#0d1320" : "#0c0e15"; g.fillRect(0, 0, w, h);
+    g.direction = "rtl"; g.textAlign = "right";
+    var name = (a && a.name) || "";
+    var body = on
+      ? ((a && (a.last || a.detail)) || (a && a.role) || "")
+      : ((a && (a.note || a.next)) || "ما في مهمة جارية");
+    g.fillStyle = on ? "#d81c2c" : "#3a3f4b";
+    g.fillRect(0, 0, w, 20);
+    g.fillStyle = "#f6f4f0";
+    g.font = "bold 13px system-ui,-apple-system,'Segoe UI',sans-serif";
+    g.fillText(name, w - 8, 15);
+    g.font = "bold 13px system-ui,-apple-system,'Segoe UI',sans-serif";
+    g.fillStyle = on ? "#e6eefc" : "#8a90a0";
+    var words = String(body).split(/\s+/), lines = [], line = "";
+    for (var i = 0; i < words.length && lines.length < 5; i++){
+      var next = line ? line + " " + words[i] : words[i];
+      if (line && g.measureText(next).width > w - 20){ lines.push(line); line = words[i]; }
+      else line = next;
+    }
+    if (line && lines.length < 5) lines.push(line);
+    for (var j = 0; j < lines.length; j++) g.fillText(lines[j], w - 10, 40 + j * 17);
+    g.fillStyle = on ? "#ff5566" : "#5b606b";
+    g.beginPath(); g.arc(w - 14, h - 14, 4, 0, 6.2832); g.fill();
+    g.fillStyle = on ? "#e7c7cb" : "#767c88";
+    g.font = "11px system-ui,-apple-system,sans-serif";
+    g.fillText(on ? "يعمل الآن" : "خامل", w - 24, h - 10);
+    if (on && lines.length){
+      var lw = g.measureText(lines[lines.length - 1]).width;
+      var al = 0.35 + 0.65 * Math.abs(Math.sin(t * 2.2));
+      g.fillStyle = "rgba(255,255,255," + al.toFixed(2) + ")";
+      g.fillRect(w - 10 - lw - 7, 40 + (lines.length - 1) * 17 - 10, 5, 12);
+    }
+    scr.tex.needsUpdate = true;
   }
 
   function screenTex(kind){
@@ -280,7 +320,7 @@
   }
 
   /* ---------- desk ---------- */
-  var TOPCOLS = [0xe6e1d6, 0xd9d3c4, 0x8a6a4a, 0x6f7a84, 0x9aa08a, 0xb87a5c, 0x4f6f72, 0x3b3d46, 0xd8c8a8, 0xa8848a];
+  var TOPCOLS = [0xd6d0c2, 0xc6bfae, 0x7d5f42, 0x5f6a74, 0x8a9079, 0xa86c50, 0x446063, 0x33353d, 0xc6b696, 0x97737a];
   var CHAIRCOL = [0x2b2f38, 0x3a2a2a, 0x2a3a34, 0x3a3428, 0x2c2a3a, 0x33363c, 0x402f2f, 0x2a3438, 0x38322c, 0x2e3038];
 
   function makeDesk(i){
@@ -348,8 +388,12 @@
       box(0.04, 0.2, 0.04, metal, cx, topY + 0.1, -dD/2 + 0.2);
       box(0.26, 0.02, 0.14, metal, cx, topY + 0.01, -dD/2 + 0.2);
       box(w, h, 0.035, dark, cx, topY + 0.2 + h/2, -dD/2 + 0.2);
-      var panel = new T.Mesh(new T.PlaneGeometry(w - 0.04, h - 0.04), new T.MeshBasicMaterial({map:screenTex(kind), toneMapped:false}));
+      var cvs = document.createElement("canvas"); cvs.width = 256; cvs.height = 160;
+      var tex = new T.CanvasTexture(cvs);
+      tex.minFilter = T.LinearFilter; tex.generateMipmaps = false;
+      var panel = new T.Mesh(new T.PlaneGeometry(w - 0.04, h - 0.04), new T.MeshBasicMaterial({map:tex, toneMapped:false}));
       panel.position.set(cx, topY + 0.2 + h/2, -dD/2 + 0.22);
+      panel.userData.screen = {cv:cvs, ctx:cvs.getContext("2d"), tex:tex, kind:kind};
       g.add(panel); screens.push(panel);
     }
     if (v === 2) { addScreen(-0.36, 0.66, 0.42, kinds[i%4]); addScreen(0.36, 0.66, 0.42, kinds[(i+1)%4]); }
@@ -411,7 +455,7 @@
     if (standing) pp.group.rotation.y = Math.PI;
     g.add(pp.group);
 
-    var sh = new T.Mesh(new T.PlaneGeometry(dW + 1.0, dD + 1.6), new T.MeshBasicMaterial({map:shadowTex(), transparent:true, depthWrite:false, opacity:0.45}));
+    var sh = new T.Mesh(new T.PlaneGeometry(dW + 0.7, dD + 1.1), new T.MeshBasicMaterial({map:shadowTex(), transparent:true, depthWrite:false, opacity:0.62}));
     sh.rotation.x = -Math.PI/2; sh.position.y = 0.012; sh.position.z = 0.35;
     g.add(sh);
 
@@ -424,7 +468,7 @@
     var W = 18, D = 12.4, H = 3.3;
 
     var ft = floorTex(); ft.wrapS = ft.wrapT = T.RepeatWrapping; ft.repeat.set(5,4);
-    var floor = new T.Mesh(new T.PlaneGeometry(W,D), std(0xffffff, 0.78, 0.08, {map:ft}));
+    var floor = new T.Mesh(new T.PlaneGeometry(W,D), std(0xf2f3f6, 0.9, 0.03, {map:ft}));
     floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; g.add(floor);
 
     var ceil = new T.Mesh(new T.PlaneGeometry(W,D), std(0x24252d, 0.95, 0.04));
@@ -498,7 +542,7 @@
 
     var wbf = new T.Mesh(new T.BoxGeometry(0.08, 1.2, 2.1), std(0x27282f, 0.6, 0.4));
     wbf.position.set(-W/2 + 0.17, 1.65, 3.0); g.add(wbf);
-    var wb = new T.Mesh(new T.BoxGeometry(0.04, 1.08, 1.98), std(0xe4e3de, 0.85, 0.02));
+    var wb = new T.Mesh(new T.BoxGeometry(0.04, 1.08, 1.98), std(0xc7cad2, 0.92, 0.02));
     wb.position.set(-W/2 + 0.22, 1.65, 3.0); g.add(wb);
     for (var li=0; li<5; li++){
       var line = new T.Mesh(new T.BoxGeometry(0.012, 0.04, 1.35 - li*0.14), new T.MeshBasicMaterial({color: li===0?0xd0202f:0x8f9098, toneMapped:false}));
@@ -790,7 +834,7 @@
       if (r < 0.32) o.castShadow = false;
     });
 
-    var needsRender = true, lastDraw = 0, labelTick = 0, degraded = false, labelMaxY = 1e4;
+    var needsRender = true, lastDraw = 0, labelTick = 0, degraded = false, labelMaxY = 1e4, screenIdx = 0;
     var frameSum = 0, frameSamples = 0, v3 = new T.Vector3();
 
     function drawLabels(){
@@ -856,6 +900,11 @@
       animatePeople(t);
       dust.rotation.y = t*0.01;
       applyCamera();
+      if (labelTick % 18 === 0 && desks.length){
+        screenIdx = (screenIdx + 1) % desks.length;
+        var sd = desks[screenIdx];
+        if (sd.screens) for (var si = 0; si < sd.screens.length; si++) paintScreen(sd.screens[si].userData.screen, sd.agent, sd.on, t);
+      }
       if (labelTick % 60 === 0) renderer.shadowMap.needsUpdate = true;
       labelTick++;
       renderer.render(scene, camera);
@@ -908,6 +957,10 @@
     }
 
     applyCamera(); resize(); applyStates(opt.agents || []);
+    for (var pi = 0; pi < desks.length; pi++){
+      var pd = desks[pi];
+      if (pd.screens) for (var pj = 0; pj < pd.screens.length; pj++) paintScreen(pd.screens[pj].userData.screen, pd.agent, pd.on, 0);
+    }
     requestAnimationFrame(tick);
     return {update: applyStates, dispose: function(){}};
   }
