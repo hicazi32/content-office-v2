@@ -316,7 +316,7 @@
 
     var torso = new T.Group(); g.add(torso);
     if (!PGEO.chest) PGEO.chest = new T.CapsuleGeometry(0.155, 0.3, 5, 12);
-    part("chest", shirtC, 0, hipsY + 0.26, 0, torso, 1.08, 1, 0.8);
+    part("chest", shirtC, 0, hipsY + 0.26, 0, torso, 1.0, 1, 0.78);
     if (!PGEO.collar) PGEO.collar = new T.CylinderGeometry(0.075, 0.09, 0.08, 12);
     part("collar", shirtC, 0, hipsY + 0.47, 0, torso);
 
@@ -344,12 +344,12 @@
     function arm(side){
       /* shoulder starts inside the chest, so the sleeve grows out of the body with no gap */
       var shoulder = new T.Group();
-      shoulder.position.set(side * 0.145, hipsY + 0.33, 0);
+      shoulder.position.set(side * 0.15, hipsY + 0.325, -0.015);
       torso.add(shoulder);
-      if (!PGEO.shoulderCap) PGEO.shoulderCap = new T.SphereGeometry(0.07, 14, 12);
-      part("shoulderCap", shirtC, 0, 0.01, 0, shoulder, 1.0, 0.95, 1.0);
-      if (!PGEO.upArm) PGEO.upArm = new T.CapsuleGeometry(0.048, 0.155, 5, 10);
-      part("upArm", shirtC, 0, -0.085, 0, shoulder);
+      if (!PGEO.shoulderCap) PGEO.shoulderCap = new T.SphereGeometry(0.056, 14, 12);
+      part("shoulderCap", shirtC, 0, 0.015, 0, shoulder, 1.0, 1.05, 1.0);
+      if (!PGEO.upArm) PGEO.upArm = new T.CapsuleGeometry(0.042, 0.16, 5, 10);
+      part("upArm", shirtC, 0, -0.09, 0, shoulder);
       /* elbow: a small joint ball the forearm turns on */
       var elbow = new T.Group(); elbow.position.set(0, -0.205, 0); shoulder.add(elbow);
       if (!PGEO.elbowBall) PGEO.elbowBall = new T.SphereGeometry(0.045, 12, 10);
@@ -539,8 +539,8 @@
       }
       var col2 = new T.Mesh(new T.CylinderGeometry(0.032,0.032,0.54,10), metal); col2.position.y = 0.33; chair.add(col2);
       var seat = new T.Mesh(new T.BoxGeometry(0.44,0.055,0.4), cc); seat.position.y = 0.70; seat.castShadow = true; chair.add(seat);
-      var back = new T.Mesh(new T.BoxGeometry(0.32,0.34,0.026), cc); back.position.set(0,0.90,0.205); back.rotation.x = -0.09; back.castShadow = true; chair.add(back);
-      var rail = new T.Mesh(new T.BoxGeometry(0.34,0.03,0.04), cc); rail.position.set(0,1.075,0.235); rail.rotation.x = -0.09; rail.castShadow = true; chair.add(rail);
+      var back = new T.Mesh(new T.BoxGeometry(0.34,0.36,0.055), cc); back.position.set(0,0.895,0.19); back.rotation.x = -0.08; back.rotation.x = -0.09; back.castShadow = true; chair.add(back);
+      var rail = new T.Mesh(new T.BoxGeometry(0.34,0.035,0.055), cc); rail.position.set(0,1.07,0.215); rail.rotation.x = -0.08; rail.rotation.x = -0.09; rail.castShadow = true; chair.add(rail);
       [-1, 1].forEach(function(sd){
         var wing = new T.Mesh(new T.BoxGeometry(0.16,0.5,0.055), cc);
         wing.position.set(sd*0.19, 0.9, 0.215); wing.rotation.set(-0.09, -sd*0.42, 0); wing.castShadow = true; chair.add(wing);
