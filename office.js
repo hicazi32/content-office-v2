@@ -1,4 +1,4 @@
-/* build 2026-12-20T06:01Z arena-pass */
+/* build 2026-12-20T06:04Z phone-frame */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -567,6 +567,7 @@
     var dot = document.createElement("span"); dot.className = "ld";
     el.appendChild(dot);
     el.appendChild(document.createTextNode(name == null ? "" : String(name)));
+    el._w = el.offsetWidth || 90;
   }
 
   /* ---------- build ---------- */
@@ -690,10 +691,10 @@
     scene.add(dust);
 
     var narrow = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
-    var az = 0.40, pol = 1.14, radius = narrow ? 8.8 : 12.4;
+    var az = 0.40, pol = narrow ? 1.0 : 1.14, radius = narrow ? 4.9 : 12.4;
     var azMin = -0.6, azMax = 1.3, polMin = 0.92, polMax = 1.2, rMin = 6, rMax = 19;
     var azT = az, polT = pol, rT = radius, rHome = radius;
-    var target = new T.Vector3(0, 1.45, 0.1), tgtT = target.clone();
+    var target = new T.Vector3(0, narrow ? 1.12 : 1.45, narrow ? -0.3 : 0.1), tgtT = target.clone();
     var autoSpin = true;
     var pointers = {}, lastX = 0, lastY = 0, pinchStart = 0, rStart = 0, dragged = false, pinched = false, downX = 0, downY = 0;
 
@@ -788,8 +789,9 @@
         var vis = introLabels || d.on || (selectedId != null && d.agent.id === selectedId);
         if (v3.z > 1 || !vis){ d.label.style.display = "none"; continue; }
         d.label.style.display = "block";
-        var x = Math.max(38, Math.min(w-38, (v3.x*0.5+0.5)*w));
-        var y = Math.max(16, Math.min(h-28, (-v3.y*0.5+0.5)*h));
+        var lw = (d.label._w || d.label.offsetWidth || 90) / 2 + 5;
+        var x = Math.max(lw, Math.min(w-lw, (v3.x*0.5+0.5)*w));
+        var y = Math.max(18, Math.min(h-30, (-v3.y*0.5+0.5)*h));
         d.label.style.transform = "translate(-50%,-50%) translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
       }
     }
