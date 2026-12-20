@@ -1,4 +1,4 @@
-/* build 2026-12-20T06:24Z phone-pullback */
+/* build 2026-12-20T06:27Z phone-topdown */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -446,18 +446,6 @@
       var m = new T.Mesh(new T.BoxGeometry(w,h,d), mat || wallMat);
       m.position.set(x,y,z); m.receiveShadow = true; g.add(m); return m;
     }
-    /* phones look down from above the ceiling, so carry the walls up into shadow instead of showing empty sky */
-    if ((window.innerWidth / Math.max(1, window.innerHeight)) < 0.85){
-      var extTex = cv(8, 160, function(x,w,h){
-        var gd = x.createLinearGradient(0,0,0,h);
-        gd.addColorStop(0, "#07070a"); gd.addColorStop(0.6, "#101116"); gd.addColorStop(1, "#191a20");
-        x.fillStyle = gd; x.fillRect(0,0,w,h);
-      });
-      var extMat = new T.MeshBasicMaterial({map:extTex, toneMapped:false});
-      wall(W, 5.2, 0.28, 0, H + 2.6, -D/2, extMat).castShadow = false;
-      wall(0.28, 5.2, D, -W/2, H + 2.6, 0, extMat).castShadow = false;
-      wall(0.28, 5.2, D,  W/2, H + 2.6, 0, extMat).castShadow = false;
-    }
     /* back wall with window 9 wide, 0.9..2.6 */
     wall(4.5, H, 0.28, -6.75, H/2, -D/2, wallMat);
     wall(4.5, H, 0.28, 6.75, H/2, -D/2, wallMat);
@@ -640,8 +628,7 @@
       [-6.4, 0.8, 0], [-3.2, 0.8, 0], [0, 0.8, 0], [3.2, 0.8, 0], [6.4, 0.8, 0]
     ];
     var agents = opt.agents || [];
-    var desks = [], labelsEl = opt.labels, selectedId = null, introLabels = true;
-    setTimeout(function(){ if (introLabels){ introLabels = false; needsRender = true; } }, 2600);
+    var desks = [], labelsEl = opt.labels, selectedId = null, introLabels = false;
     labelsEl.innerHTML = "";
 
     var spots = [];
@@ -705,7 +692,7 @@
 
     var narrow = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
     /* phone framing: pulled back far enough to hold the wall sign and both desk rows */
-    var PHONE = { r: 9, pol: 1.1, az: 0.22, fov: 78, ty: 1.0, tz: 0.4 };
+    var PHONE = { r: 11.5, pol: 0.83, az: 0.25, fov: 72, ty: 0.7, tz: -0.6 };
     var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.14, radius = narrow ? PHONE.r : 12.4;
     var azMin = -0.6, azMax = 1.3, polMin = 0.92, polMax = 1.2, rMin = 6, rMax = 19;
     var azT = az, polT = pol, rT = radius, rHome = radius;
@@ -721,7 +708,6 @@
       camera.lookAt(target);
     }
     function onDown(e){
-      if (introLabels){ introLabels = false; needsRender = true; }
       pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
       try { canvas.setPointerCapture(e.pointerId); } catch(err){}
       var n = Object.keys(pointers).length;
@@ -809,7 +795,7 @@
       for (var i=0;i<desks.length;i++){
         var d = desks[i];
         v3.copy(d.anchor).project(camera);
-        var vis = introLabels || d.on || (selectedId != null && d.agent.id === selectedId);
+        var vis = d.on || (selectedId != null && d.agent.id === selectedId);
         if (v3.z > 1 || !vis){ d.label.style.display = "none"; continue; }
         d.label.style.display = "block";
         var lw = (d.label._w || d.label.offsetWidth || 90) / 2 + 5;
