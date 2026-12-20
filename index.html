@@ -1,4 +1,4 @@
-<!-- build 2026-12-20T10:15Z screens -->
+<!-- build 2026-12-20T15:25Z card-fix -->
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -312,8 +312,8 @@
   </div>
 </nav>
 
-<script src="three.min.js?v=2026-12-20T10:15Z"></script>
-<script src="office.js?v=2026-12-20T10:15Z"></script>
+<script src="three.min.js?v=2026-12-20T10:05Z"></script>
+<script src="office.js?v=2026-12-20T15:25Z"></script>
 <script>
 (function(){
   "use strict";
@@ -380,7 +380,7 @@
     try { var x = new URL(u.trim(), location.href); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch(e){ return ""; }
   }
   /* one row that is null or not an object must not take the whole page down */
-  function list(x){ return Array.isArray(x) ? x.filter(function(i){ return i && typeof i === "object"; }) : []; }
+  function rows(x){ return Array.isArray(x) ? x.filter(function(i){ return i && typeof i === "object"; }) : []; }
   function pad(n){ return n < 10 ? "0" + n : "" + n; }
   function fmtDateTime(iso){
     var d = new Date(iso);
@@ -508,7 +508,7 @@
   }
 
   function renderAgents(){
-    var agents = list(state.data && state.data.agents);
+    var agents = rows(state.data && state.data.agents);
     var counts = {working:0, idle:0, stopped:0, unknown:0};
     agents.forEach(function(a){ counts[a.state] = (counts[a.state] || 0) + 1; });
 
@@ -555,7 +555,7 @@
   }
 
   function platsBlock(v){
-    var pl = list(v.platforms);
+    var pl = rows(v.platforms);
     if (!pl.length) return "";
     var out = '<div class="plats">';
     pl.forEach(function(p){
@@ -584,11 +584,13 @@
       '</div></div>' +
       stepsBar(v.status) +
       '<div class="stageline">' + stageLine + '</div>' +
+      /* the one-line state sits on the card, not behind a details toggle */
+      '<div class="meta">' + (v.note ? esc(v.note) : "الحالة: غير متوفر") +
+        (v.updated_at ? ' · ' + esc(relTime(v.updated_at)) : '') + '</div>' +
       versionsBlock(v) + platsBlock(v);
 
     var extra = [];
     if (v.updated_at) extra.push('<span class="k">آخر تحديث</span>' + esc(relTime(v.updated_at)));
-    if (v.note) extra.push('<span class="k">ملاحظة</span>' + esc(v.note));
     if (v.source) extra.push('<span class="k">المصدر</span>' + esc(v.source));
     if (extra.length) html += '<details><summary>تفاصيل</summary><div class="detail">' + extra.join("") + '</div></details>';
     return html + '</div>';
@@ -604,7 +606,7 @@
   }
 
   function renderVideos(){
-    var vids = list(state.data && state.data.videos);
+    var vids = rows(state.data && state.data.videos);
     var counts = {working:0, rejected:0, scheduled:0, published:0};
     vids.forEach(function(v){
       if (["script","voice","render","qa"].indexOf(v.status) > -1) counts.working++;
@@ -647,7 +649,7 @@
   /* ---------- 3D office (office.js) ---------- */
   var office = null, noGL = false;
   function renderOffice(){
-    var agents = list(state.data && state.data.agents);
+    var agents = rows(state.data && state.data.agents);
     if (!window.Office3 || noGL) return;
     var sig = JSON.stringify(agents.map(function(a){ return (a && a.id) || ""; }));
     if (office && office.sig !== sig){
@@ -726,8 +728,13 @@
   });
 
   /* ---------- sheet ---------- */
+  /* the tap that opens the card also produces a click a few milliseconds later. On touch that
+     click is hit-tested after the overlay is up, so it lands on the backdrop and closed the card
+     the instant it opened. Swallow that one click and ignore a backdrop click that arrives
+     before the sheet has settled. */
+  var sheetOpenedAt = 0, swallowNextClick = false;
   function openAgentSheet(id){
-    var agents = list(state.data && state.data.agents);
+    var agents = rows(state.data && state.data.agents);
     var a = null;
     for (var i = 0; i < agents.length; i++) if (agents[i].id === id) a = agents[i];
     if (!a) return;
@@ -736,14 +743,20 @@
     if (det) det.setAttribute("open", "open");
     $("sheet").classList.add("open");
     document.body.style.overflow = "hidden";
+    sheetOpenedAt = Date.now();
+    swallowNextClick = true;
+    setTimeout(function(){ swallowNextClick = false; }, 600);
   }
   function closeAgentSheet(){
     $("sheet").classList.remove("open");
     document.body.style.overflow = "";
     document.dispatchEvent(new CustomEvent("closeagent"));
   }
+  document.addEventListener("click", function(e){
+    if (swallowNextClick){ swallowNextClick = false; e.stopPropagation(); e.preventDefault(); }
+  }, true);
   document.addEventListener("openagent", function(e){ openAgentSheet(e.detail); });
-  $("sheetBg").addEventListener("click", closeAgentSheet);
+  $("sheetBg").addEventListener("click", function(){ if (Date.now() - sheetOpenedAt < 500) return; closeAgentSheet(); });
   $("sheetX").addEventListener("click", closeAgentSheet);
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeAgentSheet(); });
 

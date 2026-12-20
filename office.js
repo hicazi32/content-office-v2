@@ -1,4 +1,4 @@
-/* build 2026-12-20T10:15Z screens */
+/* build 2026-12-20T15:25Z seated-desks */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -103,80 +103,43 @@
     });
   }
 
-  /* a monitor shows what its agent is actually doing: real state text, never invented numbers.
-     Drawn to read as a working screen at phone distance: window chrome, a line-number gutter,
-     an accent rule and high-contrast text, on a panel bright enough to separate from the wall. */
+  /* a monitor shows what its agent is actually doing: real state text, never invented numbers */
   function paintScreen(scr, a, on, t){
     if (!scr) return;
     var c = scr.cv, g = scr.ctx, w = c.width, h = c.height;
     g.clearRect(0, 0, w, h);
-    /* panel: a lit surface, not a black slab. Nothing here emits light into the room. */
-    var bg = g.createLinearGradient(0, 0, 0, h);
-    if (on){ bg.addColorStop(0, "#3a4a68"); bg.addColorStop(0.55, "#2b3852"); bg.addColorStop(1, "#1e2840"); }
-    else { bg.addColorStop(0, "#242c3c"); bg.addColorStop(1, "#161c28"); }
-    g.fillStyle = bg; g.fillRect(0, 0, w, h);
-
-    /* window chrome: three window dots and the agent name */
-    g.fillStyle = on ? "#4a5c7e" : "#2a3242"; g.fillRect(0, 0, w, 24);
-    var dots = on ? ["#ff5f57", "#febc2e", "#28c840"] : ["#3a4152", "#3a4152", "#3a4152"];
-    for (var d = 0; d < 3; d++){
-      g.fillStyle = dots[d];
-      g.beginPath(); g.arc(14 + d * 12, 12, 4, 0, 6.2832); g.fill();
-    }
+    g.fillStyle = on ? "#0d1320" : "#0c0e15"; g.fillRect(0, 0, w, h);
     g.direction = "rtl"; g.textAlign = "right";
-    g.fillStyle = on ? "#ffffff" : "#9aa2b2";
-    g.font = "bold 14px system-ui,-apple-system,'Segoe UI',sans-serif";
-    g.fillText((a && a.name) || "", w - 10, 17);
-    /* accent rule under the chrome: red while working, cold grey when idle */
-    g.fillStyle = on ? "#e01b2b" : "#2a3140"; g.fillRect(0, 24, w, 2);
-
-    /* line-number gutter: the line structure that makes a panel read as an editor */
-    g.fillStyle = on ? "#243049" : "#1a2130"; g.fillRect(0, 26, 26, h - 26);
-    g.textAlign = "center"; g.font = "11px ui-monospace,Menlo,monospace";
-    for (var n = 0; n < 7; n++){
-      g.fillStyle = on ? "#8fa2c4" : "#4a5468";
-      g.fillText(String(n + 1), 13, 44 + n * 17);
-    }
-
-    /* body: the agent's real state text, wrapped, high contrast */
+    var name = (a && a.name) || "";
     var body = on
       ? ((a && (a.last || a.detail)) || (a && a.role) || "")
       : ((a && (a.note || a.next)) || "ما في مهمة جارية");
-    g.direction = "rtl"; g.textAlign = "right";
-    g.font = "bold 12px system-ui,-apple-system,'Segoe UI',sans-serif";
-    g.fillStyle = on ? "#ffffff" : "#aab3c4";
+    g.fillStyle = on ? "#d81c2c" : "#3a3f4b";
+    g.fillRect(0, 0, w, 20);
+    g.fillStyle = "#f6f4f0";
+    g.font = "bold 13px system-ui,-apple-system,'Segoe UI',sans-serif";
+    g.fillText(name, w - 8, 15);
+    g.font = "bold 13px system-ui,-apple-system,'Segoe UI',sans-serif";
+    g.fillStyle = on ? "#e6eefc" : "#8a90a0";
     var words = String(body).split(/\s+/), lines = [], line = "";
-    for (var i = 0; i < words.length && lines.length < 6; i++){
+    for (var i = 0; i < words.length && lines.length < 5; i++){
       var next = line ? line + " " + words[i] : words[i];
-      if (line && g.measureText(next).width > w - 44){ lines.push(line); line = words[i]; }
+      if (line && g.measureText(next).width > w - 20){ lines.push(line); line = words[i]; }
       else line = next;
     }
-    if (line && lines.length < 6) lines.push(line);
-    for (var j = 0; j < lines.length; j++) g.fillText(lines[j], w - 10, 44 + j * 17);
-
-    /* caret at the end of the last line while the agent is working */
+    if (line && lines.length < 5) lines.push(line);
+    for (var j = 0; j < lines.length; j++) g.fillText(lines[j], w - 10, 40 + j * 17);
+    g.fillStyle = on ? "#ff5566" : "#5b606b";
+    g.beginPath(); g.arc(w - 14, h - 14, 4, 0, 6.2832); g.fill();
+    g.fillStyle = on ? "#e7c7cb" : "#767c88";
+    g.font = "11px system-ui,-apple-system,sans-serif";
+    g.fillText(on ? "يعمل الآن" : "خامل", w - 24, h - 10);
     if (on && lines.length){
       var lw = g.measureText(lines[lines.length - 1]).width;
-      var al = 0.45 + 0.55 * Math.abs(Math.sin(t * 2.2));
+      var al = 0.35 + 0.65 * Math.abs(Math.sin(t * 2.2));
       g.fillStyle = "rgba(255,255,255," + al.toFixed(2) + ")";
-      g.fillRect(w - 10 - lw - 8, 44 + (lines.length - 1) * 17 - 11, 6, 14);
+      g.fillRect(w - 10 - lw - 7, 40 + (lines.length - 1) * 17 - 10, 5, 12);
     }
-
-    /* status pill along the bottom edge */
-    var pillW = 92, pillX = w - pillW - 10, pillY = h - 22;
-    g.fillStyle = on ? "rgba(224,27,43,.18)" : "rgba(255,255,255,.05)";
-    g.fillRect(pillX, pillY, pillW, 16);
-    g.strokeStyle = on ? "rgba(255,90,110,.55)" : "rgba(255,255,255,.10)";
-    g.lineWidth = 1; g.strokeRect(pillX + 0.5, pillY + 0.5, pillW - 1, 15);
-    g.fillStyle = on ? "#ff5566" : "#5b606b";
-    g.beginPath(); g.arc(pillX + pillW - 11, pillY + 8, 3.5, 0, 6.2832); g.fill();
-    g.fillStyle = on ? "#ffdfe3" : "#8a90a0";
-    g.font = "bold 11px system-ui,-apple-system,sans-serif";
-    g.fillText(on ? "يعمل الآن" : "خامل", pillX + 8, pillY + 12);
-
-    /* a faint inset edge so the panel reads as glass against the dark wall */
-    g.strokeStyle = on ? "rgba(150,180,255,.18)" : "rgba(150,180,255,.07)";
-    g.strokeRect(0.5, 0.5, w - 1, h - 1);
     scr.tex.needsUpdate = true;
   }
 
@@ -401,7 +364,8 @@
     var metal = std(0x3c4048, 0.35, 0.85);
     var dark = std(0x1b1c22, 0.6, 0.3);
     var accent = std(0xd0202f, 0.45, 0.2);
-    var standing = (v === 3);
+    /* every desk is worked seated: the one standing figure read as out of place next to nine seated people */
+    var standing = false;
     var topY = standing ? 1.05 : 0.75;
     var dW = (v === 4) ? 2.5 : 2.0, dD = 0.85;
     var screens = [];
