@@ -750,9 +750,9 @@
       var w = canvas.clientWidth || 320, h = canvas.clientHeight || 320;
       renderer.setSize(w, h, false);
       camera.aspect = w/h;
-      var hfov = 56*Math.PI/180;
+      var hfov = 62*Math.PI/180;
       var fov = 2*Math.atan(Math.tan(hfov/2)/Math.max(0.42, camera.aspect))*180/Math.PI;
-      camera.fov = Math.max(42, Math.min(68, fov));
+      camera.fov = Math.max(42, Math.min(92, fov));
       camera.updateProjectionMatrix();
       needsRender = true;
     }
