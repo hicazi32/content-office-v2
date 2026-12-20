@@ -1,4 +1,4 @@
-/* build 2026-12-20T07:58Z form-furniture-characters */
+/* build 2026-12-20T08:05Z gestures-typing */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -866,6 +866,7 @@
 
       desks.push({group:d.group, screens:d.screens, person:d.person, topY:d.topY, agent:a,
         bulb:bulb, bulbMat:bulbMat, shade:shade, halo:halo, pool:pool, cone:cone, label:el, on:false, phase:i*0.77,
+        sA:seedOf(i,1), sB:seedOf(i,2), sC:seedOf(i,3),
         anchor:new T.Vector3(slot[0], 1.42, slot[1] + (slot[2] ? -0.62 : 0.62))});
     }
 
@@ -1049,23 +1050,63 @@
       }
     }
 
+    /* stable per-person variation so nobody moves in step */
+    function seedOf(i, k){
+      var x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
+      return x - Math.floor(x);
+    }
+    /* a smooth 0..1..0 envelope, one pulse per period */
+    function env(t, period, dur, ph){
+      var p = (t + ph) % period;
+      if (p < 0 || p > dur) return 0;
+      return Math.sin(Math.PI * (p / dur));
+    }
+
     function animatePeople(t){
       for (var i=0;i<desks.length;i++){
         var d = desks[i], P = d.person, ph = d.phase;
-        var speed = d.on ? 8.5 : 1.0, amp = d.on ? 0.1 : 0.02;
+        var on = d.on, sA = d.sA, sB = d.sB, sC = d.sC;
+        /* each person types at their own rate, pauses on their own clock */
+        var typeRate = 7.2 + sA * 4.6;
+        var pause = on ? env(t, 6.0 + sB * 5.0, 0.9 + sC * 0.8, ph * 2.7) : 0;
+        var reach = on ? env(t, 15.0 + sC * 9.0, 1.5, ph * 4.1) : 0;
+        var settle = on ? 0 : env(t, 12.0 + sB * 7.0, 2.2, ph * 1.9);
         if (P.armL){
-          P.armL.shoulder.rotation.x = (P.standing ? 0.12 : 1.0) + Math.sin(t*speed+ph)*amp*0.5;
-          P.armR.shoulder.rotation.x = (P.standing ? 0.12 : 1.0) + Math.sin(t*speed+ph+1.7)*amp*0.5;
-          P.armL.elbow.rotation.x = (P.standing ? 0 : -0.62) + Math.sin(t*speed+ph)*amp;
-          P.armR.elbow.rotation.x = (P.standing ? 0 : -0.62) + Math.sin(t*speed+ph+1.7)*amp;
+          var baseS = P.standing ? 0.12 : 1.0, baseE = P.standing ? 0 : -0.62;
+          if (on && !P.standing){
+            /* typing: small alternating elbow taps, hands stay on the keyboard */
+            var l = Math.sin(t*typeRate + ph*6.1) * 0.05 * (1 - pause*0.75);
+            var r = Math.sin(t*typeRate*1.09 + ph*6.1 + 2.0) * 0.05 * (1 - pause*0.75);
+            P.armL.shoulder.rotation.x = baseS + l*0.35 - pause*0.05;
+            P.armR.shoulder.rotation.x = baseS + r*0.35 - pause*0.05;
+            P.armL.elbow.rotation.x = baseE + l - pause*0.10;
+            P.armR.elbow.rotation.x = baseE + r - pause*0.10 + reach*0.22;
+            P.armL.shoulder.rotation.z = 0.02;
+            P.armR.shoulder.rotation.z = -0.02 - reach*0.10;
+          } else if (!on){
+            /* at rest: breathe, and once in a while settle back a little */
+            var br = Math.sin(t*1.1 + ph)*0.014;
+            P.armL.shoulder.rotation.x = baseS + br + settle*0.05;
+            P.armR.shoulder.rotation.x = baseS + br*0.9 + settle*0.04;
+            P.armL.elbow.rotation.x = baseE + Math.sin(t*1.05 + ph)*0.02;
+            P.armR.elbow.rotation.x = baseE + Math.sin(t*1.0 + ph*1.3)*0.02;
+            P.armL.shoulder.rotation.z = settle*0.05;
+            P.armR.shoulder.rotation.z = -settle*0.05;
+          } else {
+            P.armL.shoulder.rotation.x = baseS + Math.sin(t*1.1 + ph)*0.03;
+            P.armR.shoulder.rotation.x = baseS + Math.sin(t*1.05 + ph*1.4)*0.03;
+            P.armL.elbow.rotation.x = baseE; P.armR.elbow.rotation.x = baseE;
+            P.armL.shoulder.rotation.z = 0; P.armR.shoulder.rotation.z = 0;
+          }
         }
         if (P.torso){
-          P.torso.position.y = Math.sin(t*1.5+ph)*0.008;
-          P.torso.rotation.y = d.on ? Math.sin(t*0.6+ph)*0.04 : Math.sin(t*0.3+ph)*0.09;
+          P.torso.position.y = Math.sin(t*(on ? 2.4 : 1.4) + ph)*0.006;
+          P.torso.rotation.y = on ? Math.sin(t*0.6+ph)*0.035 : Math.sin(t*0.3+ph)*0.07;
+          P.torso.rotation.x = -pause*0.05 - settle*0.05;
         }
         if (P.headG){
-          P.headG.rotation.x = d.on ? 0.1 + Math.sin(t*1.6+ph)*0.03 : 0.01 + Math.sin(t*0.8+ph)*0.04;
-          P.headG.rotation.y = d.on ? Math.sin(t*0.8+ph)*0.08 : Math.sin(t*0.45+ph)*0.3;
+          P.headG.rotation.x = on ? 0.09 + Math.sin(t*1.4+ph)*0.02 + pause*0.10 : 0.01 + Math.sin(t*0.8+ph)*0.03;
+          P.headG.rotation.y = on ? Math.sin(t*0.7+ph)*0.06 : Math.sin(t*0.42+ph)*0.26;
         }
         for (var s2=0;s2<d.screens.length;s2++){
           d.screens[s2].material.color.setScalar(d.on ? (1.0+Math.sin(t*7+ph)*0.04) : (0.46+Math.sin(t*1.8+ph)*0.03));
