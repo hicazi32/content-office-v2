@@ -1,4 +1,4 @@
-/* build 2026-12-20T06:27Z phone-topdown */
+/* build 2026-12-20T06:32Z phone-topdown2 */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -772,7 +772,10 @@
       var hfov = 62*Math.PI/180;
       var fov = 2*Math.atan(Math.tan(hfov/2)/Math.max(0.42, camera.aspect))*180/Math.PI;
       /* tall screens: a narrower vertical fov so the room fills the stage instead of leaving a band */
-      camera.fov = (camera.aspect < 0.85) ? PHONE.fov : Math.max(42, Math.min(72, fov));
+      /* taller phones: narrow the vertical field slightly so no empty sky shows above the back wall */
+      camera.fov = (camera.aspect < 0.85)
+        ? Math.max(58, Math.min(80, PHONE.fov - (0.66 - camera.aspect) * 100))
+        : Math.max(42, Math.min(72, fov));
       camera.updateProjectionMatrix();
       needsRender = true;
     }
