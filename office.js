@@ -1,4 +1,4 @@
-/* build 2026-12-20T08:15Z bottom-bar */
+/* build 2026-12-20T08:20Z screen-mipmaps */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -352,6 +352,10 @@
   var TOPCOLS = [0xd6d0c2, 0xc6bfae, 0x7d5f42, 0x5f6a74, 0x8a9079, 0xa86c50, 0x446063, 0x33353d, 0xc6b696, 0x97737a];
   var CHAIRCOL = [0x2b2f38, 0x3a2a2a, 0x2a3a34, 0x3a3428, 0x2c2a3a, 0x33363c, 0x402f2f, 0x2a3438, 0x38322c, 0x2e3038];
 
+  /* screen textures: mipmapped and anisotropic so the small canvas stops shimmering at shallow angles.
+     Mipmaps on a non-power-of-two canvas need WebGL2, so WebGL1 falls back to plain linear. */
+  var TEX_ANISO = 1, TEX_MIP = false;
+
   function makeDesk(i){
     var v = i % 5;
     var topCol = TOPCOLS[i % TOPCOLS.length];
@@ -434,7 +438,10 @@
       box(w, 0.018, 0.045, dark, cx, topY + 0.2 - 0.008, -dD/2 + 0.203);
       var cvs = document.createElement("canvas"); cvs.width = 256; cvs.height = 160;
       var tex = new T.CanvasTexture(cvs);
-      tex.minFilter = T.LinearFilter; tex.generateMipmaps = false;
+      tex.generateMipmaps = TEX_MIP;
+      tex.minFilter = TEX_MIP ? T.LinearMipmapLinearFilter : T.LinearFilter;
+      tex.magFilter = T.LinearFilter;
+      if (TEX_ANISO > 1) tex.anisotropy = TEX_ANISO;
       var panel = new T.Mesh(new T.PlaneGeometry(w - 0.04, h - 0.04), new T.MeshBasicMaterial({map:tex, toneMapped:false}));
       panel.position.set(cx, topY + 0.2 + h/2, -dD/2 + 0.22);
       panel.userData.screen = {cv:cvs, ctx:cvs.getContext("2d"), tex:tex, kind:kind};
@@ -781,6 +788,10 @@
     renderer.shadowMap.autoUpdate = false;
 
     var scene = new T.Scene(); window.__dbg = {renderer:renderer, scene:scene};
+    try {
+      TEX_MIP = !!(renderer.capabilities && renderer.capabilities.isWebGL2);
+      TEX_ANISO = Math.min(4, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 1);
+    } catch(e){ TEX_MIP = false; TEX_ANISO = 1; }
     scene.background = new T.Color(0x07070b);
     scene.fog = new T.Fog(0x07070b, 26, 60);
     var camera = new T.PerspectiveCamera(44, 1, 0.1, 160);
