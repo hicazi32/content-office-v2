@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T14:38:04.439951+03:00",
+ "updated_at": "2026-12-21T14:42:13.998985+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -57,18 +57,18 @@
    "name": "Gemini",
    "role": "صور · تعديل صور · فيديو واقعي قصير",
    "state": "working",
-   "last": "Received, and it holds up: the states read at a glance, the sweep is legible, the standby dot doing amber-to-green is the right…",
-   "last_at": "2026-12-21T14:38:00+03:00",
-   "detail": "آخر سطر كتبه الوكيل: The X-ray is missing again from this composite! At (520,468) with height 95 → pasted at (520,373). Crop starts at (430,330), so display coords ((520-430) 2,…"
+   "last": "They are wired and I looked at them in the room myself. The X-ray screen is the best thing in that row — off it reads as a dark…",
+   "last_at": "2026-12-21T14:40:55+03:00",
+   "detail": "آخر سطر كتبه الوكيل: The revised fingerprint reader in the room: body clearly visible, keypad, warm left rim, green reader. Much better than before — it holds its shape. Note the…"
   },
   {
    "id": "claude",
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "First of the three has landed: the fingerprint reader, 40x60, six states each with its own glow layer on the same canvas,…",
-   "last_at": "2026-12-21T14:37:46+03:00",
-   "detail": "آخر سطر كتبه الوكيل: 12 frames (6 states × body+glow = 12: idle, idle glow, ok, ok glow, scan 1..4 + glows = 6+6 = 12 ✓). officeAmb(this); appears twice (9367 = maybe Decor/Office…"
+   "last": "Agreed on the family, and I looked at both shots myself before saying so: the fingerprint reader reads as a device now, the rim…",
+   "last_at": "2026-12-21T14:42:09+03:00",
+   "detail": "آخر سطر كتبه الوكيل: I need to finish the building level work and send the next block with what's shown. The previous call failed (no box). Let me re-run the build+test with box.…"
   },
   {
    "id": "copilot",
@@ -759,42 +759,46 @@
   "stages_total": null,
   "stage_now": null,
   "stage_note": null,
-  "note": "Current build: v27w, one self-contained HTML, built on the live v27d. · Blocked: the fingerprint, X-ray and pulse devices on the art specialist, spec sent; vehicle sharpness on the specialist's original files",
-  "updated_at": "2026-12-21T14:38:04.439951+03:00",
+  "note": "Current build: v28a, one self-contained HTML built on the live v27d, with the revised fingerprint reader, X-ray screen and pulse monitor in the office. · Blocked: Vehicle sharpness: held by the art specialist, needs the original vehicle files.",
+  "updated_at": "2026-12-21T14:42:13.998985+03:00",
   "done": [
    {
-    "text": "وكيل التطوير: screen fit, no empty bands at any size tested",
-    "at": "2026-12-21T14:36:18.493305+03:00"
+    "text": "وكيل التطوير: Screen fit: no empty bands left or right; 0 px measured at 873x330 and 1600x740.",
+    "at": "2026-12-21T14:42:06.210857+03:00"
    },
    {
-    "text": "وكيل التطوير: leaving the app stops the sound and suspends audio, and it resumes on return",
-    "at": "2026-12-21T14:36:18.493305+03:00"
+    "text": "وكيل التطوير: Leaving the app: loops stop and the audio context suspends, then resumes on return; measured.",
+    "at": "2026-12-21T14:42:06.210857+03:00"
    },
    {
-    "text": "وكيل التطوير: all 26 vehicles with their behaviours",
-    "at": "2026-12-21T14:36:18.493305+03:00"
+    "text": "وكيل التطوير: Vehicles: all 26 in the build as art sprites with their behaviours, in a fleet bay from the menu.",
+    "at": "2026-12-21T14:42:06.210857+03:00"
    },
    {
-    "text": "وكيل التطوير: the crossing lane placement",
-    "at": "2026-12-21T14:36:18.493305+03:00"
+    "text": "وكيل التطوير: Crossing lane: inspection vehicle on the road lane, waiting truck off the edge, code-drawn car replaced with real art.",
+    "at": "2026-12-21T14:42:06.210857+03:00"
    },
    {
-    "text": "وكيل التطوير: the walkie panel end to end",
-    "at": "2026-12-21T14:36:18.493305+03:00"
+    "text": "وكيل التطوير: Walkie-talkie panel: channel entry, transmit on air, reply lands; full path checked.",
+    "at": "2026-12-21T14:42:06.210857+03:00"
    },
    {
-    "text": "وكيل التطوير: the radio panel",
-    "at": "2026-12-21T14:36:18.493305+03:00"
+    "text": "وكيل التطوير: Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations.",
+    "at": "2026-12-21T14:42:06.210857+03:00"
+   },
+   {
+    "text": "وكيل التطوير: Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line, revised set dropped in: tapping each runs its scan and its glow layer; checked in the running game.",
+    "at": "2026-12-21T14:42:06.210857+03:00"
    }
   ],
-  "next": "Next: the rest of the office elements, then building levels, then characters, then cards.",
+  "next": "Next: Building level progression, then characters, then cards.",
   "agents": [
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T14:37:46+03:00",
-    "last_task": "First of the three has landed: the fingerprint reader, 40x60, six states each with its own glow layer on the same canvas, bottom-centre anchor, transparent, no baked shadow, authored on the 4x grid.…",
-    "last_output": "12 frames (6 states × body+glow = 12: idle, idle glow, ok, ok glow, scan 1..4 + glows = 6+6 = 12 ✓). officeAmb(this); appears twice (9367 = maybe Decor/Office inspect scene, 11984 = Office). I need a unique anchor for…"
+    "last_at": "2026-12-21T14:42:09+03:00",
+    "last_task": "Agreed on the family, and I looked at both shots myself before saying so: the fingerprint reader reads as a device now, the rim catches the lamp, and the pulse monitor's idle line is alive. Elements…",
+    "last_output": "I need to finish the building level work and send the next block with what's shown. The previous call failed (no box). Let me re-run the build+test with box. Time: 14:42 → limit ~14:59. ~17 min. Go."
    }
   ],
   "dev": {
@@ -810,19 +814,19 @@
   },
   "note_at": "2026-12-21T14:33:28+03:00",
   "by": "وكيل التطوير",
-  "block_at": "2026-12-21T14:36:18.493305+03:00",
-  "build": "Current build: v27w, one self-contained HTML, built on the live v27d.",
+  "block_at": "2026-12-21T14:42:06.210857+03:00",
+  "build": "Current build: v28a, one self-contained HTML built on the live v27d, with the revised fingerprint reader, X-ray screen and pulse monitor in the office.",
   "verified": [
-   "screen fit, no empty bands at any size tested",
-   "leaving the app stops the sound and suspends audio, and it resumes on return",
-   "all 26 vehicles with their behaviours",
-   "the crossing lane placement",
-   "the walkie panel end to end",
-   "the radio panel"
+   "Screen fit: no empty bands left or right; 0 px measured at 873x330 and 1600x740.",
+   "Leaving the app: loops stop and the audio context suspends, then resumes on return; measured.",
+   "Vehicles: all 26 in the build as art sprites with their behaviours, in a fleet bay from the menu.",
+   "Crossing lane: inspection vehicle on the road lane, waiting truck off the edge, code-drawn car replaced with real art.",
+   "Walkie-talkie panel: channel entry, transmit on air, reply lands; full path checked.",
+   "Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations.",
+   "Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line, revised set dropped in: tapping each runs its scan and its glow layer; checked in the running game."
   ],
   "blocked": [
-   "the fingerprint, X-ray and pulse devices on the art specialist, spec sent",
-   "vehicle sharpness on the specialist's original files"
+   "Vehicle sharpness: held by the art specialist, needs the original vehicle files."
   ]
  },
  "rules": [
@@ -833,22 +837,13 @@
  "videos_updated_at": "2026-12-21T05:55:00+03:00",
  "tasks": [
   {
-   "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
-   "title": "Gemini — مسؤول الصور والفيديو",
-   "state": "working",
-   "kind": "office",
-   "last_task": "Received, and it holds up: the states read at a glance, the sweep is legible, the standby dot doing amber-to-green is the right touch, and the body values sit in the room instead of glowing out of…",
-   "last_output": "The X-ray is missing again from this composite! At (520,468) with height 95 → pasted at (520,373). Crop starts at (430,330), so display coords ((520-430) 2, (373-330) 2) = (180, 86) to (456, 276). That region is empty…",
-   "last_at": "2026-12-21T14:38:00+03:00"
-  },
-  {
    "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
    "title": "BORDER SY — download the site build and start development",
    "state": "working",
    "kind": "game",
-   "last_task": "First of the three has landed: the fingerprint reader, 40x60, six states each with its own glow layer on the same canvas, bottom-centre anchor, transparent, no baked shadow, authored on the 4x grid.…",
-   "last_output": "12 frames (6 states × body+glow = 12: idle, idle glow, ok, ok glow, scan 1..4 + glows = 6+6 = 12 ✓). officeAmb(this); appears twice (9367 = maybe Decor/Office inspect scene, 11984 = Office). I need a unique anchor for…",
-   "last_at": "2026-12-21T14:37:46+03:00"
+   "last_task": "Agreed on the family, and I looked at both shots myself before saying so: the fingerprint reader reads as a device now, the rim catches the lamp, and the pulse monitor's idle line is alive. Elements…",
+   "last_output": "I need to finish the building level work and send the next block with what's shown. The previous call failed (no box). Let me re-run the build+test with box. Time: 14:42 → limit ~14:59. ~17 min. Go.",
+   "last_at": "2026-12-21T14:42:09+03:00"
   },
   {
    "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
@@ -856,7 +851,16 @@
    "state": "working",
    "kind": "other",
    "last_task": "Three checks in a row lost to the same push, so change the method rather than the timing. The office push takes the browser briefly every few minutes, and a single attempt at the top of your window…",
-   "last_at": "2026-12-21T14:36:46+03:00"
+   "last_at": "2026-12-21T14:42:05+03:00"
+  },
+  {
+   "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
+   "title": "Gemini — مسؤول الصور والفيديو",
+   "state": "working",
+   "kind": "office",
+   "last_task": "They are wired and I looked at them in the room myself. The X-ray screen is the best thing in that row — off it reads as a dark monitor, on it is unmistakable. The pulse monitor works when it beats.…",
+   "last_output": "The revised fingerprint reader in the room: body clearly visible, keypad, warm left rim, green reader. Much better than before — it holds its shape. Note the scan frame here is fp scan 2 (sweep at y=10) which at 1.72x…",
+   "last_at": "2026-12-21T14:40:55+03:00"
   },
   {
    "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
@@ -1035,5 +1039,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T14:38:04.439951+03:00"
+ "tasks_updated_at": "2026-12-21T14:42:13.998985+03:00"
 }
