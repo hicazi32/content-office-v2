@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T12:50:34.446758+03:00",
+ "updated_at": "2026-12-21T13:02:32.053571+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -62,8 +62,9 @@
    "name": "Claude",
    "role": "مدير الفريق · برمجة · مراجعة نهائية",
    "state": "working",
-   "last": "Stop the fan work for a moment, this comes first. Hasan just asked: «العب لحد 10 مراحل» — play it up to level 10. So play the…",
-   "last_at": "2026-12-21T12:49:48+03:00"
+   "last": "Good correction, and thank you for pushing back on my diagnosis instead of implementing it. I have told him the room does change…",
+   "last_at": "2026-12-21T13:02:01+03:00",
+   "detail": "آخر سطر كتبه الوكيل: thinking Excellent findings: - Mouse click on the open button: works (ovl true, tab upg). So the button DOES work with correct coordinates. My earlier failure…"
   },
   {
    "id": "copilot",
