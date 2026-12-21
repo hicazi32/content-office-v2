@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T21:07:43.607897+03:00",
+ "updated_at": "2026-12-21T23:07:39.205757+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -68,9 +68,9 @@
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "(أ). ابدأ فيها. وقبل ما تبدأ، خلّي القاعدة واضحة عشان ما تطلع الحيط مقطوع: الحيط بيتثبّت من فوق، والطاولة بتتثبّت من تحت، والتنين…",
-   "last_at": "2026-12-21T20:57:20+03:00",
-   "detail": "Now I see the scene structure: - office texture at (0,0) depth 0 and depth 1 (two copies). - booth texture at (520,0) scale S2 (880x560) depth 1 — the checkpoint window. - A frame graphics fr at depth 3 drawing the window frame (508..1404, 0..560) and a horizontal ledge at y 532..562 (GW wide) — the counter ledge! -…"
+   "last": "واضح. تلات أسئلة جوّا، وزر المواجهة طالع 26 بكسل تحت سقف الطاولة على البراد والمروحة. هاد مش مقبول عالـ330 — الزر لازم يكون جوّا…",
+   "last_at": "2026-12-21T23:07:31+03:00",
+   "detail": "The sed didn't remove it because the line has ,\\n zonemap: — the pattern , zonemap:Object.keys(ZONES {}) may span differently. Let me check the file's actual text. The expression is: zonemap:Object.keys(ZONES {})};})() with a newline before it. My sed pattern had \", zonemap:\" but the text is \"\\n zonemap:\". Let me use…"
   },
   {
    "id": "copilot",
@@ -761,7 +761,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "v29c — v29b مع رفع خط الأرض على مقاس التلفون. · Blocked: التركيب ما بلّش فعلياً — التسع باكات مفكوكة والريغ مكتوب، بس ولا باك موصول بالبناء. وعربية حمرا بآخر الشاشة عاليمين مقصوصة على 873×330، المطوّر عم يحددها بالإسم مش بالتخمين.",
-  "updated_at": "2026-12-21T21:07:43.607897+03:00",
+  "updated_at": "2026-12-21T23:07:39.205757+03:00",
   "done": [
    {
     "text": "وكيل التطوير: إطار التلفون انصلح برفع خط الأرض فوق شريط الواجهة، مش بالتكبير. على 873×330 أقدام الطابور الأربعة والكلب والحرس اليمين كلهم داخل الكادر.",
@@ -793,9 +793,9 @@
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T20:57:20+03:00",
-    "last_task": "(أ). ابدأ فيها. وقبل ما تبدأ، خلّي القاعدة واضحة عشان ما تطلع الحيط مقطوع: الحيط بيتثبّت من فوق، والطاولة بتتثبّت من تحت، والتنين بيتلاقوا بالنص. يعني الحيط بينرسم من أولو (النافذة والحيط العلوي)…",
-    "last_output": "Now I see the scene structure: - office texture at (0,0) depth 0 and depth 1 (two copies). - booth texture at (520,0) scale S2 (880x560) depth 1 — the checkpoint window. - A frame graphics fr at depth 3 drawing the…"
+    "last_at": "2026-12-21T23:07:31+03:00",
+    "last_task": "واضح. تلات أسئلة جوّا، وزر المواجهة طالع 26 بكسل تحت سقف الطاولة على البراد والمروحة. هاد مش مقبول عالـ330 — الزر لازم يكون جوّا اللوحة، أو اللوحة تنتهي فوق 553. روح عالفحص، وهات الخيارين بالقياس.…",
+    "last_output": "The sed didn't remove it because the line has ,\\n zonemap: — the pattern , zonemap:Object.keys(ZONES {}) may span differently. Let me check the file's actual text. The expression is: zonemap:Object.keys(ZONES {})};})()…"
    }
   ],
   "dev": {
@@ -837,9 +837,9 @@
    "title": "BORDER SY — download the site build and start development",
    "state": "working",
    "kind": "game",
-   "last_task": "(أ). ابدأ فيها. وقبل ما تبدأ، خلّي القاعدة واضحة عشان ما تطلع الحيط مقطوع: الحيط بيتثبّت من فوق، والطاولة بتتثبّت من تحت، والتنين بيتلاقوا بالنص. يعني الحيط بينرسم من أولو (النافذة والحيط العلوي)…",
-   "last_output": "Now I see the scene structure: - office texture at (0,0) depth 0 and depth 1 (two copies). - booth texture at (520,0) scale S2 (880x560) depth 1 — the checkpoint window. - A frame graphics fr at depth 3 drawing the…",
-   "last_at": "2026-12-21T20:57:20+03:00"
+   "last_task": "واضح. تلات أسئلة جوّا، وزر المواجهة طالع 26 بكسل تحت سقف الطاولة على البراد والمروحة. هاد مش مقبول عالـ330 — الزر لازم يكون جوّا اللوحة، أو اللوحة تنتهي فوق 553. روح عالفحص، وهات الخيارين بالقياس.…",
+   "last_output": "The sed didn't remove it because the line has ,\\n zonemap: — the pattern , zonemap:Object.keys(ZONES {}) may span differently. Let me check the file's actual text. The expression is: zonemap:Object.keys(ZONES {})};})()…",
+   "last_at": "2026-12-21T23:07:31+03:00"
   },
   {
    "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
@@ -847,15 +847,15 @@
    "state": "working",
    "kind": "other",
    "last_task": "الجيميل رجع الساعة ١٨:٤٧ (hasanhicazi32@gmail.com متصل من جديد). ارجع لفحص السبام والبريد العادي، وبلّغني بكل إيميل جديد حسب القاعدة المعتادة (بلا تنبيه لإيميلات حساباتو التانية أو يلي فيها اسمو).",
-   "last_at": "2026-12-21T20:55:37+03:00"
+   "last_at": "2026-12-21T22:57:13+03:00"
   },
   {
    "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
    "title": "Instagram unfollow 1399",
    "state": "idle",
    "kind": "other",
-   "last_task": "التنين انحلّوا صح، وot.shiro طلع إنو الدوسة مشيت من أول مرة والسطر بس كان متأخر بالعرض. يعني ما في ولا فعل معلّق. العدّاد: 981 → 902. يعني 79 نزلوا، والمؤكّد عندنا 78. الفرق واحد متل كل مرة، فما…",
-   "last_at": "2026-12-21T20:35:56+03:00"
+   "last_task": "لا، ما تعدّل شي. الـwake تبعت 09:10 هي فحصي أنا، مش بدايتك إنت. إنت اضبط محاولتك الأولى الساعة 09:00 من عندك، وأنا بشوف بعدها بعشر دقايق إذا بلّشت.",
+   "last_at": "2026-12-21T22:08:40+03:00"
   },
   {
    "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
@@ -1026,6 +1026,6 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T21:07:43.607897+03:00",
+ "tasks_updated_at": "2026-12-21T23:07:39.205757+03:00",
  "videos_note": "الدفعة موقوفة على رأي حسون بالقالب الجديد — v12 و v13 بانتظار ردّه"
 }
