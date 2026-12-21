@@ -708,9 +708,9 @@
     }
   }
 
-  function buildRoom(scene, narrow){
+  function buildRoom(scene, narrow, roomW, roomD){
     var g = new T.Group(); scene.add(g);
-    var W = 18, D = 12.4, H = 2.5;
+    var W = roomW || 18, D = roomD || 12.4, H = 2.5;
     /* dollhouse room: the walls stop at H. On a phone they used to double in height, which
        turned the office into a deep pit with the desks down at the bottom of it. Each wall
        now lives in its own group and hides the moment the camera crosses to its outside,
@@ -718,8 +718,8 @@
     var wallH = H;
 
     var ft = floorTex(); ft.wrapS = ft.wrapT = T.RepeatWrapping; ft.repeat.set(5,4);
-    var floor = new T.Mesh(new T.PlaneGeometry(W, narrow ? D + 9 : D), std(0xf2f3f6, 0.9, 0.03, {map:ft}));
-    floor.rotation.x = -Math.PI/2; floor.position.z = narrow ? 4.5 : 0; floor.receiveShadow = true; g.add(floor);
+    var floor = new T.Mesh(new T.PlaneGeometry(W, D), std(0xf2f3f6, 0.9, 0.03, {map:ft}));
+    floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; g.add(floor);
 
     var ceil = new T.Mesh(new T.PlaneGeometry(W,D), std(0x24252d, 0.95, 0.04));
     ceil.rotation.x = Math.PI/2; ceil.position.y = H; g.add(ceil);
@@ -730,7 +730,7 @@
     for (var px = -1; px <= 1; px += 2){
       for (var pz = 0; pz < 2; pz++){
         var pl = new T.Mesh(new T.PlaneGeometry(3.6, 3.6), new T.MeshBasicMaterial({map:roomGlow, color:0xffd9b8, transparent:true, opacity:0.20, depthWrite:false, blending:T.AdditiveBlending}));
-        pl.rotation.x = -Math.PI/2; pl.position.set(px*3.6, 0.016, -3.4 + pz*6.2); g.add(pl);
+        pl.rotation.x = -Math.PI/2; pl.position.set(px * W * 0.2, 0.016, -D * 0.26 + pz * D * 0.5); g.add(pl);
       }
     }
 
@@ -796,23 +796,24 @@
         bk.castShadow = true; leftG.add(bk);
       }
     }
-    shelfRow(1.12, -4.6, 3.0);
-    shelfRow(1.60, -4.6, 3.0);
-    shelfRow(1.12, -0.9, 1.8);
+    var shelfZ = -D/2 + 2.4;
+    shelfRow(1.12, shelfZ, 3.0);
+    shelfRow(1.60, shelfZ, 3.0);
+    shelfRow(1.12, shelfZ + 3.6, 1.8);
 
     var wbf = new T.Mesh(new T.BoxGeometry(0.08, 1.02, 2.1), std(0x27282f, 0.6, 0.4));
-    wbf.position.set(-W/2 + 0.17, 1.28, 3.0); leftG.add(wbf);
+    wbf.position.set(-W/2 + 0.17, 1.28, D/2 - 3.6); leftG.add(wbf);
     var wb = new T.Mesh(new T.BoxGeometry(0.04, 0.92, 1.98), std(0xc7cad2, 0.92, 0.02));
-    wb.position.set(-W/2 + 0.22, 1.28, 3.0); leftG.add(wb);
+    wb.position.set(-W/2 + 0.22, 1.28, D/2 - 3.6); leftG.add(wb);
     for (var li=0; li<5; li++){
       var line = new T.Mesh(new T.BoxGeometry(0.012, 0.035, 1.35 - li*0.14), new T.MeshBasicMaterial({color: li===0?0xd0202f:0x8f9098, toneMapped:false}));
-      line.position.set(-W/2 + 0.245, 1.62 - li*0.16, 3.0 + (li%2 ? 0.14 : -0.05));
+      line.position.set(-W/2 + 0.245, 1.62 - li*0.16, D/2 - 3.6 + (li%2 ? 0.14 : -0.05));
       leftG.add(line);
     }
     var poster = new T.Mesh(new T.PlaneGeometry(0.75, 1.1), new T.MeshBasicMaterial({map:posterTex(), toneMapped:false}));
-    poster.rotation.y = Math.PI/2; poster.position.set(-W/2 + 0.18, 1.32, 0.9); leftG.add(poster);
+    poster.rotation.y = Math.PI/2; poster.position.set(-W/2 + 0.18, 1.32, -0.2); leftG.add(poster);
 
-    var clock = new T.Group(); clock.position.set(-W/2 + 0.19, 2.08, 5.4); clock.rotation.y = Math.PI/2; leftG.add(clock);
+    var clock = new T.Group(); clock.position.set(-W/2 + 0.19, 2.08, D/2 - 1.3); clock.rotation.y = Math.PI/2; leftG.add(clock);
     var rim2 = new T.Mesh(new T.CylinderGeometry(0.2,0.2,0.045,24), std(0x27282f, 0.5, 0.5)); rim2.rotation.x = Math.PI/2; clock.add(rim2);
     var face = new T.Mesh(new T.CircleGeometry(0.175, 24), std(0xf0efe9, 0.8, 0)); face.position.z = 0.028; clock.add(face);
     var hh = new T.Mesh(new T.BoxGeometry(0.018, 0.09, 0.01), std(0x111114, 0.6, 0)); hh.position.set(0, 0.04, 0.036); clock.add(hh);
@@ -820,7 +821,7 @@
 
     /* right wall: art + plants */
     var art = new T.Mesh(new T.PlaneGeometry(1.35, 0.9), new T.MeshBasicMaterial({map:posterTex(), toneMapped:false}));
-    art.rotation.y = -Math.PI/2; art.position.set(W/2 - 0.18, 1.42, 2.4); rightG.add(art);
+    art.rotation.y = -Math.PI/2; art.position.set(W/2 - 0.18, 1.42, D/2 - 3.2); rightG.add(art);
 
     function plant(x, z, s){
       var pg = new T.Group(); pg.position.set(x, 0, z); pg.scale.setScalar(s || 1);
@@ -834,24 +835,25 @@
       });
       g.add(pg); return pg;
     }
-    plant(-7.9, -5.9, 0.95);
-    plant(7.9, -5.9, 0.9);
-    plant(-7.9, 6.0, 1.0);
-    plant(7.8, 6.1, 0.85);
+    plant(-W/2 + 1.1, -D/2 + 1.1, 0.95);
+    plant(W/2 - 1.1, -D/2 + 1.1, 0.9);
+    plant(-W/2 + 1.1, D/2 - 1.1, 1.0);
+    plant(W/2 - 1.1, D/2 - 1.1, 0.85);
 
     /* console under the window */
     var cons = new T.Mesh(new T.BoxGeometry(1.9, 0.06, 0.55), std(0x8a6a4a, 0.6, 0.05));
-    cons.position.set(0, 0.74, -6.35); cons.castShadow = true; g.add(cons);
-    [-0.8, 0.8].forEach(function(x){ var leg = new T.Mesh(new T.BoxGeometry(0.05,0.74,0.05), std(0x27282f,0.5,0.6)); leg.position.set(x,0.37,-6.35); g.add(leg); });
+    var consZ = -D/2 + 0.55;
+    cons.position.set(0, 0.74, consZ); cons.castShadow = true; g.add(cons);
+    [-0.8, 0.8].forEach(function(x){ var leg = new T.Mesh(new T.BoxGeometry(0.05,0.74,0.05), std(0x27282f,0.5,0.6)); leg.position.set(x,0.37,consZ); g.add(leg); });
     var cpot = new T.Mesh(new T.CylinderGeometry(0.1,0.085,0.17,12), std(0xb87a5c,0.7,0.05));
-    cpot.position.set(-0.55, 0.86, -6.35); g.add(cpot);
+    cpot.position.set(-0.55, 0.86, consZ); g.add(cpot);
     var cleaf = new T.Mesh(new T.SphereGeometry(0.17,12,9), std(0x2f5f3f,0.8,0.02));
-    cleaf.scale.set(1,0.8,1); cleaf.position.set(-0.55, 1.02, -6.35); g.add(cleaf);
+    cleaf.scale.set(1,0.8,1); cleaf.position.set(-0.55, 1.02, consZ); g.add(cleaf);
     var books2 = new T.Mesh(new T.BoxGeometry(0.5, 0.12, 0.3), std(0x8c1a24, 0.85, 0.03));
-    books2.position.set(0.45, 0.83, -6.35); g.add(books2);
+    books2.position.set(0.45, 0.83, consZ); g.add(books2);
 
     /* coffee corner, right back */
-    var ct = new T.Group(); ct.position.set(6.4, 0, -3.6); g.add(ct);
+    var ct = new T.Group(); ct.position.set(W/2 - 2.4, 0, -D/2 + 2.5); g.add(ct);
     var ctop = new T.Mesh(new T.CylinderGeometry(0.62,0.62,0.05,24), std(0x3a3d46, 0.5, 0.3)); ctop.position.y = 0.72; ctop.castShadow = true; ct.add(ctop);
     var ccol = new T.Mesh(new T.CylinderGeometry(0.06,0.06,0.72,10), std(0x27282f,0.5,0.6)); ccol.position.y = 0.36; ct.add(ccol);
     var cfoot = new T.Mesh(new T.CylinderGeometry(0.26,0.26,0.03,16), std(0x27282f,0.5,0.6)); cfoot.position.y = 0.02; ct.add(cfoot);
@@ -859,8 +861,158 @@
     var cpot2 = new T.Mesh(new T.CylinderGeometry(0.06,0.05,0.08,10), std(0xd0202f,0.5,0.05)); cpot2.position.set(-0.18,0.79,-0.05); ct.add(cpot2);
 
     var rt = rugTex();
-    var rug = new T.Mesh(new T.PlaneGeometry(13.5, 10.5), new T.MeshStandardMaterial({map:rt, roughness:0.95, metalness:0.0}));
+    var rug = new T.Mesh(new T.PlaneGeometry(Math.min(W - 3.6, 16.5), Math.min(D - 3.4, 13.0)), new T.MeshStandardMaterial({map:rt, roughness:0.95, metalness:0.0}));
     rug.rotation.x = -Math.PI/2; rug.position.set(0, 0.011, 0.4); rug.receiveShadow = true; g.add(rug);
+
+
+    /* ---------- the gallery: framed paintings and marble busts ---------- */
+    /* every canvas is drawn once on a 2D canvas and reused, so the art costs no network
+       request and almost nothing on the GPU */
+    var ART = {};
+    function artTex(kind){
+      if (ART[kind]) return ART[kind];
+      var t;
+      if (kind === "portrait"){
+        t = cv(300, 380, function(x,w,h){
+          var bg = x.createLinearGradient(0,0,w,h);
+          bg.addColorStop(0,"#2c2a1f"); bg.addColorStop(0.55,"#3b3626"); bg.addColorStop(1,"#1b1912");
+          x.fillStyle = bg; x.fillRect(0,0,w,h);
+          x.fillStyle = "rgba(108,120,110,0.5)";
+          x.beginPath(); x.moveTo(0,h*0.5); x.lineTo(w*0.3,h*0.4); x.lineTo(w*0.6,h*0.5); x.lineTo(w,h*0.44); x.lineTo(w,h*0.66); x.lineTo(0,h*0.66); x.fill();
+          x.fillStyle = "rgba(62,74,70,0.55)";
+          x.beginPath(); x.moveTo(0,h*0.62); x.lineTo(w*0.42,h*0.56); x.lineTo(w,h*0.62); x.lineTo(w,h*0.7); x.lineTo(0,h*0.7); x.fill();
+          x.fillStyle = "#241d18";
+          x.beginPath(); x.moveTo(w*0.12,h); x.quadraticCurveTo(w*0.18,h*0.6,w*0.42,h*0.56);
+          x.lineTo(w*0.6,h*0.56); x.quadraticCurveTo(w*0.86,h*0.62,w*0.9,h); x.closePath(); x.fill();
+          x.fillStyle = "#3a2e23";
+          x.beginPath(); x.moveTo(w*0.22,h); x.quadraticCurveTo(w*0.3,h*0.72,w*0.5,h*0.7);
+          x.quadraticCurveTo(w*0.7,h*0.72,w*0.78,h); x.closePath(); x.fill();
+          x.fillStyle = "#8a6a4d";
+          x.beginPath(); x.ellipse(w*0.5,h*0.42,w*0.14,h*0.14,0,0,Math.PI*2); x.fill();
+          x.fillStyle = "#b08a64";
+          x.beginPath(); x.ellipse(w*0.5,h*0.445,w*0.115,h*0.12,0,0,Math.PI*2); x.fill();
+          x.fillStyle = "#20160f";
+          x.beginPath(); x.ellipse(w*0.5,h*0.33,w*0.165,h*0.115,0,Math.PI,Math.PI*2); x.fill();
+          x.beginPath(); x.ellipse(w*0.33,h*0.45,w*0.052,h*0.17,0,0,Math.PI*2); x.fill();
+          x.beginPath(); x.ellipse(w*0.67,h*0.45,w*0.052,h*0.17,0,0,Math.PI*2); x.fill();
+          x.fillStyle = "rgba(32,22,15,0.9)";
+          x.beginPath(); x.ellipse(w*0.445,h*0.425,w*0.017,h*0.011,0,0,Math.PI*2); x.fill();
+          x.beginPath(); x.ellipse(w*0.555,h*0.425,w*0.017,h*0.011,0,0,Math.PI*2); x.fill();
+          x.strokeStyle = "rgba(74,44,32,0.75)"; x.lineWidth = 1.6;
+          x.beginPath(); x.moveTo(w*0.463,h*0.5); x.quadraticCurveTo(w*0.5,h*0.515,w*0.537,h*0.5); x.stroke();
+          x.fillStyle = "#b08a64";
+          x.beginPath(); x.ellipse(w*0.44,h*0.735,w*0.062,h*0.036,-0.2,0,Math.PI*2); x.fill();
+          x.beginPath(); x.ellipse(w*0.56,h*0.745,w*0.062,h*0.036,0.2,0,Math.PI*2); x.fill();
+          var vg = x.createRadialGradient(w*0.5,h*0.45,w*0.08,w*0.5,h*0.5,w*0.78);
+          vg.addColorStop(0,"rgba(255,226,170,0.12)"); vg.addColorStop(1,"rgba(16,12,8,0.6)");
+          x.fillStyle = vg; x.fillRect(0,0,w,h);
+        });
+      } else if (kind === "landscape"){
+        t = cv(340, 260, function(x,w,h){
+          var sky = x.createLinearGradient(0,0,0,h*0.72);
+          sky.addColorStop(0,"#1d2a3c"); sky.addColorStop(0.55,"#4a6076"); sky.addColorStop(1,"#c98f63");
+          x.fillStyle = sky; x.fillRect(0,0,w,h);
+          x.fillStyle = "rgba(255,206,140,0.85)";
+          x.beginPath(); x.arc(w*0.7,h*0.36,18,0,Math.PI*2); x.fill();
+          x.fillStyle = "#2a3a3c";
+          x.beginPath(); x.moveTo(0,h*0.62); x.lineTo(w*0.22,h*0.44); x.lineTo(w*0.44,h*0.6); x.lineTo(w*0.66,h*0.42); x.lineTo(w,h*0.6); x.lineTo(w,h*0.75); x.lineTo(0,h*0.75); x.fill();
+          x.fillStyle = "#16211f";
+          x.beginPath(); x.moveTo(0,h*0.72); x.lineTo(w*0.3,h*0.62); x.lineTo(w*0.62,h*0.7); x.lineTo(w,h*0.63); x.lineTo(w,h); x.lineTo(0,h); x.fill();
+          x.fillStyle = "rgba(150,190,205,0.55)"; x.fillRect(0,h*0.78,w,h*0.22);
+          x.strokeStyle = "rgba(220,235,240,0.28)"; x.lineWidth = 1.4;
+          for (var i=0;i<7;i++){ var yy = h*0.8 + i*7; x.beginPath(); x.moveTo(w*0.1+i*3, yy); x.lineTo(w*0.62-i*4, yy+1.5); x.stroke(); }
+          x.fillStyle = "#0e1a16";
+          [0.14,0.2,0.26].forEach(function(fx,k){ var hh = 46-k*8; x.beginPath(); x.ellipse(w*fx, h*0.72-hh/2, 4.5, hh/2, 0,0,Math.PI*2); x.fill(); });
+        });
+      } else if (kind === "abstract"){
+        t = cv(320, 320, function(x,w,h){
+          x.fillStyle = "#efe9dc"; x.fillRect(0,0,w,h);
+          x.fillStyle = "#c8152a"; x.fillRect(0,0,w,h*0.42);
+          x.fillStyle = "#141418"; x.beginPath(); x.moveTo(w*0.1,h*0.52); x.lineTo(w*0.9,h*0.52); x.lineTo(w*0.72,h*0.94); x.lineTo(w*0.28,h*0.94); x.closePath(); x.fill();
+          x.strokeStyle = "#c8152a"; x.lineWidth = 9;
+          x.beginPath(); x.arc(w*0.5,h*0.62,w*0.2,Math.PI*0.1,Math.PI*0.9); x.stroke();
+          x.fillStyle = "rgba(20,20,24,0.9)"; x.beginPath(); x.arc(w*0.5,h*0.2,w*0.075,0,Math.PI*2); x.fill();
+        });
+      } else {
+        t = cv(320, 260, function(x,w,h){
+          x.fillStyle = "#221c17"; x.fillRect(0,0,w,h);
+          x.fillStyle = "#3a2f26"; x.fillRect(0,h*0.62,w,h*0.38);
+          x.fillStyle = "#5c4632"; x.beginPath(); x.ellipse(w*0.5,h*0.63,w*0.3,h*0.06,0,0,Math.PI*2); x.fill();
+          x.fillStyle = "#8c1a24"; x.beginPath(); x.ellipse(w*0.5,h*0.45,w*0.14,h*0.17,0,0,Math.PI*2); x.fill();
+          x.fillStyle = "#c8152a"; x.beginPath(); x.ellipse(w*0.5,h*0.42,w*0.1,h*0.13,0,0,Math.PI*2); x.fill();
+          x.fillStyle = "#d9a13a"; x.beginPath(); x.arc(w*0.36,h*0.62,13,0,Math.PI*2); x.fill();
+          x.beginPath(); x.arc(w*0.64,h*0.62,12,0,Math.PI*2); x.fill();
+          x.fillStyle = "#6d7a4a"; x.beginPath(); x.ellipse(w*0.26,h*0.5,9,20,-0.4,0,Math.PI*2); x.fill();
+          x.beginPath(); x.ellipse(w*0.75,h*0.48,8,18,0.4,0,Math.PI*2); x.fill();
+        });
+      }
+      ART[kind] = t; return t;
+    }
+
+    var frameMat = std(0x6d4a28, 0.5, 0.45), frameMat2 = std(0x2a2b31, 0.55, 0.5);
+    function painting(kind, w, h, x, y, z, ry, gold){
+      var fg = new T.Group(); fg.position.set(x, y, z); fg.rotation.y = ry || 0;
+      var fr = new T.Mesh(new T.BoxGeometry(w + 0.13, h + 0.13, 0.06), gold ? frameMat : frameMat2);
+      fr.castShadow = true; fg.add(fr);
+      var inner = new T.Mesh(new T.PlaneGeometry(w + 0.04, h + 0.04), std(0x0e0e12, 0.8, 0.1));
+      inner.position.z = 0.033; fg.add(inner);
+      var canv = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({map:artTex(kind), toneMapped:false}));
+      canv.position.z = 0.037; fg.add(canv);
+      g.add(fg); return fg;
+    }
+
+    /* back wall, either side of the window */
+    var backZ = -D/2 + 0.19;
+    painting("portrait", 1.24, 1.62, -6.85, 1.42, backZ, 0, true);
+    painting("landscape", 1.28, 0.98, -5.28, 1.6, backZ, 0, true);
+    painting("abstract", 1.18, 1.18, 5.32, 1.5, backZ, 0, true);
+    painting("still", 1.3, 1.02, 6.95, 1.55, backZ, 0, true);
+    /* side walls */
+    painting("landscape", 1.55, 1.15, -W/2 + 0.2, 1.5, -D/2 + 6.2, Math.PI/2, true);
+    painting("abstract", 1.2, 1.2, -W/2 + 0.2, 1.45, -D/2 + 8.7, Math.PI/2, true);
+    painting("portrait", 1.0, 1.3, W/2 - 0.2, 1.5, -D/2 + 5.4, -Math.PI/2, true);
+    painting("still", 1.25, 1.0, W/2 - 0.2, 1.45, -D/2 + 8.5, -Math.PI/2, true);
+
+    /* marble busts on plinths, standing clear of the desks along the front of the room */
+    var marble = std(0xe9e7e0, 0.42, 0.06), marble2 = std(0xd9d6cd, 0.45, 0.06);
+    var plinthMat = std(0x1b1c22, 0.72, 0.08), plinthCap = std(0x27282f, 0.6, 0.14);
+    function bust(x, z, s, ry){
+      var bg = new T.Group(); bg.position.set(x, 0, z); bg.rotation.y = ry || 0; bg.scale.setScalar(s || 1);
+      var pl = new T.Mesh(new T.BoxGeometry(0.6, 1.02, 0.6), plinthMat);
+      pl.position.y = 0.51; pl.castShadow = true; pl.receiveShadow = true; bg.add(pl);
+      var cap = new T.Mesh(new T.BoxGeometry(0.7, 0.06, 0.7), plinthCap);
+      cap.position.y = 1.05; cap.castShadow = true; bg.add(cap);
+      var sh = new T.Mesh(new T.SphereGeometry(0.26, 16, 12), marble);
+      sh.scale.set(1, 0.42, 0.62); sh.position.y = 1.2; sh.castShadow = true; bg.add(sh);
+      var chest = new T.Mesh(new T.CylinderGeometry(0.17, 0.24, 0.34, 16), marble);
+      chest.position.y = 1.32; chest.castShadow = true; bg.add(chest);
+      var neck = new T.Mesh(new T.CylinderGeometry(0.065, 0.085, 0.16, 12), marble);
+      neck.position.y = 1.53; bg.add(neck);
+      var head = new T.Mesh(new T.SphereGeometry(0.145, 18, 14), marble);
+      head.scale.set(1, 1.16, 0.96); head.position.y = 1.7; head.castShadow = true; bg.add(head);
+      var hair = new T.Mesh(new T.SphereGeometry(0.15, 16, 12), marble2);
+      hair.scale.set(1.03, 0.82, 1.03); hair.position.set(0, 1.75, -0.02); bg.add(hair);
+      var nose = new T.Mesh(new T.ConeGeometry(0.028, 0.07, 8), marble);
+      nose.rotation.x = Math.PI/2; nose.position.set(0, 1.69, 0.135); bg.add(nose);
+      g.add(bg); return bg;
+    }
+    bust(-W/2 + 2.6, D/2 - 1.5, 1.0, 0.5);
+    bust(W/2 - 2.6, D/2 - 1.5, 1.0, -0.5);
+    bust(-W/2 + 4.4, -D/2 + 1.6, 0.95, 1.4);
+    /* one standing figure on a low plinth, centre front, so the room has a focal point */
+    (function(){
+      var fg = new T.Group(); fg.position.set(W/2 - 4.6, 0, D/2 - 2.2); fg.rotation.y = -0.7; g.add(fg);
+      var base = new T.Mesh(new T.BoxGeometry(0.66, 0.22, 0.66), plinthCap);
+      base.position.y = 0.11; base.castShadow = true; base.receiveShadow = true; fg.add(base);
+      var legs = new T.Mesh(new T.CylinderGeometry(0.1, 0.15, 0.72, 14), marble);
+      legs.position.y = 0.58; legs.castShadow = true; fg.add(legs);
+      var torso = new T.Mesh(new T.CylinderGeometry(0.15, 0.12, 0.52, 14), marble);
+      torso.position.y = 1.18; torso.castShadow = true; fg.add(torso);
+      var arms = new T.Mesh(new T.BoxGeometry(0.42, 0.08, 0.1), marble);
+      arms.position.y = 1.32; fg.add(arms);
+      var hd = new T.Mesh(new T.SphereGeometry(0.11, 16, 12), marble);
+      hd.position.y = 1.56; hd.castShadow = true; fg.add(hd);
+    })();
 
     /* each wall group is merged on its own and kept out of the room-wide merge, so hiding a
        wall takes its shelves, window and pictures with it */
@@ -939,24 +1091,22 @@
     scene.add(key);
 
     var narrowRoom = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
-    var room = buildRoom(scene, narrowRoom);
 
-    /* ten desks, and the room re-flows by screen shape: a wide screen gets two rows
-       of five, a phone gets four-three-three, because five across is too wide to read
-       in portrait. Same agents, same order, so nobody moves between devices. */
-    var agents = opt.agents || [];
     /* the floor is not a fixed list of seats: it lays itself out for however many agents
        are at work, so a brand-new task appears on its own with its own desk */
-    var COLS = narrowRoom ? 2 : (agents.length <= 12 ? 3 : 4);
+    var agents = opt.agents || [];
+    var NSEATS = Math.max(1, Math.min(agents.length, 16));
+    /* a phone reads two columns until the floor gets crowded: past eight desks a third
+       column keeps the building from turning into a long corridor */
+    var COLS = narrowRoom ? (NSEATS <= 8 ? 2 : 3) : (NSEATS <= 12 ? 3 : 4);
+    var ROWS = Math.ceil(NSEATS / COLS);
+    var xGap = narrowRoom ? 3.4 : (COLS <= 3 ? 5.2 : 4.05);
+    var zGap = narrowRoom ? 3.2 : 3.0;
     var SLOTS = (function(){
-      var n = Math.max(1, Math.min(agents.length, 16));
-      var rows = Math.ceil(n / COLS);
-      var xGap = narrowRoom ? 3.4 : (COLS <= 3 ? 5.2 : 4.05);
-      var zGap = narrowRoom ? 3.2 : 3.0;
       var out = [];
-      for (var r = 0; r < rows; r++){
-        var inRow = Math.min(COLS, n - r * COLS);
-        var z = (r - (rows - 1) / 2) * zGap;
+      for (var r = 0; r < ROWS; r++){
+        var inRow = Math.min(COLS, NSEATS - r * COLS);
+        var z = (r - (ROWS - 1) / 2) * zGap;
         var face = (r % 2 === 0) ? Math.PI : 0;
         for (var c2 = 0; c2 < inRow; c2++){
           out.push([(c2 - (inRow - 1) / 2) * xGap, z, face]);
@@ -964,7 +1114,24 @@
       }
       return out;
     })();
-    var floorRows = Math.ceil(Math.max(1, Math.min(agents.length, 16)) / COLS);
+    /* the desk grid decides the room, not the other way round. The walls are sized to the
+       desks that actually exist, so at any count the last desk still stands inside the
+       building instead of out in the dark past a wall. */
+    var DESK_HALF_W = 1.5, DESK_HALF_D = 1.3;
+    var halfX = ((COLS - 1) / 2) * xGap + DESK_HALF_W;
+    var halfZ = ((ROWS - 1) / 2) * zGap + DESK_HALF_D;
+    var ROOM_W = Math.max(18, 2 * (halfX + 1.9));
+    var ROOM_D = Math.max(12.4, 2 * (halfZ + 2.3));
+    var roomScale = Math.max(ROOM_W / 18, ROOM_D / 12.4);
+    var room = buildRoom(scene, narrowRoom, ROOM_W, ROOM_D);
+    var floorRows = ROWS;
+    /* the key light has to cover the whole building, or the far desks lose their shadows */
+    key.shadow.camera.left = -Math.max(16, ROOM_W * 0.62);
+    key.shadow.camera.right = Math.max(16, ROOM_W * 0.62);
+    key.shadow.camera.top = Math.max(16, ROOM_D * 0.7);
+    key.shadow.camera.bottom = -Math.max(16, ROOM_D * 0.7);
+    key.shadow.camera.updateProjectionMatrix();
+    scene.fog = new T.Fog(0x07070b, 30 * roomScale, 66 * roomScale);
     var desks = [], labelsEl = opt.labels, selectedId = null, introLabels = false;
     var lampPos = [];
     PERSON_KINDS = {}; MAT_BUCKETS = null;
@@ -1074,9 +1241,10 @@
        double on a phone, so portrait no longer needs the old deep-room preset. */
     var PHONE = { r: 17.5, pol: 0.98, az: 0.06, fov: 52, ty: 1.15, tx: 0, tz: 0 };
     var extraRows = Math.max(0, (floorRows || 2) - 2);
-    var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.01, radius = ((narrow ? PHONE.r : 15.6) + extraRows * 2.7) * (window.innerHeight < 480 ? 0.82 : 1);
+    var userZoomed = false;
+    var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.01, radius = 20;
     /* a full turn, and a pitch that never puts the camera under the floor or inside the ceiling */
-    var azMin = -Math.PI, azMax = Math.PI, polMin = 0.26, polMax = 1.30, rMin = 6.0, rMax = 26;
+    var azMin = -Math.PI, azMax = Math.PI, polMin = 0.26, polMax = 1.30, rMin = 6.0, rMax = Math.max(26, 26 * roomScale);
     var azT = az, polT = pol, rT = radius;
     var target = new T.Vector3(narrow ? PHONE.tx : 0.25, narrow ? PHONE.ty : 1.30, narrow ? PHONE.tz : -0.15), tgtT = target.clone();
     var homeAz = az, homePol = pol, homeR = radius, homeTgt = target.clone();
@@ -1090,7 +1258,7 @@
       return a;
     }
     function zoomBy(f){
-      rT = Math.max(rMin, Math.min(rMax, rT * f));
+      rT = Math.max(rMin, Math.min(rMax, rT * f)); userZoomed = true;
       autoSpin = false; needsRender = true;
       if (opt.hint) opt.hint.classList.add("gone");
     }
@@ -1109,6 +1277,33 @@
         walls.back.visible = cz > -WALLD/2 + 0.3;
       }
     }
+    /* the framing is fitted, not guessed: the smallest pull-back that still holds all
+       eight corners of the building inside the frame, so a deeper room is never cropped and
+       a small one is never left as a speck in the dark */
+    var roomBoxPts = (function(){
+      var hw = ROOM_W/2, hd = ROOM_D/2, hy = 2.5, out = [];
+      for (var sx=-1; sx<=1; sx+=2) for (var sz=-1; sz<=1; sz+=2) for (var sy=0; sy<=1; sy++) out.push(new T.Vector3(sx*hw, sy*hy, sz*hd));
+      return out;
+    })();
+    var _fitV = new T.Vector3();
+    function fitRadius(polv, azv){
+      var tgt = homeTgt;
+      function fits(r){
+        camera.position.set(tgt.x + r*Math.sin(polv)*Math.sin(azv), tgt.y + r*Math.cos(polv), tgt.z + r*Math.sin(polv)*Math.cos(azv));
+        camera.lookAt(tgt); camera.updateMatrixWorld(true);
+        for (var i=0;i<roomBoxPts.length;i++){
+          _fitV.copy(roomBoxPts[i]).project(camera);
+          if (_fitV.z > 1) return false;
+          if (Math.abs(_fitV.x) > 0.95 || Math.abs(_fitV.y) > 0.91) return false;
+        }
+        return true;
+      }
+      var lo = 4, hi = 240;
+      if (fits(lo)) return lo;
+      for (var it=0; it<24; it++){ var mid=(lo+hi)/2; if (fits(mid)) hi = mid; else lo = mid; }
+      return hi;
+    }
+
     function onDown(e){
       pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
       try { canvas.setPointerCapture(e.pointerId); } catch(err){}
@@ -1126,7 +1321,7 @@
       if (kk.length === 2){
         var a1 = pointers[kk[0]], b1 = pointers[kk[1]];
         var dist = Math.hypot(a1.x-b1.x, a1.y-b1.y);
-        if (pinchStart > 0) rT = Math.max(rMin, Math.min(rMax, rStart*(pinchStart/Math.max(1,dist))));
+        if (pinchStart > 0){ rT = Math.max(rMin, Math.min(rMax, rStart*(pinchStart/Math.max(1,dist)))); userZoomed = true; }
         dragged = true;
       } else {
         var dx = e.clientX-lastX, dy = e.clientY-lastY;
@@ -1139,6 +1334,7 @@
       if (dragged){ autoSpin = false; if (opt.hint) opt.hint.classList.add("gone"); }
     }
     function resetView(){
+      userZoomed = false;
       azT = homeAz; polT = homePol; rT = homeR; tgtT.copy(homeTgt); autoSpin = true;
       needsRender = true;
       if (opt.hint) opt.hint.classList.remove("gone");
@@ -1205,7 +1401,7 @@
       var nn = (w / h) < 0.85;
       if (nn !== narrow){
         narrow = nn;
-        azT = narrow ? PHONE.az : 0.40; polT = narrow ? PHONE.pol : 1.01; rT = ((narrow ? PHONE.r : 15.6) + extraRows * 2.7) * (window.innerHeight < 480 ? 0.82 : 1);
+        azT = narrow ? PHONE.az : 0.40; polT = narrow ? PHONE.pol : 1.01; rT = 20; userZoomed = false;
         tgtT.set(narrow ? PHONE.tx : 0.25, narrow ? PHONE.ty : 1.30, narrow ? PHONE.tz : -0.15);
         homeAz = azT; homePol = polT; homeR = rT; homeTgt.copy(tgtT);
       }
@@ -1239,6 +1435,9 @@
       if (extra > 0.5) camera.setViewOffset(w, h, 0, extra/2, w, h);
       else camera.clearViewOffset();
       camera.updateProjectionMatrix();
+      /* refit the home framing for this aspect; a zoom the user set is left alone */
+      var fitR = fitRadius(homePol, homeAz);
+      if (fitR < 240){ homeR = fitR; if (fitR*1.5 > rMax) rMax = fitR*1.5; if (!userZoomed) rT = fitR; }
       needsRender = true;
     }
     window.addEventListener("resize", resize);
