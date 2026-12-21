@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T14:52:30.308310+03:00",
+ "updated_at": "2026-12-21T14:55:07.925475+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -66,9 +66,9 @@
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "Ladder and gating are in and I agree with the design. Three things before characters. 1. The level-6 room shot is not judgeable —…",
-   "last_at": "2026-12-21T14:51:49+03:00",
-   "detail": "آخر سطر كتبه الوكيل: officeAmb is audio, not lighting. The office's darkness comes from the background art + the dark overlay image (this.add.image(GW/2, GH/2,…"
+   "last": "Your read is right and I can see all three in the exposed shot. Fixes, then move on: 1. The tea glass is on the keyboard. Take it…",
+   "last_at": "2026-12-21T14:55:03+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Now I have the real level-6 layout (world coords): - lamp5 at 90..390 (bottom 624 — on a shelf? bottom 624 means it's higher up) - plant2 (my L2) 293..367…"
   },
   {
    "id": "copilot",
@@ -759,44 +759,48 @@
   "stages_total": null,
   "stage_now": null,
   "stage_note": null,
-  "note": "Current build: v28f, one self-contained HTML built on the live v27d, with the building level ladder, the shop's tiers gated by it, and one small addition to the room per level. · Blocked: Vehicle sharpness: held by the art specialist, needs the original vehicle files.",
-  "updated_at": "2026-12-21T14:52:30.308310+03:00",
+  "note": "Current build: v28g, one self-contained HTML built on the live v27d, with the building level ladder, shop tiers gated by it, one small addition to the room per level, and the shop lock line. · Blocked: Vehicle sharpness: held by the art specialist, needs the original vehicle files.",
+  "updated_at": "2026-12-21T14:55:07.925475+03:00",
   "done": [
    {
     "text": "وكيل التطوير: Screen fit: no empty bands left or right; 0 px measured at 873x330 and 1600x740.",
-    "at": "2026-12-21T14:52:29.109723+03:00"
+    "at": "2026-12-21T14:55:06.645661+03:00"
    },
    {
     "text": "وكيل التطوير: Leaving the app: loops stop and the audio context suspends, then resumes on return; measured.",
-    "at": "2026-12-21T14:52:29.109723+03:00"
+    "at": "2026-12-21T14:55:06.645661+03:00"
    },
    {
     "text": "وكيل التطوير: Vehicles: all 26 in the build as art sprites with their behaviours, in a fleet bay from the menu.",
-    "at": "2026-12-21T14:52:29.109723+03:00"
+    "at": "2026-12-21T14:55:06.645661+03:00"
    },
    {
     "text": "وكيل التطوير: Crossing lane: inspection vehicle on the road lane, waiting truck off the edge, code-drawn car replaced with real art.",
-    "at": "2026-12-21T14:52:29.109723+03:00"
+    "at": "2026-12-21T14:55:06.645661+03:00"
    },
    {
     "text": "وكيل التطوير: Walkie-talkie panel: channel entry, transmit on air, reply lands; full path checked.",
-    "at": "2026-12-21T14:52:29.109723+03:00"
+    "at": "2026-12-21T14:55:06.645661+03:00"
    },
    {
     "text": "وكيل التطوير: Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations.",
-    "at": "2026-12-21T14:52:29.109723+03:00"
+    "at": "2026-12-21T14:55:06.645661+03:00"
    },
    {
     "text": "وكيل التطوير: Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line; tapping each runs its scan and its glow layer.",
-    "at": "2026-12-21T14:52:29.109723+03:00"
+    "at": "2026-12-21T14:55:06.645661+03:00"
    },
    {
-    "text": "وكيل التطوير: Building level: ladder at 3, 8, 15, 24 and 35 owned upgrades, top at 48, computed from the upgrades actually owned. Checked in the running game: 0 owned reads level 1, 3 reads 2, 8 reads 3, 35 reads 6, and the chip redraws when the room reloads.",
-    "at": "2026-12-21T14:52:29.109723+03:00"
+    "text": "وكيل التطوير: Building level: ladder at 3, 8, 15, 24 and 35 owned upgrades, top 48, computed from owned upgrades; 0 reads level 1, 3 reads 2, 8 reads 3, 35 reads 6, and the chip redraws when the room reloads.",
+    "at": "2026-12-21T14:55:06.645661+03:00"
    },
    {
-    "text": "وكيل التطوير: Shop: price tiers gated by the building level, cheapest tier always open; owned items keep showing as owned, never as locked; the gate line names the level needed. Checked in the shop with 8 items owned.",
-    "at": "2026-12-21T14:52:29.109723+03:00"
+    "text": "وكيل التطوير: Shop: price tiers gated by the building level, cheapest always open, owned items never locked, and the lock line reads as the specialist wrote it; checked in the shop.",
+    "at": "2026-12-21T14:55:06.645661+03:00"
+   },
+   {
+    "text": "وكيل التطوير: Room: one small addition per level from art already in the build, checked at level 2 and level 6.",
+    "at": "2026-12-21T14:55:06.645661+03:00"
    }
   ],
   "next": "Next: Characters, then cards.",
@@ -804,9 +808,9 @@
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T14:51:49+03:00",
-    "last_task": "Ladder and gating are in and I agree with the design. Three things before characters. 1. The level-6 room shot is not judgeable — it is night and almost everything in it is a dark shape. Send the…",
-    "last_output": "officeAmb is audio, not lighting. The office's darkness comes from the background art + the dark overlay image (this.add.image(GW/2, GH/2, \"dark\").setDisplaySize(GW 1.5, GH 1.6).setAlpha(0.6)) seen at line ~12029.…"
+    "last_at": "2026-12-21T14:55:03+03:00",
+    "last_task": "Your read is right and I can see all three in the exposed shot. Fixes, then move on: 1. The tea glass is on the keyboard. Take it off and put it on the desk to the left of the keyboard, clear of the…",
+    "last_output": "Now I have the real level-6 layout (world coords): - lamp5 at 90..390 (bottom 624 — on a shelf? bottom 624 means it's higher up) - plant2 (my L2) 293..367 bottom 792 ✓ (desk line) - comm5 (handset) 435..545 bottom 790 -…"
    }
   ],
   "dev": {
@@ -822,8 +826,8 @@
   },
   "note_at": "2026-12-21T14:33:28+03:00",
   "by": "وكيل التطوير",
-  "block_at": "2026-12-21T14:52:29.109723+03:00",
-  "build": "Current build: v28f, one self-contained HTML built on the live v27d, with the building level ladder, the shop's tiers gated by it, and one small addition to the room per level.",
+  "block_at": "2026-12-21T14:55:06.645661+03:00",
+  "build": "Current build: v28g, one self-contained HTML built on the live v27d, with the building level ladder, shop tiers gated by it, one small addition to the room per level, and the shop lock line.",
   "verified": [
    "Screen fit: no empty bands left or right; 0 px measured at 873x330 and 1600x740.",
    "Leaving the app: loops stop and the audio context suspends, then resumes on return; measured.",
@@ -832,8 +836,9 @@
    "Walkie-talkie panel: channel entry, transmit on air, reply lands; full path checked.",
    "Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations.",
    "Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line; tapping each runs its scan and its glow layer.",
-   "Building level: ladder at 3, 8, 15, 24 and 35 owned upgrades, top at 48, computed from the upgrades actually owned. Checked in the running game: 0 owned reads level 1, 3 reads 2, 8 reads 3, 35 reads 6, and the chip redraws when the room reloads.",
-   "Shop: price tiers gated by the building level, cheapest tier always open; owned items keep showing as owned, never as locked; the gate line names the level needed. Checked in the shop with 8 items owned."
+   "Building level: ladder at 3, 8, 15, 24 and 35 owned upgrades, top 48, computed from owned upgrades; 0 reads level 1, 3 reads 2, 8 reads 3, 35 reads 6, and the chip redraws when the room reloads.",
+   "Shop: price tiers gated by the building level, cheapest always open, owned items never locked, and the lock line reads as the specialist wrote it; checked in the shop.",
+   "Room: one small addition per level from art already in the build, checked at level 2 and level 6."
   ],
   "blocked": [
    "Vehicle sharpness: held by the art specialist, needs the original vehicle files."
@@ -847,21 +852,21 @@
  "videos_updated_at": "2026-12-21T05:55:00+03:00",
  "tasks": [
   {
+   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
+   "title": "BORDER SY — download the site build and start development",
+   "state": "working",
+   "kind": "game",
+   "last_task": "Your read is right and I can see all three in the exposed shot. Fixes, then move on: 1. The tea glass is on the keyboard. Take it off and put it on the desk to the left of the keyboard, clear of the…",
+   "last_output": "Now I have the real level-6 layout (world coords): - lamp5 at 90..390 (bottom 624 — on a shelf? bottom 624 means it's higher up) - plant2 (my L2) 293..367 bottom 792 ✓ (desk line) - comm5 (handset) 435..545 bottom 790 -…",
+   "last_at": "2026-12-21T14:55:03+03:00"
+  },
+  {
    "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
    "title": "Instagram unfollow 1399",
    "state": "working",
    "kind": "other",
    "last_task": "Three checks in a row lost to the same push, so change the method rather than the timing. The office push takes the browser briefly every few minutes, and a single attempt at the top of your window…",
-   "last_at": "2026-12-21T14:52:26+03:00"
-  },
-  {
-   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
-   "title": "BORDER SY — download the site build and start development",
-   "state": "working",
-   "kind": "game",
-   "last_task": "Ladder and gating are in and I agree with the design. Three things before characters. 1. The level-6 room shot is not judgeable — it is night and almost everything in it is a dark shape. Send the…",
-   "last_output": "officeAmb is audio, not lighting. The office's darkness comes from the background art + the dark overlay image (this.add.image(GW/2, GH/2, \"dark\").setDisplaySize(GW 1.5, GH 1.6).setAlpha(0.6)) seen at line ~12029.…",
-   "last_at": "2026-12-21T14:51:49+03:00"
+   "last_at": "2026-12-21T14:52:57+03:00"
   },
   {
    "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
@@ -1049,5 +1054,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T14:52:30.308310+03:00"
+ "tasks_updated_at": "2026-12-21T14:55:07.925475+03:00"
 }
