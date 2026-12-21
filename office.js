@@ -1,4 +1,4 @@
-/* build 2026-12-21T05:55Z phone-fill */
+/* build 2026-12-21T05:59Z phone-fill-2 */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -673,7 +673,7 @@
     /* a portrait camera sits high above the room and looks down, so it sees over the
        back wall into nothing: the walls go up on a phone, and the floor runs forward
        past the frame, so the room fills the screen instead of floating in black. */
-    var wallH = narrow ? H + 2.8 : H;
+    var wallH = narrow ? H + 6.6 : H;
 
     var ft = floorTex(); ft.wrapS = ft.wrapT = T.RepeatWrapping; ft.repeat.set(5,4);
     var floor = new T.Mesh(new T.PlaneGeometry(W, narrow ? D + 9 : D), std(0xf2f3f6, 0.9, 0.03, {map:ft}));
@@ -739,6 +739,20 @@
     });
     var sign = new T.Mesh(new T.PlaneGeometry(2.9, 0.72), new T.MeshBasicMaterial({map:signTex, transparent:true, toneMapped:false}));
     sign.position.set(0, 2.95, -D/2 + 0.17); g.add(sign);
+    /* one sign, not two: on a phone the big one above carries the name */
+    if (narrow) sign.visible = false;
+    /* the phone camera looks down over the back wall, so the wall runs higher there and
+       carries a second, bigger sign: an empty grey slab reads as a mistake */
+    if (narrow){
+      var bigTex = cv(1024,256,function(x,w,h){
+        x.clearRect(0,0,w,h);
+        x.fillStyle = "#f4f4f6"; x.font = "800 160px Tahoma, Arial"; x.textAlign = "center"; x.textBaseline = "middle";
+        x.fillText("مكتب المحتوى", w/2, h/2 - 12);
+        x.fillStyle = "#e01b2b"; x.fillRect(w/2 - 250, h/2 + 74, 500, 12);
+      });
+      var bigSign = new T.Mesh(new T.PlaneGeometry(6.4, 1.6), new T.MeshBasicMaterial({map:bigTex, transparent:true, toneMapped:false}));
+      bigSign.position.set(0, 5.1, -D/2 + 0.17); g.add(bigSign);
+    }
 
     /* left wall: shelves, whiteboard, poster */
     var shelfMat = std(0x27282f, 0.7, 0.25);
@@ -1013,11 +1027,11 @@
     /* phone framing: pulled back far enough to hold the wall sign and both desk rows.
        pol 0.92 is the polar angle the phone view actually settled at before this pass (it used to
        start at 0.83 and drift up to the 0.92 clamp), so the shipped framing is kept and the drift is gone. */
-    var PHONE = { r: 15.5, pol: 1.05, az: 0.06, fov: 52, ty: 1.4, tz: 0 };
+    var PHONE = { r: 18.8, pol: 1.05, az: 0.06, fov: 52, ty: 1.4, tx: 0, tz: 0 };
     var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.14, radius = narrow ? PHONE.r : 14.2;
     var azMin = -0.6, azMax = 1.3, polMin = Math.min(0.92, PHONE.pol), polMax = 1.2, rMin = 6, rMax = 19;
     var azT = az, polT = pol, rT = radius, rHome = radius;
-    var target = new T.Vector3(narrow ? 0 : 0.25, narrow ? PHONE.ty : 1.45, narrow ? PHONE.tz : -0.15), tgtT = target.clone();
+    var target = new T.Vector3(narrow ? PHONE.tx : 0.25, narrow ? PHONE.ty : 1.45, narrow ? PHONE.tz : -0.15), tgtT = target.clone();
     var autoSpin = true;
     var pointers = {}, lastX = 0, lastY = 0, pinchStart = 0, rStart = 0, dragged = false, pinched = false, downX = 0, downY = 0;
 
@@ -1101,7 +1115,7 @@
       if (nn !== narrow){
         narrow = nn;
         azT = narrow ? PHONE.az : 0.40; polT = narrow ? PHONE.pol : 1.14; rT = narrow ? PHONE.r : 14.2;
-        tgtT.set(narrow ? 0 : 0.25, narrow ? PHONE.ty : 1.45, narrow ? PHONE.tz : -0.15);
+        tgtT.set(narrow ? PHONE.tx : 0.25, narrow ? PHONE.ty : 1.45, narrow ? PHONE.tz : -0.15);
       }
       /* device class and pixel ratio can change on rotation or when a window is resized */
       var smallNow = Math.min(w, h) < 560;
