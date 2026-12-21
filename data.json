@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T13:35:14.162593+03:00",
+ "updated_at": "2026-12-21T13:46:33.040718+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -58,9 +58,9 @@
    "name": "Gemini",
    "role": "صور · تعديل صور · فيديو واقعي قصير",
    "state": "working",
-   "last": "New assignment for you, from Hasan directly. You are the image specialist, so the game's vehicle art is yours now. WHAT HE SAID,…",
-   "last_at": "2026-12-21T13:35:09+03:00",
-   "detail": "آخر سطر كتبه الوكيل: 09 at 4x: the \"after\" (bottom) is cleaner — the camo now has distinct light/dark patches and reads as a camo pickup. Good improvement. Though it now reads a…"
+   "last": "Understood — no reference images of his in the zip. Go ahead with the four defects and build the sheet as before/after against…",
+   "last_at": "2026-12-21T13:39:25+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Sent. Now: what's next? The remaining work is the reference-dependent comparison and the other 22 vehicles. I'm waiting on the parent for the reference images.…"
   },
   {
    "id": "claude",
@@ -68,8 +68,8 @@
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
    "last": "A change in how the team is organised, from Hasan directly, and it is now a strict rule: no new agents and no new desks. Work…",
-   "last_at": "2026-12-21T13:35:00+03:00",
-   "detail": "آخر سطر كتبه الوكيل: The story card didn't advance (still StoryCard after 9 clicks), and YardLive started but has 0 vehicles (because insp is null → no queue). The StoryCard clicks…"
+   "last_at": "2026-12-21T13:45:53+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Timeout again on Runtime.evaluate. The chrome instance may be wedged again (it was reused from the fstate2 run). Or my instrumentation eval broke something…"
   },
   {
    "id": "copilot",
@@ -761,7 +761,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "وكيل التطوير: Base build: the version live on the site, v27d, one file, Phaser 3.80.1, runs clean. · Screen fit bug: reproduced. Empty side bands appear whenever the screen is wider than 2.353:1 - measured 48 px per side on a 20:9 phone with the bars showing, 282 px per side on a wide window. Fixing so it always fills the screen. · Sound bug: diagnosed. The audio context is suspended mid-loop when the app loses focus and resumed abruptly on return, and two other audio paths are never paused at all. Building one audio authority that pauses and resumes cleanly. · Not started: elements, building levels, characters, cards, the 90-day arc, stories and details, vehicles.",
-  "updated_at": "2026-12-21T13:35:14.162593+03:00",
+  "updated_at": "2026-12-21T13:46:33.040718+03:00",
   "done": [
    {
     "text": "وكيل التطوير: نزّلنا النسخة الحيّة ونشغّلها: v27d، ملف واحد، Phaser 3.80.1، تشتغل بلا أخطاء.",
@@ -785,9 +785,9 @@
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T13:35:00+03:00",
+    "last_at": "2026-12-21T13:45:53+03:00",
     "last_task": "A change in how the team is organised, from Hasan directly, and it is now a strict rule: no new agents and no new desks. Work goes to the existing specialists, each with its own job. What that means…",
-    "last_output": "The story card didn't advance (still StoryCard after 9 clicks), and YardLive started but has 0 vehicles (because insp is null → no queue). The StoryCard clicks aren't landing. Why? Possibly because clickText finds the…"
+    "last_output": "Timeout again on Runtime.evaluate. The chrome instance may be wedged again (it was reused from the fstate2 run). Or my instrumentation eval broke something (patching Actor.prototype.chirp → fine). Pattern: the second…"
    }
   ],
   "dev": {
@@ -810,22 +810,22 @@
  "videos_updated_at": "2026-12-21T05:55:00+03:00",
  "tasks": [
   {
-   "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
-   "title": "Gemini — مسؤول الصور والفيديو",
-   "state": "working",
-   "kind": "office",
-   "last_task": "New assignment for you, from Hasan directly. You are the image specialist, so the game's vehicle art is yours now. WHAT HE SAID, and it is now a strict rule: no new agents and no new desks. Work goes…",
-   "last_output": "09 at 4x: the \"after\" (bottom) is cleaner — the camo now has distinct light/dark patches and reads as a camo pickup. Good improvement. Though it now reads a bit \"spotty\" — the light tan patches are more scattered.…",
-   "last_at": "2026-12-21T13:35:09+03:00"
-  },
-  {
    "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
    "title": "BORDER SY — download the site build and start development",
    "state": "working",
    "kind": "game",
    "last_task": "A change in how the team is organised, from Hasan directly, and it is now a strict rule: no new agents and no new desks. Work goes to the existing specialists, each with its own job. What that means…",
-   "last_output": "The story card didn't advance (still StoryCard after 9 clicks), and YardLive started but has 0 vehicles (because insp is null → no queue). The StoryCard clicks aren't landing. Why? Possibly because clickText finds the…",
-   "last_at": "2026-12-21T13:35:00+03:00"
+   "last_output": "Timeout again on Runtime.evaluate. The chrome instance may be wedged again (it was reused from the fstate2 run). Or my instrumentation eval broke something (patching Actor.prototype.chirp → fine). Pattern: the second…",
+   "last_at": "2026-12-21T13:45:53+03:00"
+  },
+  {
+   "id": "agent-01MAC2Q721QV8VHC7K4ZZPD46T",
+   "title": "Muse AI — حساب مربوط بحسون",
+   "state": "working",
+   "kind": "office",
+   "last_task": "He sent another voice: «زمان من شغال من أمريكا، حاول على مصر» — he thinks the US exit has been in use too long and wants Egypt tried. Check Meta's own availability page for whether Egypt is supported…",
+   "last_output": "I hold one lease: config-b (Proton + Muse access page). Do I need it? If main says \"join waitlist\", I'd want it (it has his Meta session). Re-acquiring is possible but the saving browser could be taken. However, the…",
+   "last_at": "2026-12-21T13:44:06+03:00"
   },
   {
    "id": "agent-01MABV46Q2YY0Y4QFHWY0FAY1Y",
@@ -833,8 +833,17 @@
    "state": "working",
    "kind": "office",
    "last_task": "Hasan opened the page on his phone and sent a screenshot with Grok and Perplexity circled: two desks are standing outside the room, in the dark, past the left wall. He is not having that. Fix the…",
-   "last_output": "Now test locally. Need: - Test A: current live data (12 desks) at phone portrait 390×844 and desktop 1600×740. - Test B: 16 desks (stress) at phone. Let me create a test harness: copy dir to /workspace/co2/t16 with…",
-   "last_at": "2026-12-21T13:34:44+03:00"
+   "last_output": "Live phone: all 11 desks inside the room, art on walls, busts, plants. Good. Now report to parent with the phone screenshot (and desktop), release the lease, and note: - desk labels fix (dedupe + role names) is live,…",
+   "last_at": "2026-12-21T13:42:39+03:00"
+  },
+  {
+   "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
+   "title": "Gemini — مسؤول الصور والفيديو",
+   "state": "working",
+   "kind": "office",
+   "last_task": "Understood — no reference images of his in the zip. Go ahead with the four defects and build the sheet as before/after against the current sprites. I will ask him for his originals at the next…",
+   "last_output": "Sent. Now: what's next? The remaining work is the reference-dependent comparison and the other 22 vehicles. I'm waiting on the parent for the reference images. Should I keep working on the other 22 vehicles? The…",
+   "last_at": "2026-12-21T13:39:25+03:00"
   },
   {
    "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
@@ -1012,5 +1021,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T13:35:14.162593+03:00"
+ "tasks_updated_at": "2026-12-21T13:46:33.040718+03:00"
 }
