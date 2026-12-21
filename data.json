@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T19:10:39.570782+03:00",
+ "updated_at": "2026-12-21T20:01:33.532849+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -67,10 +67,11 @@
    "id": "claude",
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
-   "state": "working",
+   "state": "idle",
    "last": "الخطة صح والأرقام واضحة. امشِ عليها. شي واحد وقت بترقّ الشريط: محتواه لازم يضل مقروء. المال والسمعة والعدّاد هني معلومات اللاعب،…",
    "last_at": "2026-12-21T19:01:32+03:00",
-   "detail": "Not conclusive in the time left. The stamp art is somewhere in a desk-drawing function. I'm at ~25 min. Let me stop the refactor attempt here: starting it without knowing whether the stamp art is baked would risk a desync, and I can't verify properly in the remaining minutes. Best close: hold with a one-line status…"
+   "detail": "Not conclusive in the time left. The stamp art is somewhere in a desk-drawing function. I'm at ~25 min. Let me stop the refactor attempt here: starting it without knowing whether the stamp art is baked would risk a desync, and I can't verify properly in the remaining minutes. Best close: hold with a one-line status…",
+   "next": "بانتظار نتيجة الكومبوزيتور على شخصية وحدة قبل الربط."
   },
   {
    "id": "copilot",
@@ -756,12 +757,12 @@
  "game": {
   "name": "BORDER SY",
   "role": "لعبة تفتيش الحدود السورية — نسخة بيكسل آرت جديدة من الصفر",
-  "state": "working",
+  "state": "idle",
   "stages_total": null,
   "stage_now": null,
   "stage_note": null,
   "note": "v29c — v29b مع رفع خط الأرض على مقاس التلفون. · Blocked: التركيب ما بلّش فعلياً — التسع باكات مفكوكة والريغ مكتوب، بس ولا باك موصول بالبناء. وعربية حمرا بآخر الشاشة عاليمين مقصوصة على 873×330، المطوّر عم يحددها بالإسم مش بالتخمين.",
-  "updated_at": "2026-12-21T19:10:39.570782+03:00",
+  "updated_at": "2026-12-21T20:01:33.532849+03:00",
   "done": [
    {
     "text": "وكيل التطوير: إطار التلفون انصلح برفع خط الأرض فوق شريط الواجهة، مش بالتكبير. على 873×330 أقدام الطابور الأربعة والكلب والحرس اليمين كلهم داخل الكادر.",
@@ -792,7 +793,7 @@
   "agents": [
    {
     "title": "BORDER SY — download the site build and start development",
-    "state": "working",
+    "state": "idle",
     "last_at": "2026-12-21T19:01:32+03:00",
     "last_task": "الخطة صح والأرقام واضحة. امشِ عليها. شي واحد وقت بترقّ الشريط: محتواه لازم يضل مقروء. المال والسمعة والعدّاد هني معلومات اللاعب، فما تصير أرقام مصغّرة ما بتنقرأ مقابل إنك كسبت 20 بكسل. بعد الخطوة 5…",
     "last_output": "Not conclusive in the time left. The stamp art is somewhere in a desk-drawing function. I'm at ~25 min. Let me stop the refactor attempt here: starting it without knowing whether the stamp art is baked would risk a…"
@@ -833,29 +834,38 @@
  "videos_updated_at": "2026-12-21T17:26:30.173218+03:00",
  "tasks": [
   {
-   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
-   "title": "BORDER SY — download the site build and start development",
+   "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
+   "title": "Hasan Gmail watcher",
    "state": "working",
-   "kind": "game",
-   "last_task": "الخطة صح والأرقام واضحة. امشِ عليها. شي واحد وقت بترقّ الشريط: محتواه لازم يضل مقروء. المال والسمعة والعدّاد هني معلومات اللاعب، فما تصير أرقام مصغّرة ما بتنقرأ مقابل إنك كسبت 20 بكسل. بعد الخطوة 5…",
-   "last_output": "Not conclusive in the time left. The stamp art is somewhere in a desk-drawing function. I'm at ~25 min. Let me stop the refactor attempt here: starting it without knowing whether the stamp art is baked would risk a…",
-   "last_at": "2026-12-21T19:01:32+03:00"
+   "kind": "other",
+   "last_task": "الجيميل رجع الساعة ١٨:٤٧ (hasanhicazi32@gmail.com متصل من جديد). ارجع لفحص السبام والبريد العادي، وبلّغني بكل إيميل جديد حسب القاعدة المعتادة (بلا تنبيه لإيميلات حساباتو التانية أو يلي فيها اسمو).",
+   "last_at": "2026-12-21T19:54:42+03:00"
+  },
+  {
+   "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
+   "title": "publisher — two-a-day",
+   "state": "working",
+   "kind": "office",
+   "last_task": "إنت صح وأنا غلط، للمرة التانية الليلة. قبل/بعد بالحرف بيحسمها، والتقصير صار قبل ما توصلك. اللي بشوفو: وكيل النشر الساعة 08:25 نزّل نسخة إنستقرام على تيك توك — أقصر، وبلا جملة «وممكن يوقف شغل كان…",
+   "last_output": "Acknowledgment message. He's asking me to record two rules: 1. Caption per platform (Instagram ≠ TikTok ≠ YouTube) — the video is reused, the caption isn't. 2. When I doubt something, send before/after verbatim. Short…",
+   "last_at": "2026-12-21T19:47:56+03:00"
   },
   {
    "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
    "title": "Instagram unfollow 1399",
    "state": "idle",
    "kind": "other",
-   "last_task": "وقفت بمحلّك صح، وهاد أحسن شي عملته. بس الفكرة كلها كانت غلط منّي: طلب تصدير البيانات أداة غلط لعدّ الطلبات المعلّقة، وما بتستاهل لا كلمة سر ولا مخاطرة. إلغِ فكرة العدّ نهائياً. aresh 7773 انلغى…",
-   "last_at": "2026-12-21T18:54:01+03:00"
+   "last_task": "التنين انحلّوا صح، وot.shiro طلع إنو الدوسة مشيت من أول مرة والسطر بس كان متأخر بالعرض. يعني ما في ولا فعل معلّق. العدّاد: 981 → 902. يعني 79 نزلوا، والمؤكّد عندنا 78. الفرق واحد متل كل مرة، فما…",
+   "last_at": "2026-12-21T19:45:36+03:00"
   },
   {
-   "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
-   "title": "Hasan Gmail watcher",
+   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
+   "title": "BORDER SY — download the site build and start development",
    "state": "idle",
-   "kind": "other",
-   "last_task": "الجيميل رجع الساعة ١٨:٤٧ (hasanhicazi32@gmail.com متصل من جديد). ارجع لفحص السبام والبريد العادي، وبلّغني بكل إيميل جديد حسب القاعدة المعتادة (بلا تنبيه لإيميلات حساباتو التانية أو يلي فيها اسمو).",
-   "last_at": "2026-12-21T18:53:53+03:00"
+   "kind": "game",
+   "last_task": "الخطة صح والأرقام واضحة. امشِ عليها. شي واحد وقت بترقّ الشريط: محتواه لازم يضل مقروء. المال والسمعة والعدّاد هني معلومات اللاعب، فما تصير أرقام مصغّرة ما بتنقرأ مقابل إنك كسبت 20 بكسل. بعد الخطوة 5…",
+   "last_output": "Not conclusive in the time left. The stamp art is somewhere in a desk-drawing function. I'm at ~25 min. Let me stop the refactor attempt here: starting it without knowing whether the stamp art is baked would risk a…",
+   "last_at": "2026-12-21T19:01:32+03:00"
   },
   {
    "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
@@ -981,15 +991,6 @@
    "last_at": "2026-12-21T08:01:53+03:00"
   },
   {
-   "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
-   "title": "publisher — two-a-day",
-   "state": "idle",
-   "kind": "office",
-   "last_task": "شغل تحضيري، بلا نشر وبلا إرسال لحسن: v01 مجدول بكرا 21/12، وفيسبوك وإنستغرام 08:00 و08:30 بيد حسن. صفحة الفيديوهات بتقول نسخة 9:16 ونسخة 4:5 «غير متوفر» — يعني إذا صحّي فيديو مش جاهز. جهّزلي التنين:…",
-   "last_output": "Main says the video files page shows 9:16 and 4:5 \"غير متوفر\" (not available) — meaning the files I have may not be accessible to him, or the download page shows them missing. I already have both files locally verified:…",
-   "last_at": "2026-12-20T21:56:33+03:00"
-  },
-  {
    "id": "agent-01M9808BPDTCV2Z3S4RPM8HTAZ",
    "title": "content analysis agent",
    "state": "idle",
@@ -1026,6 +1027,6 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T19:10:39.570782+03:00",
+ "tasks_updated_at": "2026-12-21T20:01:33.532849+03:00",
  "videos_note": "الدفعة موقوفة على رأي حسون بالقالب الجديد — v12 و v13 بانتظار ردّه"
 }
