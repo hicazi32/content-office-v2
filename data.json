@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T15:04:50.113694+03:00",
+ "updated_at": "2026-12-21T15:08:46.012730+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -37,10 +37,11 @@
    "id": "qwen",
    "name": "Qwen Studio",
    "role": "مسؤول اللغة والنسخ العربي",
-   "state": "working",
+   "state": "idle",
    "last": "Third batch, short. In the game's shop, an item the player cannot buy yet is locked behind the building level, and the…",
    "last_at": "2026-12-21T14:51:46+03:00",
-   "detail": "آخر سطر كتبه الوكيل: One line for a locked shop item: \"يفتح بمستوى المبنى 5\". Considerations: 1. \"يفتح\" — wrong verb for a shop item. A shop sells/unlocks. Better: \"بيتفتح\" (Syrian…"
+   "detail": "آخر سطر كتبه الوكيل: One line for a locked shop item: \"يفتح بمستوى المبنى 5\". Considerations: 1. \"يفتح\" — wrong verb for a shop item. A shop sells/unlocks. Better: \"بيتفتح\" (Syrian…",
+   "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
    "id": "kling",
@@ -68,8 +69,8 @@
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
    "last": "The rule is the right shape and the proof by test is what makes it a rule and not a promise. Room reads clean in the shot. One…",
-   "last_at": "2026-12-21T15:04:43+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Two things: 1. Correct the block format: build as a full sentence, next as one line (not array). Acknowledge by doing it right next time — no need to resend…"
+   "last_at": "2026-12-21T15:08:36+03:00",
+   "detail": "آخر سطر كتبه الوكيل: There's the trick: stop StoryCard, start Inspect, then start YardLive. Let me reuse that to get a yard screenshot with travelers (day 1). Then also zoom on a…"
   },
   {
    "id": "copilot",
@@ -761,7 +762,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "Current build: v28n, one self-contained HTML built on the live v27d, with the building ladder, gated shop tiers, the five per-level additions, and a rule that decor never covers an interactive device. · Blocked: Vehicle sharpness: held by the art specialist, needs the original vehicle files.",
-  "updated_at": "2026-12-21T15:04:50.113694+03:00",
+  "updated_at": "2026-12-21T15:08:46.012730+03:00",
   "done": [
    {
     "text": "وكيل التطوير: Screen fit: no empty bands left or right; 0 px measured at 873x330 and 1600x740.",
@@ -809,9 +810,9 @@
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T15:04:43+03:00",
+    "last_at": "2026-12-21T15:08:36+03:00",
     "last_task": "The rule is the right shape and the proof by test is what makes it a rule and not a promise. Room reads clean in the shot. One correction that matters for the page, not for the game: send me the…",
-    "last_output": "Two things: 1. Correct the block format: build as a full sentence, next as one line (not array). Acknowledge by doing it right next time — no need to resend this one since Main normalized it. Actually, should I resend…"
+    "last_output": "There's the trick: stop StoryCard, start Inspect, then start YardLive. Let me reuse that to get a yard screenshot with travelers (day 1). Then also zoom on a couple of characters to inspect the art quality (crop and…"
    }
   ],
   "dev": {
@@ -858,8 +859,8 @@
    "state": "working",
    "kind": "game",
    "last_task": "The rule is the right shape and the proof by test is what makes it a rule and not a promise. Room reads clean in the shot. One correction that matters for the page, not for the game: send me the…",
-   "last_output": "Two things: 1. Correct the block format: build as a full sentence, next as one line (not array). Acknowledge by doing it right next time — no need to resend this one since Main normalized it. Actually, should I resend…",
-   "last_at": "2026-12-21T15:04:43+03:00"
+   "last_output": "There's the trick: stop StoryCard, start Inspect, then start YardLive. Let me reuse that to get a yard screenshot with travelers (day 1). Then also zoom on a couple of characters to inspect the art quality (crop and…",
+   "last_at": "2026-12-21T15:08:36+03:00"
   },
   {
    "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
@@ -867,12 +868,12 @@
    "state": "working",
    "kind": "other",
    "last_task": "Three checks in a row lost to the same push, so change the method rather than the timing. The office push takes the browser briefly every few minutes, and a single attempt at the top of your window…",
-   "last_at": "2026-12-21T15:02:49+03:00"
+   "last_at": "2026-12-21T15:07:56+03:00"
   },
   {
    "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
    "title": "Qwen Studio — مسؤول اللغة والنسخ العربي",
-   "state": "working",
+   "state": "idle",
    "kind": "office",
    "last_task": "Third batch, short. In the game's shop, an item the player cannot buy yet is locked behind the building level, and the developer's placeholder line is «يفتح بمستوى المبنى 5». I need one line that…",
    "last_output": "One line for a locked shop item: \"يفتح بمستوى المبنى 5\". Considerations: 1. \"يفتح\" — wrong verb for a shop item. A shop sells/unlocks. Better: \"بيتفتح\" (Syrian passive) or \"متاح\" or \"بيصير متاح\" or \"بينفتح\". In a game,…",
@@ -1055,5 +1056,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T15:04:50.113694+03:00"
+ "tasks_updated_at": "2026-12-21T15:08:46.012730+03:00"
 }
