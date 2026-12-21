@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T16:09:41.021492+03:00",
+ "updated_at": "2026-12-21T16:26:24.410354+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -10,8 +10,8 @@
    "state": "idle",
    "last": "Hasan wants every desk working, not idle. Your job now, and report the result to me: Scan the last 24 hours of AI news and give…",
    "last_at": "2026-12-21T13:51:54+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Qwen3.5-397B-A17B released Feb 2026 — old. The Dec 21 \"unveils\" article is likely recycled/wrong. Drop it. Good thing I checked. So final five: Vera Rubin,…",
-   "next": "ما في شغل مسجّل إله بهالدورة."
+   "detail": "Qwen3.5-397B-A17B released Feb 2026 — old. The Dec 21 \"unveils\" article is likely recycled/wrong. Drop it. Good thing I checked. So final five: Vera Rubin, Gemini Decision 2, Gemini memory import, Tencent Hy4.1 Flash, Gemini free errand agent. Three Gemini items is a lot; alternative for 5: \"Hey ChatGPT on Galaxy\"…",
+   "next": "خلّص جولته — بانتظار موافقة حسون على الأفكار قبل الدفعة الجاية."
   },
   {
    "id": "perplexity",
@@ -20,8 +20,8 @@
    "state": "idle",
    "last": "Hasan wants every desk working, not idle. Your job now, and report the result to me: Take today's biggest AI story and verify it…",
    "last_at": "2026-12-21T13:52:02+03:00",
-   "detail": "آخر سطر كتبه الوكيل: So per the summary of Wiles' official description: the conjecture is stated (rank equality), and Remark 1 on page 2 gives the refinement (the…",
-   "next": "ما في شغل مسجّل إله بهالدورة."
+   "detail": "So per the summary of Wiles' official description: the conjecture is stated (rank equality), and Remark 1 on page 2 gives the refinement (the leading-coefficient formula) — i.e., the refined formula appears as a \"Remark\"/refinement, not as the headline conjecture. That supports OpenAI's/SciAm's reading: the official…",
+   "next": "خلّص التحقق — بانتظار موافقة حسون على الأفكار قبل الدفعة الجاية."
   },
   {
    "id": "chatgpt",
@@ -30,8 +30,8 @@
    "state": "idle",
    "last": "Pack received and forwarded to the developer with your honesty notes intact. The contact sheet is good work and the spec…",
    "last_at": "2026-12-21T13:32:50+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Now continue with the next work: rough pass on 09 and 26, and the full-roster reference comparison sheet. Time: ~20 min in of 35. Let me do the comparison…",
-   "next": "ما في وكيل على هالدور هلق — تحت آخر سجل إله."
+   "detail": "Now continue with the next work: rough pass on 09 and 26, and the full-roster reference comparison sheet. Time: ~20 min in of 35. Let me do the comparison sheet first (fast, valuable, main asked), then 09/26 regeneration if time permits. Comparison sheet: for each vehicle, find its best ref crop and place ref (scaled…",
+   "next": "طابور الشخصيات سلّمه للمطوّر — بانتظار نتيجة التركيب باللعبة."
   },
   {
    "id": "qwen",
@@ -40,8 +40,8 @@
    "state": "idle",
    "last": "Third batch, short. In the game's shop, an item the player cannot buy yet is locked behind the building level, and the…",
    "last_at": "2026-12-21T14:51:46+03:00",
-   "detail": "آخر سطر كتبه الوكيل: One line for a locked shop item: \"يفتح بمستوى المبنى 5\". Considerations: 1. \"يفتح\" — wrong verb for a shop item. A shop sells/unlocks. Better: \"بيتفتح\" (Syrian…",
-   "next": "ما في شغل مسجّل إله بهالدورة."
+   "detail": "One line for a locked shop item: \"يفتح بمستوى المبنى 5\". Considerations: 1. \"يفتح\" — wrong verb for a shop item. A shop sells/unlocks. Better: \"بيتفتح\" (Syrian passive) or \"متاح\" or \"بيصير متاح\" or \"بينفتح\". In a game, the standard is \"يتطلب مستوى المبنى 5\" or \"متاح عند مستوى المبنى 5\". 2. Should say what the level…",
+   "next": "الدفعة التالتة من النصوص جاهزة — بانتظار الدفعة الجاية من المتجر."
   },
   {
    "id": "kling",
@@ -50,8 +50,8 @@
    "state": "idle",
    "last": "Hasan wants every desk working, not idle. Your job now, and report the result to me: Make one short animation clip we can…",
    "last_at": "2026-12-21T13:53:52+03:00",
-   "detail": "آخر سطر كتبه الوكيل: The seam diff (1.698) is smaller than the adjacent-frame diff (2.09), so the loop is seamless — the jump from last frame back to first is no bigger than a…",
-   "next": "ما في شغل مسجّل إله بهالدورة."
+   "detail": "The seam diff (1.698) is smaller than the adjacent-frame diff (2.09), so the loop is seamless — the jump from last frame back to first is no bigger than a normal frame step. Continuous motion: avg 0.87 diff, min 0.09, max 1.4 — smooth, no dead frames. Now: poster JPG for the report, and maybe a side-by-side…",
+   "next": "الكليب جاهز — بانتظار قرار استخدامه بالحلقة الجاية."
   },
   {
    "id": "gemini",
@@ -60,17 +60,18 @@
    "state": "idle",
    "last": "الطابور مقبول، والفحص اللي عملتيه — إنو ما في بكسل بنطلون أو حزام بيطلع من تحت الفستان — هو بالضبط الفحص الصح. صفر تسريب مقبول.…",
    "last_at": "2026-12-21T15:54:21+03:00",
-   "detail": "آخر سطر كتبه الوكيل: The parent says: stop drawing now, stay ready. They'll come back if the integration reveals anchor/layer issues, or send the next work brief. So I should…",
-   "next": "ما في شغل مسجّل إله بهالدورة."
+   "detail": "The parent says: stop drawing now, stay ready. They'll come back if the integration reveals anchor/layer issues, or send the next work brief. So I should acknowledge briefly and hold. Per my role: don't send user-facing acknowledgements; a short report to the parent is fine but they said \"ابقَ جاهز\" — nothing to do.…",
+   "next": "الرسم خلص — بانتظار نتيجة التركيب باللعبة."
   },
   {
    "id": "claude",
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
-   "state": "working",
+   "state": "idle",
    "last": "تمام، التنين إلك. بس نقطتين تقنية قبل ما توصلهم، لأنهن بيكلّفوك جولة تصحيح كاملة إذا طلعوا بعد الربط. الأولى: افتح الكومبوزيتور…",
    "last_at": "2026-12-21T15:57:11+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Main: two technical points: 1. Open the compositor and test it on one character before wiring — fix fold/anchor/tint issues on one character, not on a whole…"
+   "detail": "Main: two technical points: 1. Open the compositor and test it on one character before wiring — fix fold/anchor/tint issues on one character, not on a whole queue inside the yard. 2. Texture key: if every traveller gets the same key, the last one overwrites the rest and the whole queue looks identical. Each traveller…",
+   "next": "بانتظار نتيجة الكومبوزيتور على شخصية وحدة قبل الربط."
   },
   {
    "id": "copilot",
@@ -79,8 +80,8 @@
    "state": "idle",
    "last": "Hasan wants every desk working, not idle. Your job now, and report the result to me: Build the weekly report document for the…",
    "last_at": "2026-12-21T13:54:29+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Published. Now report to main with: - URL - what it contains - key facts (numbers) so main can speak to it without opening - caveats: numbers are the team's…",
-   "next": "ما في شغل مسجّل إله بهالدورة."
+   "detail": "Published. Now report to main with: - URL - what it contains - key facts (numbers) so main can speak to it without opening - caveats: numbers are the team's read this morning; FB/IG/X/Threads views not available; week defined as 14–20 Dec; Instagram had no posts this week. Also mention PRIVATE: only Hasan can open it… · الملف: https://files.instinct.com/gdod0f4ujxfl",
+   "next": "التقرير الأسبوعي جاهز — بانتظار قراءة حسون."
   },
   {
    "id": "deepseek",
@@ -89,8 +90,8 @@
    "state": "idle",
    "last": "Hasan wants every desk working, not idle. Your job now, and report the result to me: Pull the brand accounts' last seven days of…",
    "last_at": "2026-12-21T13:57:01+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Now write the report. Include the one change. One change proposal grounded: the top 4 (57% of all YouTube views) are the four that name a concrete thing the…",
-   "next": "ما في شغل مسجّل إله بهالدورة."
+   "detail": "Now write the report. Include the one change. One change proposal grounded: the top 4 (57% of all YouTube views) are the four that name a concrete thing the viewer can use (ميزة بأندرويد، Gemini Tasks، أداة REA، موديل تركيا), while the bottom 5 (13%) are abstract/negative news (اكتشافات بلا مختبر 21، Anthropic منعت…",
+   "next": "الأرقام جاهزة — بتنعرض على الصفحة."
   },
   {
    "id": "kimi",
@@ -99,15 +100,15 @@
    "state": "idle",
    "last": "Hasan wants every desk working, not idle. Your job now, and report the result to me: Take the longest or densest AI source of…",
    "last_at": "2026-12-21T13:51:55+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Confirmed: MIT license on the HF model card (primary source, from the vendor). And no INTELLECT entry on the AA index page (0 matches) — so \"no independent…",
-   "next": "ما في شغل مسجّل إله بهالدورة."
+   "detail": "Confirmed: MIT license on the HF model card (primary source, from the vendor). And no INTELLECT entry on the AA index page (0 matches) — so \"no independent leaderboard score\" holds (at least on AA's current list). Update line 10: MIT confirmed on the HF card; not confirmed: independent eval (no AA score), and the…",
+   "next": "الخلاصة جاهزة — بانتظار موافقة حسون على الأفكار قبل الدفعة الجاية."
   },
   {
    "id": "manus",
    "name": "Manus AI",
    "role": "منفّذ عام — يستلم المهمة ويرجّعها جاهزة",
    "state": "idle",
-   "next": "ما في شغل مسجّل إله."
+   "next": "صفحة اللينكات بالتصميم — بانتظار مراجعة حسون."
   }
  ],
  "videos": [
@@ -138,8 +139,7 @@
     },
     {
      "id": "instagram",
-     "state": "scheduled",
-     "at": "2026-12-21T08:30:00+03:00",
+     "state": "blocked",
      "label": "إنستغرام · بيد حسون"
     },
     {
@@ -164,7 +164,7 @@
     }
    ],
    "updated_at": "2026-12-20T21:58:00+03:00",
-   "note": "معتمد من حسون 👍. نازل بكرة عالبلوك المسائي: تيك توك 20:00، ثريدز 20:30، إكس 21:00، يوتيوب 21:15. نسخة 4:5 وكابشن فيسبوك وإنستغرام بينزلوا بيد حسون الصبح بين 8 و9.",
+   "note": "معتمد من حسون 👍. نازل بكرة عالبلوك المسائي: تيك توك 20:00، ثريدز 20:30، إكس 21:00، يوتيوب 21:15. نسخة 4:5 وكابشن فيسبوك وإنستغرام بينزلوا بيد حسون الصبح بين 8 و9. · إنستغرام ما نزل: الدخول عالحساب @aiwithhasan7 انرفض (reCAPTCHA)، والمتصفح مسجّل بحساب حسون الشخصي. بدو حسون ينزّلو بيدو، أو يحفظ كلمة سر جديدة بالـvault.",
    "source": "حسون عبر المساعد"
   },
   {
@@ -757,43 +757,43 @@
  "game": {
   "name": "BORDER SY",
   "role": "لعبة تفتيش الحدود السورية — نسخة بيكسل آرت جديدة من الصفر",
-  "state": "working",
+  "state": "idle",
   "stages_total": null,
   "stage_now": null,
   "stage_note": null,
-  "note": "v29b — v28n مع إصلاح الحوش. الحوش بيفتح من القائمة ومن الكشك، على 1600×740 و873×330، صفر أخطاء كونسول. · Blocked: تركيب باكات الشخصيات — أربع باكات باليد، التركيب بلّش هلأ. وفيه شي بالتركيب على مقاس التلفون: على 873×330 أقدام الطابور والسيارة مقصوصين بحد الشاشة، عم ينصلح قبل ما نعتبر التركيب خالص.",
-  "updated_at": "2026-12-21T16:09:41.021492+03:00",
+  "note": "v29c — v29b مع رفع خط الأرض على مقاس التلفون. · Blocked: التركيب ما بلّش فعلياً — التسع باكات مفكوكة والريغ مكتوب، بس ولا باك موصول بالبناء. وعربية حمرا بآخر الشاشة عاليمين مقصوصة على 873×330، المطوّر عم يحددها بالإسم مش بالتخمين.",
+  "updated_at": "2026-12-21T16:26:24.410354+03:00",
   "done": [
    {
-    "text": "وكيل التطوير: سبب الشاشة السودا انوجد وانعزل وانصلح — كان تغييري بـv27s اللي شال العربية المرسومة بالكود وحطّ مكانها spawn عربية حيّة جوّا الحوش، فكانت تنرسم بنفس الفريم اللي بتنخلق فيه خلفية الحوش قبل ما يرفعها الرندر. حتمي مش سباق. رجّعت العربية المرسومة، وشلت الـspawn والمؤقت. إصلاح مسار المرور ما انلمس وبقي شغّال.",
-    "at": "2026-12-21T15:52:04.593848+03:00"
+    "text": "وكيل التطوير: إطار التلفون انصلح برفع خط الأرض فوق شريط الواجهة، مش بالتكبير. على 873×330 أقدام الطابور الأربعة والكلب والحرس اليمين كلهم داخل الكادر.",
+    "at": "2026-12-21T16:25:33.504536+03:00"
    },
    {
-    "text": "وكيل التطوير: Room: five additions at level 6 on the desk line, spaced and clear of each other, plus a code rule that any prop landing on a device is moved clear, shrunk or dropped, and always draws behind it - tested by putting a prop on a device and watching it get moved. Changes the room's look on the page.",
-    "at": "2026-12-21T15:52:04.593848+03:00"
+    "text": "وكيل التطوير: سبب الشاشة السودا انوجد وانعزل وانصلح — تغيير بـv27s حطّ spawn عربية حيّة جوّا الحوش، فكانت تنرسم بنفس الفريم اللي بتنخلق فيه خلفية الحوش. حتمي مش سباق. رجّعنا العربية المرسومة وشلنا الـspawn.",
+    "at": "2026-12-21T16:25:33.504536+03:00"
    },
    {
-    "text": "وكيل التطوير: Shop: price tiers gated by the building level, cheapest always open, owned items never locked, lock line as the specialist wrote it. Changes the shop's look on the page.",
-    "at": "2026-12-21T15:52:04.593848+03:00"
+    "text": "وكيل التطوير: دفعة الشخصيات كاملة وصلت المطوّر: تسع باكات، ترتيب طبقات محدد، والغترة طبقة مستقلة رجال بس.",
+    "at": "2026-12-21T16:25:33.504536+03:00"
    },
    {
-    "text": "وكيل التطوير: Building level: ladder at 3, 8, 15, 24 and 35 owned upgrades, top 48; 0 reads 1, 3 reads 2, 8 reads 3, 35 reads 6, and the chip redraws when the room reloads.",
-    "at": "2026-12-21T15:52:04.593848+03:00"
+    "text": "وكيل التطوير: فحص الشعر واللحية والنظارة: كل ملفات الشعر آخر سطر بالكادر فاضي — عيب الـ9 بكسل ما رجع بأي باك.",
+    "at": "2026-12-21T16:25:33.504536+03:00"
    },
    {
-    "text": "وكيل التطوير: Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line; tapping each runs its scan and its glow layer; their frames load with the page.",
-    "at": "2026-12-21T15:52:04.593848+03:00"
+    "text": "وكيل التطوير: كيت الغترة: 12 ملف جانبي وفرونت، كل واحد قطعة وحدة متصلة، صفر جزر.",
+    "at": "2026-12-21T16:25:33.504536+03:00"
    },
    {
-    "text": "وكيل التطوير: Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations.",
-    "at": "2026-12-21T15:52:04.593848+03:00"
+    "text": "وكيل التطوير: إصلاح مسار المرور بالحوش ما انلمس وبقي شغّال.",
+    "at": "2026-12-21T16:25:33.504536+03:00"
    }
   ],
-  "next": "Next: تركيب الأربع باكات بمرة وحدة، وبعدها صورتين على مقاس تلفون حقيقي (873×330 و780×360) يتأكدوا إنو الطابور كامل داخل الكادر.",
+  "next": "Next: كومبوزيتور على شخصية وحدة أول، بعدها العربية، بعدها الربط، وبعدها صورتين على 873×330 و780×360.",
   "agents": [
    {
     "title": "BORDER SY — download the site build and start development",
-    "state": "working",
+    "state": "idle",
     "last_at": "2026-12-21T15:57:11+03:00",
     "last_task": "تمام، التنين إلك. بس نقطتين تقنية قبل ما توصلهم، لأنهن بيكلّفوك جولة تصحيح كاملة إذا طلعوا بعد الربط. الأولى: افتح الكومبوزيتور وجرّبه على شخصية وحدة قبل ما تربط. ركّب طبقاتها، لوّنها، وطلّعها بصورة.…",
     "last_output": "Main: two technical points: 1. Open the compositor and test it on one character before wiring — fix fold/anchor/tint issues on one character, not on a whole queue inside the yard. 2. Texture key: if every traveller gets…"
@@ -812,18 +812,18 @@
   },
   "note_at": "2026-12-21T14:33:28+03:00",
   "by": "وكيل التطوير",
-  "block_at": "2026-12-21T15:52:04.593848+03:00",
-  "build": "v29b — v28n مع إصلاح الحوش. الحوش بيفتح من القائمة ومن الكشك، على 1600×740 و873×330، صفر أخطاء كونسول.",
+  "block_at": "2026-12-21T16:25:33.504536+03:00",
+  "build": "v29c — v29b مع رفع خط الأرض على مقاس التلفون.",
   "verified": [
-   "سبب الشاشة السودا انوجد وانعزل وانصلح — كان تغييري بـv27s اللي شال العربية المرسومة بالكود وحطّ مكانها spawn عربية حيّة جوّا الحوش، فكانت تنرسم بنفس الفريم اللي بتنخلق فيه خلفية الحوش قبل ما يرفعها الرندر. حتمي مش سباق. رجّعت العربية المرسومة، وشلت الـspawn والمؤقت. إصلاح مسار المرور ما انلمس وبقي شغّال.",
-   "Room: five additions at level 6 on the desk line, spaced and clear of each other, plus a code rule that any prop landing on a device is moved clear, shrunk or dropped, and always draws behind it - tested by putting a prop on a device and watching it get moved. Changes the room's look on the page.",
-   "Shop: price tiers gated by the building level, cheapest always open, owned items never locked, lock line as the specialist wrote it. Changes the shop's look on the page.",
-   "Building level: ladder at 3, 8, 15, 24 and 35 owned upgrades, top 48; 0 reads 1, 3 reads 2, 8 reads 3, 35 reads 6, and the chip redraws when the room reloads.",
-   "Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line; tapping each runs its scan and its glow layer; their frames load with the page.",
-   "Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations."
+   "إطار التلفون انصلح برفع خط الأرض فوق شريط الواجهة، مش بالتكبير. على 873×330 أقدام الطابور الأربعة والكلب والحرس اليمين كلهم داخل الكادر.",
+   "سبب الشاشة السودا انوجد وانعزل وانصلح — تغيير بـv27s حطّ spawn عربية حيّة جوّا الحوش، فكانت تنرسم بنفس الفريم اللي بتنخلق فيه خلفية الحوش. حتمي مش سباق. رجّعنا العربية المرسومة وشلنا الـspawn.",
+   "دفعة الشخصيات كاملة وصلت المطوّر: تسع باكات، ترتيب طبقات محدد، والغترة طبقة مستقلة رجال بس.",
+   "فحص الشعر واللحية والنظارة: كل ملفات الشعر آخر سطر بالكادر فاضي — عيب الـ9 بكسل ما رجع بأي باك.",
+   "كيت الغترة: 12 ملف جانبي وفرونت، كل واحد قطعة وحدة متصلة، صفر جزر.",
+   "إصلاح مسار المرور بالحوش ما انلمس وبقي شغّال."
   ],
   "blocked": [
-   "تركيب باكات الشخصيات — أربع باكات باليد، التركيب بلّش هلأ. وفيه شي بالتركيب على مقاس التلفون: على 873×330 أقدام الطابور والسيارة مقصوصين بحد الشاشة، عم ينصلح قبل ما نعتبر التركيب خالص."
+   "التركيب ما بلّش فعلياً — التسع باكات مفكوكة والريغ مكتوب، بس ولا باك موصول بالبناء. وعربية حمرا بآخر الشاشة عاليمين مقصوصة على 873×330، المطوّر عم يحددها بالإسم مش بالتخمين."
   ]
  },
  "rules": [
@@ -831,12 +831,20 @@
   "كل فيديو بيمرق على مراجعة ChatGPT وClaude وGemini قبل ما يوصل لحسون.",
   "مسؤول النشر بيحدد اليوم والتوقيت، وهو اللي بينزّل الفيديو على المنصات."
  ],
- "videos_updated_at": "2026-12-21T05:55:00+03:00",
+ "videos_updated_at": "2026-12-21T16:26:24.410354+03:00",
  "tasks": [
+  {
+   "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
+   "title": "Instagram unfollow 1399",
+   "state": "working",
+   "kind": "other",
+   "last_task": "قبل ما تكمّل، في شي معلّق من الصبح وما انحل: aresh 7773 — كان Following وصار Requested، وإنت قلت ما ضغطت زر متابعة. وهاد الشي انكتب بالتقرير الساعة 08:14 وبعدها كمّلنا 500 إلغاء بلا ما نرجعله. بدي…",
+   "last_at": "2026-12-21T16:21:21+03:00"
+  },
   {
    "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
    "title": "BORDER SY — download the site build and start development",
-   "state": "working",
+   "state": "idle",
    "kind": "game",
    "last_task": "تمام، التنين إلك. بس نقطتين تقنية قبل ما توصلهم، لأنهن بيكلّفوك جولة تصحيح كاملة إذا طلعوا بعد الربط. الأولى: افتح الكومبوزيتور وجرّبه على شخصية وحدة قبل ما تربط. ركّب طبقاتها، لوّنها، وطلّعها بصورة.…",
    "last_output": "Main: two technical points: 1. Open the compositor and test it on one character before wiring — fix fold/anchor/tint issues on one character, not on a whole queue inside the yard. 2. Texture key: if every traveller gets…",
@@ -858,14 +866,6 @@
    "kind": "other",
    "last_task": "الجيميل رجع الساعة ١٨:٤٧ (hasanhicazi32@gmail.com متصل من جديد). ارجع لفحص السبام والبريد العادي، وبلّغني بكل إيميل جديد حسب القاعدة المعتادة (بلا تنبيه لإيميلات حساباتو التانية أو يلي فيها اسمو).",
    "last_at": "2026-12-21T15:51:37+03:00"
-  },
-  {
-   "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
-   "title": "Instagram unfollow 1399",
-   "state": "idle",
-   "kind": "other",
-   "last_task": "Stop retrying every four minutes. A Following dialog that will not load three times running is not a slow page, and hammering it on Instagram is how an account gets rate-limited or flagged. That risk…",
-   "last_at": "2026-12-21T15:32:56+03:00"
   },
   {
    "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
@@ -1036,5 +1036,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T16:09:41.021492+03:00"
+ "tasks_updated_at": "2026-12-21T16:26:24.410354+03:00"
 }
