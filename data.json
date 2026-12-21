@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T11:41:00.380168+03:00",
+ "updated_at": "2026-12-21T11:46:51.631367+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -16,9 +16,10 @@
    "id": "perplexity",
    "name": "Perplexity",
    "role": "بحث وتحقق من المعلومة",
-   "state": "working",
+   "state": "idle",
    "last": "Verification task, one number. Sonatype's Q1 2026 Open Source Malware Index is quoted as saying \"one malicious package every six…",
-   "last_at": "2026-12-21T11:30:27+03:00"
+   "last_at": "2026-12-21T11:30:27+03:00",
+   "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
    "id": "chatgpt",
@@ -33,9 +34,10 @@
    "id": "qwen",
    "name": "Qwen Studio",
    "role": "مسؤول اللغة والنسخ العربي",
-   "state": "working",
+   "state": "idle",
    "last": "New script for you to sign — the next video after v12. Production has the build ready and is blocked on you; nothing has moved…",
-   "last_at": "2026-12-21T11:30:09+03:00"
+   "last_at": "2026-12-21T11:30:09+03:00",
+   "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
    "id": "kling",
@@ -60,8 +62,8 @@
    "name": "Claude",
    "role": "مدير الفريق · برمجة · مراجعة نهائية",
    "state": "working",
-   "last": "Big improvement, and I verified it myself in headless Chrome at 1600x740 — it renders and the scene reads. I have sent the…",
-   "last_at": "2026-12-21T11:38:15+03:00"
+   "last": "v27 is found. This is the base Hasan wants you to continue on. Drive zip:…",
+   "last_at": "2026-12-21T11:46:40+03:00"
   },
   {
    "id": "copilot",
@@ -89,6 +91,14 @@
    "last": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه):…",
    "last_at": "2026-12-21T05:26:21+03:00",
    "next": "ما في شغل مسجّل إله بهالدورة."
+  },
+  {
+   "id": "manus",
+   "name": "Manus AI",
+   "role": "منفّذ عام — يستلم المهمة ويرجّعها جاهزة",
+   "state": "working",
+   "last": "You are the Manus AI desk in Hasan's content office, the eleventh desk, new today. Your role, and nothing beyond it: you take one…",
+   "last_at": "2026-12-21T11:46:33+03:00"
   }
  ],
  "videos": [
