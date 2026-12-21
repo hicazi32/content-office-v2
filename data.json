@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T14:17:34.495655+03:00",
+ "updated_at": "2026-12-21T14:20:40.982457+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -67,8 +67,8 @@
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
    "last": "Walkie copy, final, from the language specialist. Map each one to its slot in a single table: - Panel title: اضبط القناة - Idle…",
-   "last_at": "2026-12-21T14:17:32+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Two things now: 1. The reply never lands: status stays \"جارٍ الإرسال...\" forever. Root cause: scene.time.delayedCall(700, ...) isn't firing — or busy blocks...…"
+   "last_at": "2026-12-21T14:20:29+03:00",
+   "detail": "آخر سطر كتبه الوكيل: The panel now shows the final copy: title \"اضبط القناة\", display \"2\", status \"وصل الرد\", channel name \"الدورية 4\" (slightly overlapping the status line — the…"
   },
   {
    "id": "copilot",
@@ -760,7 +760,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "وكيل التطوير: Base build: the version live on the site, v27d, one file, Phaser 3.80.1, runs clean. · Screen fit bug: reproduced. Empty side bands appear whenever the screen is wider than 2.353:1 - measured 48 px per side on a 20:9 phone with the bars showing, 282 px per side on a wide window. Fixing so it always fills the screen. · Sound bug: diagnosed. The audio context is suspended mid-loop when the app loses focus and resumed abruptly on return, and two other audio paths are never paused at all. Building one audio authority that pauses and resumes cleanly. · Not started: elements, building levels, characters, cards, the 90-day arc, stories and details, vehicles.",
-  "updated_at": "2026-12-21T14:17:34.495655+03:00",
+  "updated_at": "2026-12-21T14:20:40.982457+03:00",
   "done": [
    {
     "text": "وكيل التطوير: نزّلنا النسخة الحيّة ونشغّلها: v27d، ملف واحد، Phaser 3.80.1، تشتغل بلا أخطاء.",
@@ -784,9 +784,9 @@
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T14:17:32+03:00",
+    "last_at": "2026-12-21T14:20:29+03:00",
     "last_task": "Walkie copy, final, from the language specialist. Map each one to its slot in a single table: - Panel title: اضبط القناة - Idle prompt: شو لازم تعمل أول شي - Channel accepted: القناة مفتوحة - Channel…",
-    "last_output": "Two things now: 1. The reply never lands: status stays \"جارٍ الإرسال...\" forever. Root cause: scene.time.delayedCall(700, ...) isn't firing — or busy blocks... Let me think. The polling shows the status text never…"
+    "last_output": "The panel now shows the final copy: title \"اضبط القناة\", display \"2\", status \"وصل الرد\", channel name \"الدورية 4\" (slightly overlapping the status line — the name at py+212 is too close to status at py+186; they…"
    }
   ],
   "dev": {
@@ -814,8 +814,8 @@
    "state": "working",
    "kind": "game",
    "last_task": "Walkie copy, final, from the language specialist. Map each one to its slot in a single table: - Panel title: اضبط القناة - Idle prompt: شو لازم تعمل أول شي - Channel accepted: القناة مفتوحة - Channel…",
-   "last_output": "Two things now: 1. The reply never lands: status stays \"جارٍ الإرسال...\" forever. Root cause: scene.time.delayedCall(700, ...) isn't firing — or busy blocks... Let me think. The polling shows the status text never…",
-   "last_at": "2026-12-21T14:17:32+03:00"
+   "last_output": "The panel now shows the final copy: title \"اضبط القناة\", display \"2\", status \"وصل الرد\", channel name \"الدورية 4\" (slightly overlapping the status line — the name at py+212 is too close to status at py+186; they…",
+   "last_at": "2026-12-21T14:20:29+03:00"
   },
   {
    "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
@@ -1011,5 +1011,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T14:17:34.495655+03:00"
+ "tasks_updated_at": "2026-12-21T14:20:40.982457+03:00"
 }
