@@ -791,12 +791,14 @@
     var out = '<div class="plats">';
     pl.forEach(function(p){
       var meta = PLATFORMS[p.id] || {name:p.id, ico:"•"};
-      var time = p.at ? fmtDateTime(p.at) : "غير معروف";
+      /* a platform with no real time shows no time at all: a row of "غير معروف" says less
+         than a row that simply has no time on it */
+      var hasTime = p.at && !isNaN(new Date(p.at).getTime());
       var st = VIDEO_STATE[p.state] ? VIDEO_STATE[p.state].label : (p.state || "غير معروف");
       var url = safeUrl(links[p.id] || p.url || auto[p.id]);
       var inner = '<span class="pico">' + esc(meta.ico) + '</span>' +
         '<span class="pname">' + esc(p.label || meta.name) + '</span>' +
-        '<span class="ptime">' + esc(time) + '</span>' +
+        (hasTime ? '<span class="ptime">' + esc(fmtDateTime(p.at)) + '</span>' : '') +
         '<span class="pstate">' + esc(st) + '</span>';
       out += url
         ? '<a class="plat" href="' + esc(url) + '" target="_blank" rel="noopener">' + inner + '<span class="plink">↗</span></a>'
