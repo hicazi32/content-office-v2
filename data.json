@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T15:52:05.945989+03:00",
+ "updated_at": "2026-12-21T15:54:05.817675+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -58,18 +58,18 @@
    "name": "Gemini",
    "role": "صور · تعديل صور · فيديو واقعي قصير",
    "state": "working",
-   "last": "الدفعة مقبولة ككل، وفيها شي واحد بدو تصحيح. ما توقف شغلك على الأجسام — كمّل عليها، وبعت التصحيح مع دفعة الأجسام بباتش صغير.…",
-   "last_at": "2026-12-21T15:51:57+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Geometry: SH=28 (shoulder), BELT0=50, BELT1=53, CROTCH=60, ANKLE=89, SOLE=95. Arms: from SH..50, hands at y51..55 (x4..7 and x33..36). T-shirt : - Call…"
+   "last": "فحصت الملفات بنفسي مش بس بالصور، ونتيجتك صحيحة على التنين. الغترة والعمامة: 12 ملف جانبي وفرونت، كل واحد قطعة وحدة متصلة، صفر…",
+   "last_at": "2026-12-21T15:54:03+03:00",
+   "detail": "آخر سطر كتبه الوكيل: The list is complete and reported. Now I wait for the parent's response. Per my role: report results, then hold. But should I keep working? The parent said…"
   },
   {
    "id": "claude",
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "تشخيص الباg ممتاز ومحدّد: تغييرك انت بـv27s، حتمي مش سباق، وبيضرب بس لما الحوش يبني خلفيته. هيك تحقيق صح. الحوش فتح على الطريقين…",
-   "last_at": "2026-12-21T15:51:50+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Main: (in Arabic) — the fix diagnosis is good, the yard opens. But on the phone shot at 873x330, the queue's four people at bottom-left have their feet/legs…"
+   "last": "وقّف التركيب شوي — وصلت الدفعة الكاملة للشخصيات. ركّب كل شي بمرة وحدة بدل ما تركّب مرتين، وبعدها ابعت الصورتين. الملفات: 1)…",
+   "last_at": "2026-12-21T15:53:47+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Main: stop mounting briefly, the full batch arrived. Mount everything in one pass, then send the two shots. Packs: hair (55 files, 9 shapes × 6 frames), bodies…"
   },
   {
    "id": "copilot",
@@ -761,42 +761,10 @@
   "stage_now": null,
   "stage_note": null,
   "note": "v29b — v28n مع إصلاح الحوش. الحوش بيفتح من القائمة ومن الكشك، على 1600×740 و873×330، صفر أخطاء كونسول. · Blocked: تركيب باكات الشخصيات — أربع باكات باليد، التركيب بلّش هلأ. وفيه شي بالتركيب على مقاس التلفون: على 873×330 أقدام الطابور والسيارة مقصوصين بحد الشاشة، عم ينصلح قبل ما نعتبر التركيب خالص.",
-  "updated_at": "2026-12-21T15:52:05.945989+03:00",
+  "updated_at": "2026-12-21T15:54:05.817675+03:00",
   "done": [
    {
-    "text": "وكيل التطوير: Screen fit: no empty bands left or right; 0 px measured at 873x330 and 1600x740.",
-    "at": "2026-12-21T15:52:04.593848+03:00"
-   },
-   {
-    "text": "وكيل التطوير: Leaving the app: loops stop and the audio context suspends, then resumes on return; measured.",
-    "at": "2026-12-21T15:52:04.593848+03:00"
-   },
-   {
-    "text": "وكيل التطوير: Vehicles: all 26 in the build as art sprites with their behaviours, in a fleet bay from the menu.",
-    "at": "2026-12-21T15:52:04.593848+03:00"
-   },
-   {
-    "text": "وكيل التطوير: Crossing lane: inspection vehicle on the road lane, waiting truck off the edge, code-drawn car replaced with real art.",
-    "at": "2026-12-21T15:52:04.593848+03:00"
-   },
-   {
-    "text": "وكيل التطوير: Walkie-talkie panel: channel entry, transmit on air, reply lands; full path checked.",
-    "at": "2026-12-21T15:52:04.593848+03:00"
-   },
-   {
-    "text": "وكيل التطوير: Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations.",
-    "at": "2026-12-21T15:52:04.593848+03:00"
-   },
-   {
-    "text": "وكيل التطوير: Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line; tapping each runs its scan and its glow layer; their frames load with the page.",
-    "at": "2026-12-21T15:52:04.593848+03:00"
-   },
-   {
-    "text": "وكيل التطوير: Building level: ladder at 3, 8, 15, 24 and 35 owned upgrades, top 48; 0 reads 1, 3 reads 2, 8 reads 3, 35 reads 6, and the chip redraws when the room reloads.",
-    "at": "2026-12-21T15:52:04.593848+03:00"
-   },
-   {
-    "text": "وكيل التطوير: Shop: price tiers gated by the building level, cheapest always open, owned items never locked, lock line as the specialist wrote it. Changes the shop's look on the page.",
+    "text": "وكيل التطوير: سبب الشاشة السودا انوجد وانعزل وانصلح — كان تغييري بـv27s اللي شال العربية المرسومة بالكود وحطّ مكانها spawn عربية حيّة جوّا الحوش، فكانت تنرسم بنفس الفريم اللي بتنخلق فيه خلفية الحوش قبل ما يرفعها الرندر. حتمي مش سباق. رجّعت العربية المرسومة، وشلت الـspawn والمؤقت. إصلاح مسار المرور ما انلمس وبقي شغّال.",
     "at": "2026-12-21T15:52:04.593848+03:00"
    },
    {
@@ -804,7 +772,19 @@
     "at": "2026-12-21T15:52:04.593848+03:00"
    },
    {
-    "text": "وكيل التطوير: سبب الشاشة السودا انوجد وانعزل وانصلح — كان تغييري بـv27s اللي شال العربية المرسومة بالكود وحطّ مكانها spawn عربية حيّة جوّا الحوش، فكانت تنرسم بنفس الفريم اللي بتنخلق فيه خلفية الحوش قبل ما يرفعها الرندر. حتمي مش سباق. رجّعت العربية المرسومة، وشلت الـspawn والمؤقت. إصلاح مسار المرور ما انلمس وبقي شغّال.",
+    "text": "وكيل التطوير: Shop: price tiers gated by the building level, cheapest always open, owned items never locked, lock line as the specialist wrote it. Changes the shop's look on the page.",
+    "at": "2026-12-21T15:52:04.593848+03:00"
+   },
+   {
+    "text": "وكيل التطوير: Building level: ladder at 3, 8, 15, 24 and 35 owned upgrades, top 48; 0 reads 1, 3 reads 2, 8 reads 3, 35 reads 6, and the chip redraws when the room reloads.",
+    "at": "2026-12-21T15:52:04.593848+03:00"
+   },
+   {
+    "text": "وكيل التطوير: Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line; tapping each runs its scan and its glow layer; their frames load with the page.",
+    "at": "2026-12-21T15:52:04.593848+03:00"
+   },
+   {
+    "text": "وكيل التطوير: Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations.",
     "at": "2026-12-21T15:52:04.593848+03:00"
    }
   ],
@@ -813,9 +793,9 @@
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T15:51:50+03:00",
-    "last_task": "تشخيص الباg ممتاز ومحدّد: تغييرك انت بـv27s، حتمي مش سباق، وبيضرب بس لما الحوش يبني خلفيته. هيك تحقيق صح. الحوش فتح على الطريقين — منيح. بس في شي بالصورة الفون لازم ينصلح قبل التركيب، وأنا شفته…",
-    "last_output": "Main: (in Arabic) — the fix diagnosis is good, the yard opens. But on the phone shot at 873x330, the queue's four people at bottom-left have their feet/legs cut off at the screen edge, and the red car at bottom-right is…"
+    "last_at": "2026-12-21T15:53:47+03:00",
+    "last_task": "وقّف التركيب شوي — وصلت الدفعة الكاملة للشخصيات. ركّب كل شي بمرة وحدة بدل ما تركّب مرتين، وبعدها ابعت الصورتين. الملفات: 1) BORDER SY people hair-3bb5de.zip — دفعة الشعر كاملة، 55 ملف. 9 أشكال × 6…",
+    "last_output": "Main: stop mounting briefly, the full batch arrived. Mount everything in one pass, then send the two shots. Packs: hair (55 files, 9 shapes × 6 frames), bodies (96 images + palette bodies.json, 4 new bodies × 6 frames ×…"
    }
   ],
   "dev": {
@@ -834,17 +814,12 @@
   "block_at": "2026-12-21T15:52:04.593848+03:00",
   "build": "v29b — v28n مع إصلاح الحوش. الحوش بيفتح من القائمة ومن الكشك، على 1600×740 و873×330، صفر أخطاء كونسول.",
   "verified": [
-   "Screen fit: no empty bands left or right; 0 px measured at 873x330 and 1600x740.",
-   "Leaving the app: loops stop and the audio context suspends, then resumes on return; measured.",
-   "Vehicles: all 26 in the build as art sprites with their behaviours, in a fleet bay from the menu.",
-   "Crossing lane: inspection vehicle on the road lane, waiting truck off the edge, code-drawn car replaced with real art.",
-   "Walkie-talkie panel: channel entry, transmit on air, reply lands; full path checked.",
-   "Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations.",
-   "Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line; tapping each runs its scan and its glow layer; their frames load with the page.",
-   "Building level: ladder at 3, 8, 15, 24 and 35 owned upgrades, top 48; 0 reads 1, 3 reads 2, 8 reads 3, 35 reads 6, and the chip redraws when the room reloads.",
-   "Shop: price tiers gated by the building level, cheapest always open, owned items never locked, lock line as the specialist wrote it. Changes the shop's look on the page.",
+   "سبب الشاشة السودا انوجد وانعزل وانصلح — كان تغييري بـv27s اللي شال العربية المرسومة بالكود وحطّ مكانها spawn عربية حيّة جوّا الحوش، فكانت تنرسم بنفس الفريم اللي بتنخلق فيه خلفية الحوش قبل ما يرفعها الرندر. حتمي مش سباق. رجّعت العربية المرسومة، وشلت الـspawn والمؤقت. إصلاح مسار المرور ما انلمس وبقي شغّال.",
    "Room: five additions at level 6 on the desk line, spaced and clear of each other, plus a code rule that any prop landing on a device is moved clear, shrunk or dropped, and always draws behind it - tested by putting a prop on a device and watching it get moved. Changes the room's look on the page.",
-   "سبب الشاشة السودا انوجد وانعزل وانصلح — كان تغييري بـv27s اللي شال العربية المرسومة بالكود وحطّ مكانها spawn عربية حيّة جوّا الحوش، فكانت تنرسم بنفس الفريم اللي بتنخلق فيه خلفية الحوش قبل ما يرفعها الرندر. حتمي مش سباق. رجّعت العربية المرسومة، وشلت الـspawn والمؤقت. إصلاح مسار المرور ما انلمس وبقي شغّال."
+   "Shop: price tiers gated by the building level, cheapest always open, owned items never locked, lock line as the specialist wrote it. Changes the shop's look on the page.",
+   "Building level: ladder at 3, 8, 15, 24 and 35 owned upgrades, top 48; 0 reads 1, 3 reads 2, 8 reads 3, 35 reads 6, and the chip redraws when the room reloads.",
+   "Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line; tapping each runs its scan and its glow layer; their frames load with the page.",
+   "Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations."
   ],
   "blocked": [
    "تركيب باكات الشخصيات — أربع باكات باليد، التركيب بلّش هلأ. وفيه شي بالتركيب على مقاس التلفون: على 873×330 أقدام الطابور والسيارة مقصوصين بحد الشاشة، عم ينصلح قبل ما نعتبر التركيب خالص."
@@ -862,18 +837,18 @@
    "title": "Gemini — مسؤول الصور والفيديو",
    "state": "working",
    "kind": "office",
-   "last_task": "الدفعة مقبولة ككل، وفيها شي واحد بدو تصحيح. ما توقف شغلك على الأجسام — كمّل عليها، وبعت التصحيح مع دفعة الأجسام بباتش صغير. المنيح: الأغال بيقرأ قوي وواضح على 1x، وهاد اللي كان هدفي من الطبقة…",
-   "last_output": "Geometry: SH=28 (shoulder), BELT0=50, BELT1=53, CROTCH=60, ANKLE=89, SOLE=95. Arms: from SH..50, hands at y51..55 (x4..7 and x33..36). T-shirt : - Call fig.body front(s, False, frame) for the base. - Overpaint the…",
-   "last_at": "2026-12-21T15:51:57+03:00"
+   "last_task": "فحصت الملفات بنفسي مش بس بالصور، ونتيجتك صحيحة على التنين. الغترة والعمامة: 12 ملف جانبي وفرونت، كل واحد قطعة وحدة متصلة، صفر جزر. الجزيرة انشالت فعلاً. الباg التاني: كل ملفات الشعر بكل الدفعات آخر…",
+   "last_output": "The list is complete and reported. Now I wait for the parent's response. Per my role: report results, then hold. But should I keep working? The parent said \"بعدها كمّلي دفعة الطابور 31×71 وبتكون القائمة خالصة. ابعتيهم…",
+   "last_at": "2026-12-21T15:54:03+03:00"
   },
   {
    "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
    "title": "BORDER SY — download the site build and start development",
    "state": "working",
    "kind": "game",
-   "last_task": "تشخيص الباg ممتاز ومحدّد: تغييرك انت بـv27s، حتمي مش سباق، وبيضرب بس لما الحوش يبني خلفيته. هيك تحقيق صح. الحوش فتح على الطريقين — منيح. بس في شي بالصورة الفون لازم ينصلح قبل التركيب، وأنا شفته…",
-   "last_output": "Main: (in Arabic) — the fix diagnosis is good, the yard opens. But on the phone shot at 873x330, the queue's four people at bottom-left have their feet/legs cut off at the screen edge, and the red car at bottom-right is…",
-   "last_at": "2026-12-21T15:51:50+03:00"
+   "last_task": "وقّف التركيب شوي — وصلت الدفعة الكاملة للشخصيات. ركّب كل شي بمرة وحدة بدل ما تركّب مرتين، وبعدها ابعت الصورتين. الملفات: 1) BORDER SY people hair-3bb5de.zip — دفعة الشعر كاملة، 55 ملف. 9 أشكال × 6…",
+   "last_output": "Main: stop mounting briefly, the full batch arrived. Mount everything in one pass, then send the two shots. Packs: hair (55 files, 9 shapes × 6 frames), bodies (96 images + palette bodies.json, 4 new bodies × 6 frames ×…",
+   "last_at": "2026-12-21T15:53:47+03:00"
   },
   {
    "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
@@ -1060,5 +1035,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T15:52:05.945989+03:00"
+ "tasks_updated_at": "2026-12-21T15:54:05.817675+03:00"
 }
