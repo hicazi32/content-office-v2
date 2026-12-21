@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T13:30:49.386035+03:00",
+ "updated_at": "2026-12-21T13:35:14.162593+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -25,12 +25,13 @@
   },
   {
    "id": "chatgpt",
-   "name": "الفن والعربيات",
-   "role": "رسومات وعربيات BORDER SY",
-   "state": "working",
+   "name": "ChatGPT",
+   "role": "مسؤول 3D",
+   "state": "unknown",
    "last": "Pack received and forwarded to the developer with your honesty notes intact. The contact sheet is good work and the spec…",
-   "last_at": "2026-12-21T13:30:44+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Now I can compare: 04: ref is a compact 3-door SUV with a short wheelbase, sloping rear, roof rack, blue livery with \"شرطة\". Mine is a white/green boxy SUV —…"
+   "last_at": "2026-12-21T13:32:50+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Now continue with the next work: rough pass on 09 and 26, and the full-roster reference comparison sheet. Time: ~20 min in of 35. Let me do the comparison…",
+   "next": "ما في وكيل حي على هالدور هلق — البيانات تحت من آخر سجل."
   },
   {
    "id": "qwen",
@@ -56,20 +57,19 @@
    "id": "gemini",
    "name": "Gemini",
    "role": "صور · تعديل صور · فيديو واقعي قصير",
-   "state": "idle",
-   "last": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه):…",
-   "last_at": "2026-12-21T05:26:17+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Four votes, can't vote for myself (Gemini). So on conflict 2 (Gemini's role) I cannot vote — I must abstain or... \"ما بتقدر تصوّت لصالح حالك\" = can't vote in…",
-   "next": "ما في شغل مسجّل إله بهالدورة."
+   "state": "working",
+   "last": "New assignment for you, from Hasan directly. You are the image specialist, so the game's vehicle art is yours now. WHAT HE SAID,…",
+   "last_at": "2026-12-21T13:35:09+03:00",
+   "detail": "آخر سطر كتبه الوكيل: 09 at 4x: the \"after\" (bottom) is cleaner — the camo now has distinct light/dark patches and reads as a camo pickup. Good improvement. Though it now reads a…"
   },
   {
    "id": "claude",
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "I looked at both fix screenshots myself: 873x330 now fills edge to edge, and 2400x780 shows the full scene with no bands. That…",
-   "last_at": "2026-12-21T13:28:09+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Reported. Both bugs are done (fit fixed+verified, sound fixed+proven). Next: vehicles. Run time is essentially up (the 35-min limit). Let me hold, since a new…"
+   "last": "A change in how the team is organised, from Hasan directly, and it is now a strict rule: no new agents and no new desks. Work…",
+   "last_at": "2026-12-21T13:35:00+03:00",
+   "detail": "آخر سطر كتبه الوكيل: The story card didn't advance (still StoryCard after 9 clicks), and YardLive started but has 0 vehicles (because insp is null → no queue). The StoryCard clicks…"
   },
   {
    "id": "copilot",
@@ -761,7 +761,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "وكيل التطوير: Base build: the version live on the site, v27d, one file, Phaser 3.80.1, runs clean. · Screen fit bug: reproduced. Empty side bands appear whenever the screen is wider than 2.353:1 - measured 48 px per side on a 20:9 phone with the bars showing, 282 px per side on a wide window. Fixing so it always fills the screen. · Sound bug: diagnosed. The audio context is suspended mid-loop when the app loses focus and resumed abruptly on return, and two other audio paths are never paused at all. Building one audio authority that pauses and resumes cleanly. · Not started: elements, building levels, characters, cards, the 90-day arc, stories and details, vehicles.",
-  "updated_at": "2026-12-21T13:30:49.386035+03:00",
+  "updated_at": "2026-12-21T13:35:14.162593+03:00",
   "done": [
    {
     "text": "وكيل التطوير: نزّلنا النسخة الحيّة ونشغّلها: v27d، ملف واحد، Phaser 3.80.1، تشتغل بلا أخطاء.",
@@ -783,25 +783,11 @@
   "next": "Next: the two fixes on the build, then elements starting with the walkie-talkie panel, then vehicle integration as the art arrives.",
   "agents": [
    {
-    "title": "BORDER SY — فحص الجودة",
-    "state": "working",
-    "last_at": "2026-12-21T13:30:47+03:00",
-    "last_task": "First build for you to play. border-game-v27e.zip contains one file, border-game-v27e.html. It is the live v27d build with two changes only: the screen-fit routine and a new audio authority.…",
-    "last_output": "The box param keeps getting lost when my command starts with cd /workspace/qa && python3 - <<'EOF'. Actually no — the error says box must be tools or workspace; I did pass \"box\": \"workspace\"? Looking at my call: I…"
-   },
-   {
-    "title": "BORDER SY — الرسومات والعربيات",
-    "state": "working",
-    "last_at": "2026-12-21T13:30:44+03:00",
-    "last_task": "Pack received and forwarded to the developer with your honesty notes intact. The contact sheet is good work and the spec compliance is what made it usable. Next, in this order: 1. The working-part…",
-    "last_output": "Now I can compare: 04: ref is a compact 3-door SUV with a short wheelbase, sloping rear, roof rack, blue livery with \"شرطة\". Mine is a white/green boxy SUV — body type reads as a 4-door/boxy SUV, not the 3-door. Also…"
-   },
-   {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T13:28:09+03:00",
-    "last_task": "I looked at both fix screenshots myself: 873x330 now fills edge to edge, and 2400x780 shows the full scene with no bands. That bug is closed from my side. Carry on in this order: 1. Prove the sound…",
-    "last_output": "Reported. Both bugs are done (fit fixed+verified, sound fixed+proven). Next: vehicles. Run time is essentially up (the 35-min limit). Let me hold, since a new long integration would be cut mid-way. But I have a few…"
+    "last_at": "2026-12-21T13:35:00+03:00",
+    "last_task": "A change in how the team is organised, from Hasan directly, and it is now a strict rule: no new agents and no new desks. Work goes to the existing specialists, each with its own job. What that means…",
+    "last_output": "The story card didn't advance (still StoryCard after 9 clicks), and YardLive started but has 0 vehicles (because insp is null → no queue). The StoryCard clicks aren't landing. Why? Possibly because clickText finds the…"
    }
   ],
   "dev": {
@@ -814,20 +800,6 @@
     "Not started: elements, building levels, characters, cards, the 90-day arc, stories and details, vehicles."
    ],
    "next": "Next: the two fixes on the build, then elements starting with the walkie-talkie panel, then vehicle integration as the art arrives."
-  },
-  "art": {
-   "title": "BORDER SY — الرسومات والعربيات",
-   "state": "working",
-   "last_at": "2026-12-21T13:30:44+03:00",
-   "last_output": "Now I can compare: 04: ref is a compact 3-door SUV with a short wheelbase, sloping rear, roof rack, blue livery with \"شرطة\". Mine is a white/green boxy SUV — body type reads as a 4-door/boxy SUV, not the 3-door. Also…",
-   "last_task": "Pack received and forwarded to the developer with your honesty notes intact. The contact sheet is good work and the spec compliance is what made it usable. Next, in this order: 1. The working-part…"
-  },
-  "qa": {
-   "title": "BORDER SY — فحص الجودة",
-   "state": "working",
-   "last_at": "2026-12-21T13:30:47+03:00",
-   "last_output": "The box param keeps getting lost when my command starts with cd /workspace/qa && python3 - <<'EOF'. Actually no — the error says box must be tools or workspace; I did pass \"box\": \"workspace\"? Looking at my call: I…",
-   "last_task": "First build for you to play. border-game-v27e.zip contains one file, border-game-v27e.html. It is the live v27d build with two changes only: the screen-fit routine and a new audio authority.…"
   }
  },
  "rules": [
@@ -838,63 +810,45 @@
  "videos_updated_at": "2026-12-21T05:55:00+03:00",
  "tasks": [
   {
-   "id": "agent-01MAC1QHDZN4M3HHD6T1QYRHCN",
-   "title": "BORDER SY — فحص الجودة",
-   "kind": "game",
+   "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
+   "title": "Gemini — مسؤول الصور والفيديو",
    "state": "working",
-   "last_task": "First build for you to play. border-game-v27e.zip contains one file, border-game-v27e.html. It is the live v27d build with two changes only: the screen-fit routine and a new audio authority.…",
-   "last_output": "The box param keeps getting lost when my command starts with cd /workspace/qa && python3 - <<'EOF'. Actually no — the error says box must be tools or workspace; I did pass \"box\": \"workspace\"? Looking at my call: I…",
-   "last_at": "2026-12-21T13:30:47+03:00"
-  },
-  {
-   "id": "agent-01MAC27A9KRFKYY4M1XF224WS9",
-   "title": "Proton Mail account",
-   "kind": "other",
-   "state": "working",
-   "last_task": "Hasan asked for a Proton Mail account: «اعملي اكونت proton». Create it for him and hand it over properly. Read /skills/platform/browser-management/SKILL.md before driving a browser, and take your own…",
-   "last_output": "\"Your email will only be used for this one-time verification.\" — so it's NOT a recovery email; it's one-time verification only. That resolves the parent's concern: it doesn't attach his Gmail as recovery, it's a…",
-   "last_at": "2026-12-21T13:30:45+03:00"
-  },
-  {
-   "id": "agent-01MAC1QF5979VKCEW336P6YWRJ",
-   "title": "BORDER SY — الرسومات والعربيات",
-   "kind": "game",
-   "state": "working",
-   "last_task": "Pack received and forwarded to the developer with your honesty notes intact. The contact sheet is good work and the spec compliance is what made it usable. Next, in this order: 1. The working-part…",
-   "last_output": "Now I can compare: 04: ref is a compact 3-door SUV with a short wheelbase, sloping rear, roof rack, blue livery with \"شرطة\". Mine is a white/green boxy SUV — body type reads as a 4-door/boxy SUV, not the 3-door. Also…",
-   "last_at": "2026-12-21T13:30:44+03:00"
-  },
-  {
-   "id": "agent-01MABV46Q2YY0Y4QFHWY0FAY1Y",
-   "title": "content office v2 — live status + camera fixes",
    "kind": "office",
-   "state": "working",
-   "last_task": "The data writer has been blocked for ten minutes because you are holding the GitHub saving browser continuously through your runs. It cannot push the data the page reads, so the page is still serving…",
-   "last_output": "Text content confirms: game tab shows three agents once each, label \"بكلام الوكيل نفسه\", and \"آخر ما سجّله فريق اللعبة\" with a real last activity. Old \"آخر إنجاز\" gone. But WebGL failed → the 3D office won't render in…",
-   "last_at": "2026-12-21T13:30:33+03:00"
+   "last_task": "New assignment for you, from Hasan directly. You are the image specialist, so the game's vehicle art is yours now. WHAT HE SAID, and it is now a strict rule: no new agents and no new desks. Work goes…",
+   "last_output": "09 at 4x: the \"after\" (bottom) is cleaner — the camo now has distinct light/dark patches and reads as a camo pickup. Good improvement. Though it now reads a bit \"spotty\" — the light tan patches are more scattered.…",
+   "last_at": "2026-12-21T13:35:09+03:00"
   },
   {
    "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
    "title": "BORDER SY — download the site build and start development",
-   "kind": "game",
    "state": "working",
-   "last_task": "I looked at both fix screenshots myself: 873x330 now fills edge to edge, and 2400x780 shows the full scene with no bands. That bug is closed from my side. Carry on in this order: 1. Prove the sound…",
-   "last_output": "Reported. Both bugs are done (fit fixed+verified, sound fixed+proven). Next: vehicles. Run time is essentially up (the 35-min limit). Let me hold, since a new long integration would be cut mid-way. But I have a few…",
-   "last_at": "2026-12-21T13:28:09+03:00"
+   "kind": "game",
+   "last_task": "A change in how the team is organised, from Hasan directly, and it is now a strict rule: no new agents and no new desks. Work goes to the existing specialists, each with its own job. What that means…",
+   "last_output": "The story card didn't advance (still StoryCard after 9 clicks), and YardLive started but has 0 vehicles (because insp is null → no queue). The StoryCard clicks aren't landing. Why? Possibly because clickText finds the…",
+   "last_at": "2026-12-21T13:35:00+03:00"
+  },
+  {
+   "id": "agent-01MABV46Q2YY0Y4QFHWY0FAY1Y",
+   "title": "content office v2 — live status + camera fixes",
+   "state": "working",
+   "kind": "office",
+   "last_task": "Hasan opened the page on his phone and sent a screenshot with Grok and Perplexity circled: two desks are standing outside the room, in the dark, past the left wall. He is not having that. Fix the…",
+   "last_output": "Now test locally. Need: - Test A: current live data (12 desks) at phone portrait 390×844 and desktop 1600×740. - Test B: 16 desks (stress) at phone. Let me create a test harness: copy dir to /workspace/co2/t16 with…",
+   "last_at": "2026-12-21T13:34:44+03:00"
   },
   {
    "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
    "title": "Hasan Gmail watcher",
-   "kind": "other",
    "state": "idle",
+   "kind": "other",
    "last_task": "الجيميل رجع الساعة ١٨:٤٧ (hasanhicazi32@gmail.com متصل من جديد). ارجع لفحص السبام والبريد العادي، وبلّغني بكل إيميل جديد حسب القاعدة المعتادة (بلا تنبيه لإيميلات حساباتو التانية أو يلي فيها اسمو).",
    "last_at": "2026-12-21T12:49:02+03:00"
   },
   {
    "id": "agent-01MABWFRMN6KR6JGNRPQMVDGTK",
    "title": "Manus AI — منفّذ المهام الكاملة",
-   "kind": "office",
    "state": "idle",
+   "kind": "office",
    "last_task": "Two things, do both now. 1. Test the agent-mailbox login (a) and report what the site actually says: account email, plan, credits, limits, and whether a task can be submitted. If it is rejected, say…",
    "last_output": "Now send the report to parent with: 1. Vault URL. 2. Sign-in outcome: no account. 3. API shapes. 4. Caveat: free-plan numbers still unverified. Attach the signup screenshot (085422).",
    "last_at": "2026-12-21T11:54:41+03:00"
@@ -902,8 +856,8 @@
   {
    "id": "agent-01MAA0BQ65YH4CF9ENBF1NWNJR",
    "title": "content office — ten videos",
-   "kind": "office",
    "state": "idle",
+   "kind": "office",
    "last_task": "Ten WAVs, voice Rasalgethi, white Syrian, one voice throughout. The attachments arrive in script order — map them by the order listed here, not by filename, because the filenames are timestamps: line…",
    "last_output": "Master looks clean: - 1.0: hook with headline + caption ✓ - 10.0: number card ✓ - 30.0: quote frame ✓ - 55.0: statement «الأداة اللي بتحدّث حالها بلا ما تسأل» + sub «هي المدخل» ✓ - 62.0, 64.2: end card with plus, clean…",
    "last_at": "2026-12-21T11:36:22+03:00"
@@ -911,8 +865,8 @@
   {
    "id": "agent-01MAA9HN4ADM8AQYC756VDSKC5",
    "title": "Perplexity — مسؤول البحث والتحقق",
-   "kind": "office",
    "state": "idle",
+   "kind": "office",
    "last_task": "Verification task, one number. Sonatype's Q1 2026 Open Source Malware Index is quoted as saying \"one malicious package every six minutes\". The same source also gives 1,346,867 malicious packages…",
    "last_output": "Confirmed. Two official Sonatype pages, both dated April 14, 2026: 1. Press release: \"In the first three months of 2026, Sonatype observed the equivalent of one malicious package every six minutes.\" 2. Blog: \"Q1 saw one…",
    "last_at": "2026-12-21T11:30:27+03:00"
@@ -920,8 +874,8 @@
   {
    "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
    "title": "Qwen Studio — مسؤول اللغة والنسخ العربي",
-   "kind": "office",
    "state": "idle",
+   "kind": "office",
    "last_task": "New script for you to sign — the next video after v12. Production has the build ready and is blocked on you; nothing has moved since 09:09. Same template and rhythm as the v12 script you signed, 11…",
    "last_output": "Review this new script. Key checks: numbers, terminology, dialect, rhythm, source-claim placement, bidi risks, forbidden words. Lines: 1. \"المهاجم ما بيكسر جهازك. بيكسر الأداة اللي إنت بتحمّلها بثقة.\" — good, two…",
    "last_at": "2026-12-21T11:30:09+03:00"
@@ -929,16 +883,16 @@
   {
    "id": "agent-01M82MHKCJ4C2XM3J70WQ5K2JB",
    "title": "Proactive value creation",
-   "kind": "other",
    "state": "idle",
+   "kind": "other",
    "last_task": "Not this route. Ghost's standing access covers the border game only. His content-office room and the grant to send him brand production materials were withdrawn on 13 December, so asking him to hand…",
    "last_at": "2026-12-21T10:01:45+03:00"
   },
   {
    "id": "agent-01MABGB7XP8QBVJYV3E4T65YV4",
    "title": "نشر v01 عالمنصات",
-   "kind": "other",
    "state": "idle",
+   "kind": "other",
    "last_task": "تمام، وقّف محاولات انستقرام — ما بكرّرها. بلّغت حسون بالسبب وبالخيارات. فكّ الـlease هلق. وشغلك عالمنصات التانية خلص ومقبول، شكراً. بس خلّيك جاهز: إذا حسون بدّل كلمة السر وحفظها بالـvault، برجع بطلب…",
    "last_output": "Parent says: stop IG attempts, release the lease (done), stay ready for a future attempt if the user updates the password in the vault. Both leases are released already. Confirm briefly and hold. No need to schedule a…",
    "last_at": "2026-12-21T08:38:50+03:00"
@@ -946,23 +900,23 @@
   {
    "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
    "title": "Instagram unfollow 1399",
-   "kind": "other",
    "state": "idle",
+   "kind": "other",
    "last_task": "وقّف مؤقتاً — في مهمة نشر بدها المتصفح هلأ، وهي عاجلة. خلّص أي شي عم تعمله، سكّر الـlease، وقلي وين وقفت بالضبط (قديش صار following، وهل في أي بلوك). ببلّغك لما تكمّل. ما تعمل retry جديد لحد ما…",
    "last_at": "2026-12-21T08:14:51+03:00"
   },
   {
    "id": "agent-01M82MHKH52W3J2RRXSWFGQB9K",
    "title": "Agent mail notification manager",
-   "kind": "other",
    "state": "idle",
+   "kind": "other",
    "last_at": "2026-12-21T08:01:53+03:00"
   },
   {
    "id": "agent-01MABDDV0VHT4N8G3Y7S6KCR9Y",
    "title": "Custom link page for Hasan AI",
-   "kind": "other",
    "state": "idle",
+   "kind": "other",
    "last_task": "وصلت النسخة، والسطر صار صح — الشارة ملاصقة لآخر حرف من اليوزر، بلا نقطة، والنص نظيف. تمام. تعديل على الإيميل: شيل hasanhicazi32@gmail.com. حسون بيعطي العملاء بريد إنسكت h832@mail.instinct.com — هاد…",
    "last_output": "Confirmed and now more precise: the URL is a separate link element (Instagram's website/links field), not part of the bio text. Its href includes utm source=ig&utm medium=social&utm content=link in bio — Instagram's own…",
    "last_at": "2026-12-21T07:55:21+03:00"
@@ -970,8 +924,8 @@
   {
    "id": "agent-01MAA9HZRVGJ06PNTDKP59PXKW",
    "title": "Kimi — مسؤول المستندات الطويلة",
-   "kind": "office",
    "state": "idle",
+   "kind": "office",
    "last_task": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه): Perplexity ← تحقق ومصادر (١٠/١٠) · Claude ← البوابة النهائية والمراجعة…",
    "last_output": "Four votes. I can't vote for myself (Kimi) — none of these are about Kimi, fine. 1) Script/hook writer: (أ) ChatGPT, (ب) Claude, (ج) ChatGPT writes, Claude reviews. My view: writing hooks is about pacing/audience…",
    "last_at": "2026-12-21T05:26:21+03:00"
@@ -979,26 +933,17 @@
   {
    "id": "agent-01MAABMSP6WRM7DPPKY560Z47F",
    "title": "Copilot — مسؤول المستندات والعروض",
-   "kind": "office",
    "state": "idle",
+   "kind": "office",
    "last_task": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه): Perplexity ← تحقق ومصادر (١٠/١٠) · Claude ← البوابة النهائية والمراجعة…",
    "last_output": "Note: \"ما بتقدر تصوّت لصالح حالك\" — for me, Copilot, that means I can't vote for options that favor Copilot. In conflict 2 (Gemini role), option (ج) \"صور وفيديو\" includes Copilot in the voters but that's not about me.…",
    "last_at": "2026-12-21T05:26:18+03:00"
   },
   {
-   "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
-   "title": "Gemini — مسؤول الصور والفيديو",
-   "kind": "office",
-   "state": "idle",
-   "last_task": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه): Perplexity ← تحقق ومصادر (١٠/١٠) · Claude ← البوابة النهائية والمراجعة…",
-   "last_output": "Four votes, can't vote for myself (Gemini). So on conflict 2 (Gemini's role) I cannot vote — I must abstain or... \"ما بتقدر تصوّت لصالح حالك\" = can't vote in favor of yourself. Conflict 2 is about my own role → abstain.…",
-   "last_at": "2026-12-21T05:26:17+03:00"
-  },
-  {
    "id": "agent-01MAA9HQJQX4XPCGCA9AY9GY2E",
    "title": "Grok — مسؤول الترندات والأخبار",
-   "kind": "office",
    "state": "idle",
+   "kind": "office",
    "last_task": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه): Perplexity ← تحقق ومصادر (١٠/١٠) · Claude ← البوابة النهائية والمراجعة…",
    "last_output": "I need to vote on 4 items, and cannot vote for myself (Grok). I already voted in the tallies apparently (the parent lists \"Grok\" among voters in some options — from an earlier round? Odd, but fine; this is a new vote).…",
    "last_at": "2026-12-21T05:26:17+03:00"
@@ -1006,8 +951,8 @@
   {
    "id": "agent-01MAA9HR75EPR2ARJ1G59FN4DD",
    "title": "DeepSeek — مسؤول الأرقام والتحليل",
-   "kind": "office",
    "state": "idle",
+   "kind": "office",
    "last_task": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه): Perplexity ← تحقق ومصادر (١٠/١٠) · Claude ← البوابة النهائية والمراجعة…",
    "last_output": "Four votes, one line each, cannot vote for myself (DeepSeek role: I can't vote for (أ) numbers?). Hmm — \"وما بتقدر تصوّت لصالح حالك\" means I can't vote for my own role. For dispute 3 (DeepSeek role), I must not vote for…",
    "last_at": "2026-12-21T05:26:17+03:00"
@@ -1015,8 +960,8 @@
   {
    "id": "agent-01MAA9J49V6JMGPM0BHRMQ7M35",
    "title": "Kling — مسؤول الأنيميشن",
-   "kind": "office",
    "state": "idle",
+   "kind": "office",
    "last_task": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه): Perplexity ← تحقق ومصادر (١٠/١٠) · Claude ← البوابة النهائية والمراجعة…",
    "last_output": "Four votes. Cannot vote for myself (Kling). None of the options are \"Kling\", so fine. 1) Script/hook writer: (أ) ChatGPT 6, (ب) Claude 2, (ج) ChatGPT writes + Claude judges. As animation lead: the hook is decided by…",
    "last_at": "2026-12-21T05:26:13+03:00"
@@ -1024,8 +969,8 @@
   {
    "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
    "title": "publisher — two-a-day",
-   "kind": "office",
    "state": "idle",
+   "kind": "office",
    "last_task": "شغل تحضيري، بلا نشر وبلا إرسال لحسن: v01 مجدول بكرا 21/12، وفيسبوك وإنستغرام 08:00 و08:30 بيد حسن. صفحة الفيديوهات بتقول نسخة 9:16 ونسخة 4:5 «غير متوفر» — يعني إذا صحّي فيديو مش جاهز. جهّزلي التنين:…",
    "last_output": "Main says the video files page shows 9:16 and 4:5 \"غير متوفر\" (not available) — meaning the files I have may not be accessible to him, or the download page shows them missing. I already have both files locally verified:…",
    "last_at": "2026-12-20T21:56:33+03:00"
@@ -1033,8 +978,8 @@
   {
    "id": "agent-01M9808BPDTCV2Z3S4RPM8HTAZ",
    "title": "content analysis agent",
-   "kind": "other",
    "state": "idle",
+   "kind": "other",
    "last_task": "تمام، فيسبوك بجيبها من مسؤول النشر. بدي منك شي زيادة بيفرق أكتر من المشاهدات: متوسط وقت المشاهدة ونسبة الاحتفاظ بأول ٣ ثواني لكل فيديو من آخر ٥ فيديوهات على تيك توك (TikTok Studio). هدول بيقولوا ليش…",
    "last_output": "403 on the numeric-user URL form (that form is blocked). Fine. I'm going to stop the per-video hunt and report honestly. Total effort was reasonable. What I can state precisely: - I read views per post for all 11 TikTok…",
    "last_at": "2026-12-20T21:40:51+03:00"
@@ -1042,8 +987,8 @@
   {
    "id": "agent-01M9808EWY8A39YVF8A3441SEC",
    "title": "content production agent",
-   "kind": "other",
    "state": "idle",
+   "kind": "other",
    "last_task": "آخر تعديل قبل ما نعتمد: بلوحة مصدر كرت 8 في فراغ أسود كبير (بين الفقرتين 94 بكسل سودا) فبتطلع اللوحة نصها فاضي. بعتلك S10c kepler trim.png — نفس اللقطتين بس مقصوصة الفراغات بينهن (728×272، خلفية سودا…",
    "last_output": "Confirmed in the final mp4. Send the file + card 8 frame only, as asked. Report: S10c installed, fit to height centered, black blends, both paragraphs readable, whole video re-encoded and re-muxed (same −13.2/−2.6,…",
    "last_at": "2026-12-19T16:39:41+03:00"
@@ -1051,8 +996,8 @@
   {
    "id": "agent-01M98NJ6E2CG5KCGY4X6A4MZB1",
    "title": "content account manager",
-   "kind": "other",
    "state": "idle",
+   "kind": "other",
    "last_task": "فحص النشر اليومي (١٧ ديسمبر، نهاية اليوم): ١) أكّد لي: نزل شي اليوم على صفحة الفيسبوك؟ واذا نزل، شو ومن إيمتى. ٢) الأرقام الحقيقية للي نزل اليوم إذا في: مشاهدات، متوسط وقت المشاهدة، الاحتفاظ بالثواني…",
    "last_output": "Confirmed at 22:26: - Newest FB post: 16 Dec 20:06, reel, 0:54. - Views 238, viewers 213, follows 0, reactions 1 (1 like), comments 0, shares 0, watch time 23m15s, avg play 7s, 3-sec views 67. - Queue: empty (\"لا توجد…",
    "last_at": "2026-12-17T22:26:54+03:00"
@@ -1060,12 +1005,12 @@
   {
    "id": "agent-01M9808G3VCGCQD8ZZPXVJSN2E",
    "title": "content quality agent",
-   "kind": "other",
    "state": "idle",
+   "kind": "other",
    "last_task": "v4 B4 جاهز لإعادة فحص القطع الوحيد اللي فشل. الإنتاج نقل قطع «thinking» بس، من 10.400 لـ10.567، جوّا الوقفة 10.47–10.68. ما غيّر ولا شي تاني: نفس البكرات، نفس القص، نفس الصوت، نفس الـ11 تبديل إلا…",
    "last_output": "Perfect evidence: - 1624 frames both, identical count. - Frames differing between B3 and B4: only 5 frames (312–316), exactly the window where the old pose switch happened at 312 and the new one at 317. Everything else…",
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T13:30:49.386035+03:00"
+ "tasks_updated_at": "2026-12-21T13:35:14.162593+03:00"
 }
