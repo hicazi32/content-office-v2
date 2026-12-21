@@ -377,7 +377,7 @@
   }
 
   /* ---------- desk ---------- */
-  var TOPCOLS = [0xd6d0c2, 0xc6bfae, 0x7d5f42, 0x5f6a74, 0x8a9079, 0xa86c50, 0x446063, 0x33353d, 0xc6b696, 0x97737a];
+  var TOPCOLS = [0xd6d0c2, 0xc6bfae, 0x7d5f42, 0x5f6a74, 0x8a9079, 0xa86c50, 0x446063, 0x33353d, 0xc6b696, 0x615ced];
   var CHAIRCOL = [0x2b2f38, 0x3a2a2a, 0x2a3a34, 0x3a3428, 0x2c2a3a, 0x33363c, 0x402f2f, 0x2a3438, 0x38322c, 0x2e3038];
 
   /* screen textures: mipmapped and anisotropic so the small canvas stops shimmering at shallow angles.
@@ -870,9 +870,17 @@
 
     buildRoom(scene);
 
-    var SLOTS = [
-      [-6.4, -2.4, Math.PI], [-3.2, -2.4, Math.PI], [0, -2.4, Math.PI], [3.2, -2.4, Math.PI], [6.4, -2.4, Math.PI],
-      [-4.8, 0.8, 0], [-1.6, 0.8, 0], [1.6, 0.8, 0], [4.8, 0.8, 0], [6.4, 0.8, 0]
+    /* ten desks, and the room re-flows by screen shape: a wide screen gets two rows
+       of five, a phone gets four-three-three, because five across is too wide to read
+       in portrait. Same agents, same order, so nobody moves between devices. */
+    var narrowRoom = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
+    var SLOTS = narrowRoom ? [
+      [-4.2, -3.6, Math.PI], [-1.4, -3.6, Math.PI], [1.4, -3.6, Math.PI], [4.2, -3.6, Math.PI],
+      [-2.8, -0.3, 0], [0, -0.3, 0], [2.8, -0.3, 0],
+      [-2.8, 3.0, Math.PI], [0, 3.0, Math.PI], [2.8, 3.0, Math.PI]
+    ] : [
+      [-6.4, -3.2, Math.PI], [-3.2, -3.2, Math.PI], [0, -3.2, Math.PI], [3.2, -3.2, Math.PI], [6.4, -3.2, Math.PI],
+      [-6.4, 1.6, 0], [-3.2, 1.6, 0], [0, 1.6, 0], [3.2, 1.6, 0], [6.4, 1.6, 0]
     ];
     var agents = opt.agents || [];
     var desks = [], labelsEl = opt.labels, selectedId = null, introLabels = false;
@@ -983,11 +991,11 @@
     /* phone framing: pulled back far enough to hold the wall sign and both desk rows.
        pol 0.92 is the polar angle the phone view actually settled at before this pass (it used to
        start at 0.83 and drift up to the 0.92 clamp), so the shipped framing is kept and the drift is gone. */
-    var PHONE = { r: 11.5, pol: 0.92, az: 0.25, fov: 72, ty: 0.7, tz: -0.6 };
-    var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.14, radius = narrow ? PHONE.r : 12.4;
+    var PHONE = { r: 17.8, pol: 0.95, az: 0.06, fov: 72, ty: 1.45, tz: 0 };
+    var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.14, radius = narrow ? PHONE.r : 14.2;
     var azMin = -0.6, azMax = 1.3, polMin = Math.min(0.92, PHONE.pol), polMax = 1.2, rMin = 6, rMax = 19;
     var azT = az, polT = pol, rT = radius, rHome = radius;
-    var target = new T.Vector3(0, narrow ? PHONE.ty : 1.45, narrow ? PHONE.tz : 0.1), tgtT = target.clone();
+    var target = new T.Vector3(narrow ? 0 : 0.25, narrow ? PHONE.ty : 1.45, narrow ? PHONE.tz : -0.15), tgtT = target.clone();
     var autoSpin = true;
     var pointers = {}, lastX = 0, lastY = 0, pinchStart = 0, rStart = 0, dragged = false, pinched = false, downX = 0, downY = 0;
 
@@ -1070,8 +1078,8 @@
       var nn = (w / h) < 0.85;
       if (nn !== narrow){
         narrow = nn;
-        azT = narrow ? PHONE.az : 0.40; polT = narrow ? PHONE.pol : 1.14; rT = narrow ? PHONE.r : 12.4;
-        tgtT.set(0, narrow ? PHONE.ty : 1.45, narrow ? PHONE.tz : 0.1);
+        azT = narrow ? PHONE.az : 0.40; polT = narrow ? PHONE.pol : 1.14; rT = narrow ? PHONE.r : 14.2;
+        tgtT.set(narrow ? 0 : 0.25, narrow ? PHONE.ty : 1.45, narrow ? PHONE.tz : -0.15);
       }
       /* device class and pixel ratio can change on rotation or when a window is resized */
       var smallNow = Math.min(w, h) < 560;
