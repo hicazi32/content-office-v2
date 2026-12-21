@@ -783,45 +783,28 @@
     var sign = new T.Mesh(new T.PlaneGeometry(2.5, 0.62), new T.MeshBasicMaterial({map:signTex, transparent:true, toneMapped:false}));
     sign.position.set(0, 2.16, -D/2 + 0.17); backG.add(sign);
 
-    /* left wall: shelves, whiteboard, poster, clock */
-    var shelfMat = std(0x27282f, 0.7, 0.25);
-    function shelfRow(y, z0, len){
-      var sh = new T.Mesh(new T.BoxGeometry(0.34, 0.06, len), shelfMat);
-      sh.position.set(-W/2 + 0.22, y, z0); sh.castShadow = true; leftG.add(sh);
-      var n = Math.floor(len / 0.28);
-      for (var i=0;i<n;i++){
-        var bh = 0.18 + (i%3)*0.04;
-        var bk = new T.Mesh(new T.BoxGeometry(0.2, bh, 0.2), std([0x8c1a24,0x3a3a44,0x6b6b74,0x9a7b3a][i%4], 0.85, 0.03));
-        bk.position.set(-W/2 + 0.24, y + 0.03 + bh/2, z0 - len/2 + 0.2 + i*0.28);
-        bk.castShadow = true; leftG.add(bk);
-      }
-    }
-    var shelfZ = -D/2 + 2.4;
-    shelfRow(1.12, shelfZ, 3.0);
-    shelfRow(1.60, shelfZ, 3.0);
-    shelfRow(1.12, shelfZ + 3.6, 1.8);
-
+    /* the left wall is left bare: it carries the row of brand logos and nothing else, so
+       nothing on it can stack on top of anything else. The whiteboard, the poster and the
+       clock move to the right wall. */
     var wbf = new T.Mesh(new T.BoxGeometry(0.08, 1.02, 2.1), std(0x27282f, 0.6, 0.4));
-    wbf.position.set(-W/2 + 0.17, 1.28, D/2 - 3.6); leftG.add(wbf);
+    wbf.position.set(W/2 - 0.17, 1.28, D/2 - 3.6); rightG.add(wbf);
     var wb = new T.Mesh(new T.BoxGeometry(0.04, 0.92, 1.98), std(0xc7cad2, 0.92, 0.02));
-    wb.position.set(-W/2 + 0.22, 1.28, D/2 - 3.6); leftG.add(wb);
+    wb.position.set(W/2 - 0.22, 1.28, D/2 - 3.6); rightG.add(wb);
     for (var li=0; li<5; li++){
       var line = new T.Mesh(new T.BoxGeometry(0.012, 0.035, 1.35 - li*0.14), new T.MeshBasicMaterial({color: li===0?0xd0202f:0x8f9098, toneMapped:false}));
-      line.position.set(-W/2 + 0.245, 1.62 - li*0.16, D/2 - 3.6 + (li%2 ? 0.14 : -0.05));
-      leftG.add(line);
+      line.position.set(W/2 - 0.245, 1.62 - li*0.16, D/2 - 3.6 + (li%2 ? 0.14 : -0.05));
+      rightG.add(line);
     }
     var poster = new T.Mesh(new T.PlaneGeometry(0.75, 1.1), new T.MeshBasicMaterial({map:posterTex(), toneMapped:false}));
-    poster.rotation.y = Math.PI/2; poster.position.set(-W/2 + 0.18, 1.32, -0.2); leftG.add(poster);
+    poster.rotation.y = -Math.PI/2; poster.position.set(W/2 - 0.18, 1.32, D/2 - 1.1); rightG.add(poster);
 
-    var clock = new T.Group(); clock.position.set(-W/2 + 0.19, 2.08, D/2 - 1.3); clock.rotation.y = Math.PI/2; leftG.add(clock);
+    var clock = new T.Group(); clock.position.set(W/2 - 0.19, 2.08, -D/2 + 1.5); clock.rotation.y = -Math.PI/2; rightG.add(clock);
     var rim2 = new T.Mesh(new T.CylinderGeometry(0.2,0.2,0.045,24), std(0x27282f, 0.5, 0.5)); rim2.rotation.x = Math.PI/2; clock.add(rim2);
     var face = new T.Mesh(new T.CircleGeometry(0.175, 24), std(0xf0efe9, 0.8, 0)); face.position.z = 0.028; clock.add(face);
     var hh = new T.Mesh(new T.BoxGeometry(0.018, 0.09, 0.01), std(0x111114, 0.6, 0)); hh.position.set(0, 0.04, 0.036); clock.add(hh);
     var mm = new T.Mesh(new T.BoxGeometry(0.013, 0.14, 0.01), std(0xd0202f, 0.6, 0)); mm.position.set(0.025, 0.06, 0.04); mm.rotation.z = -0.9; clock.add(mm);
 
-    /* right wall: art + plants */
-    var art = new T.Mesh(new T.PlaneGeometry(1.35, 0.9), new T.MeshBasicMaterial({map:posterTex(), toneMapped:false}));
-    art.rotation.y = -Math.PI/2; art.position.set(W/2 - 0.18, 1.42, D/2 - 3.2); rightG.add(art);
+    /* right wall: the whiteboard, the poster and the clock above */
 
     function plant(x, z, s){
       var pg = new T.Group(); pg.position.set(x, 0, z); pg.scale.setScalar(s || 1);
@@ -868,110 +851,137 @@
     /* ---------- the gallery: framed paintings and marble busts ---------- */
     /* every canvas is drawn once on a 2D canvas and reused, so the art costs no network
        request and almost nothing on the GPU */
-    var ART = {};
-    function artTex(kind){
-      if (ART[kind]) return ART[kind];
-      var t;
-      if (kind === "portrait"){
-        t = cv(300, 380, function(x,w,h){
-          var bg = x.createLinearGradient(0,0,w,h);
-          bg.addColorStop(0,"#2c2a1f"); bg.addColorStop(0.55,"#3b3626"); bg.addColorStop(1,"#1b1912");
-          x.fillStyle = bg; x.fillRect(0,0,w,h);
-          x.fillStyle = "rgba(108,120,110,0.5)";
-          x.beginPath(); x.moveTo(0,h*0.5); x.lineTo(w*0.3,h*0.4); x.lineTo(w*0.6,h*0.5); x.lineTo(w,h*0.44); x.lineTo(w,h*0.66); x.lineTo(0,h*0.66); x.fill();
-          x.fillStyle = "rgba(62,74,70,0.55)";
-          x.beginPath(); x.moveTo(0,h*0.62); x.lineTo(w*0.42,h*0.56); x.lineTo(w,h*0.62); x.lineTo(w,h*0.7); x.lineTo(0,h*0.7); x.fill();
-          x.fillStyle = "#241d18";
-          x.beginPath(); x.moveTo(w*0.12,h); x.quadraticCurveTo(w*0.18,h*0.6,w*0.42,h*0.56);
-          x.lineTo(w*0.6,h*0.56); x.quadraticCurveTo(w*0.86,h*0.62,w*0.9,h); x.closePath(); x.fill();
-          x.fillStyle = "#3a2e23";
-          x.beginPath(); x.moveTo(w*0.22,h); x.quadraticCurveTo(w*0.3,h*0.72,w*0.5,h*0.7);
-          x.quadraticCurveTo(w*0.7,h*0.72,w*0.78,h); x.closePath(); x.fill();
-          x.fillStyle = "#8a6a4d";
-          x.beginPath(); x.ellipse(w*0.5,h*0.42,w*0.14,h*0.14,0,0,Math.PI*2); x.fill();
-          x.fillStyle = "#b08a64";
-          x.beginPath(); x.ellipse(w*0.5,h*0.445,w*0.115,h*0.12,0,0,Math.PI*2); x.fill();
-          x.fillStyle = "#20160f";
-          x.beginPath(); x.ellipse(w*0.5,h*0.33,w*0.165,h*0.115,0,Math.PI,Math.PI*2); x.fill();
-          x.beginPath(); x.ellipse(w*0.33,h*0.45,w*0.052,h*0.17,0,0,Math.PI*2); x.fill();
-          x.beginPath(); x.ellipse(w*0.67,h*0.45,w*0.052,h*0.17,0,0,Math.PI*2); x.fill();
-          x.fillStyle = "rgba(32,22,15,0.9)";
-          x.beginPath(); x.ellipse(w*0.445,h*0.425,w*0.017,h*0.011,0,0,Math.PI*2); x.fill();
-          x.beginPath(); x.ellipse(w*0.555,h*0.425,w*0.017,h*0.011,0,0,Math.PI*2); x.fill();
-          x.strokeStyle = "rgba(74,44,32,0.75)"; x.lineWidth = 1.6;
-          x.beginPath(); x.moveTo(w*0.463,h*0.5); x.quadraticCurveTo(w*0.5,h*0.515,w*0.537,h*0.5); x.stroke();
-          x.fillStyle = "#b08a64";
-          x.beginPath(); x.ellipse(w*0.44,h*0.735,w*0.062,h*0.036,-0.2,0,Math.PI*2); x.fill();
-          x.beginPath(); x.ellipse(w*0.56,h*0.745,w*0.062,h*0.036,0.2,0,Math.PI*2); x.fill();
-          var vg = x.createRadialGradient(w*0.5,h*0.45,w*0.08,w*0.5,h*0.5,w*0.78);
-          vg.addColorStop(0,"rgba(255,226,170,0.12)"); vg.addColorStop(1,"rgba(16,12,8,0.6)");
-          x.fillStyle = vg; x.fillRect(0,0,w,h);
-        });
-      } else if (kind === "landscape"){
-        t = cv(340, 260, function(x,w,h){
-          var sky = x.createLinearGradient(0,0,0,h*0.72);
-          sky.addColorStop(0,"#1d2a3c"); sky.addColorStop(0.55,"#4a6076"); sky.addColorStop(1,"#c98f63");
-          x.fillStyle = sky; x.fillRect(0,0,w,h);
-          x.fillStyle = "rgba(255,206,140,0.85)";
-          x.beginPath(); x.arc(w*0.7,h*0.36,18,0,Math.PI*2); x.fill();
-          x.fillStyle = "#2a3a3c";
-          x.beginPath(); x.moveTo(0,h*0.62); x.lineTo(w*0.22,h*0.44); x.lineTo(w*0.44,h*0.6); x.lineTo(w*0.66,h*0.42); x.lineTo(w,h*0.6); x.lineTo(w,h*0.75); x.lineTo(0,h*0.75); x.fill();
-          x.fillStyle = "#16211f";
-          x.beginPath(); x.moveTo(0,h*0.72); x.lineTo(w*0.3,h*0.62); x.lineTo(w*0.62,h*0.7); x.lineTo(w,h*0.63); x.lineTo(w,h); x.lineTo(0,h); x.fill();
-          x.fillStyle = "rgba(150,190,205,0.55)"; x.fillRect(0,h*0.78,w,h*0.22);
-          x.strokeStyle = "rgba(220,235,240,0.28)"; x.lineWidth = 1.4;
-          for (var i=0;i<7;i++){ var yy = h*0.8 + i*7; x.beginPath(); x.moveTo(w*0.1+i*3, yy); x.lineTo(w*0.62-i*4, yy+1.5); x.stroke(); }
-          x.fillStyle = "#0e1a16";
-          [0.14,0.2,0.26].forEach(function(fx,k){ var hh = 46-k*8; x.beginPath(); x.ellipse(w*fx, h*0.72-hh/2, 4.5, hh/2, 0,0,Math.PI*2); x.fill(); });
-        });
-      } else if (kind === "abstract"){
-        t = cv(320, 320, function(x,w,h){
-          x.fillStyle = "#efe9dc"; x.fillRect(0,0,w,h);
-          x.fillStyle = "#c8152a"; x.fillRect(0,0,w,h*0.42);
-          x.fillStyle = "#141418"; x.beginPath(); x.moveTo(w*0.1,h*0.52); x.lineTo(w*0.9,h*0.52); x.lineTo(w*0.72,h*0.94); x.lineTo(w*0.28,h*0.94); x.closePath(); x.fill();
-          x.strokeStyle = "#c8152a"; x.lineWidth = 9;
-          x.beginPath(); x.arc(w*0.5,h*0.62,w*0.2,Math.PI*0.1,Math.PI*0.9); x.stroke();
-          x.fillStyle = "rgba(20,20,24,0.9)"; x.beginPath(); x.arc(w*0.5,h*0.2,w*0.075,0,Math.PI*2); x.fill();
-        });
-      } else {
-        t = cv(320, 260, function(x,w,h){
-          x.fillStyle = "#221c17"; x.fillRect(0,0,w,h);
-          x.fillStyle = "#3a2f26"; x.fillRect(0,h*0.62,w,h*0.38);
-          x.fillStyle = "#5c4632"; x.beginPath(); x.ellipse(w*0.5,h*0.63,w*0.3,h*0.06,0,0,Math.PI*2); x.fill();
-          x.fillStyle = "#8c1a24"; x.beginPath(); x.ellipse(w*0.5,h*0.45,w*0.14,h*0.17,0,0,Math.PI*2); x.fill();
-          x.fillStyle = "#c8152a"; x.beginPath(); x.ellipse(w*0.5,h*0.42,w*0.1,h*0.13,0,0,Math.PI*2); x.fill();
-          x.fillStyle = "#d9a13a"; x.beginPath(); x.arc(w*0.36,h*0.62,13,0,Math.PI*2); x.fill();
-          x.beginPath(); x.arc(w*0.64,h*0.62,12,0,Math.PI*2); x.fill();
-          x.fillStyle = "#6d7a4a"; x.beginPath(); x.ellipse(w*0.26,h*0.5,9,20,-0.4,0,Math.PI*2); x.fill();
-          x.beginPath(); x.ellipse(w*0.75,h*0.48,8,18,0.4,0,Math.PI*2); x.fill();
-        });
+    /* ---------- the wall of logos: one framed brand mark per agent ---------- */
+    /* Every mark is drawn on a canvas inside the page, so there is no extra download and
+       nothing to load on a phone. To swap in an official image later, set
+       LOGO_IMG["gemini"] = "https://.../gemini.png" (one line per agent). */
+    var LOGO_IDS = ["gemini","chatgpt","claude","grok","perplexity","qwen","deepseek","kimi","copilot","kling","manus"];
+    var LOGO_IMG = {};
+    var LOGO_TEX = {};
+    function starPath(x, cx, cy, R, r, pts){
+      x.beginPath();
+      for (var i=0;i<pts*2;i++){
+        var a = -Math.PI/2 + i*Math.PI/pts, rad = (i%2===0) ? R : r;
+        var px = cx + Math.cos(a)*rad, py = cy + Math.sin(a)*rad;
+        if (i===0) x.moveTo(px,py); else x.lineTo(px,py);
       }
-      ART[kind] = t; return t;
+      x.closePath(); x.fill();
+    }
+    function markDraw(x, id, S){
+      var u = S/100;
+      x.lineCap = "round"; x.lineJoin = "round";
+      if (id === "gemini"){
+        var g = x.createLinearGradient(-35*u,-35*u,35*u,35*u);
+        g.addColorStop(0,"#4e8df5"); g.addColorStop(0.5,"#9b72cb"); g.addColorStop(1,"#d96570");
+        x.fillStyle = g; starPath(x, 0, 0, 40*u, 11*u, 4);
+      } else if (id === "chatgpt"){
+        x.strokeStyle = "#10a37f"; x.lineWidth = 7*u;
+        for (var i=0;i<6;i++){
+          x.save(); x.rotate(i*Math.PI/3);
+          x.beginPath(); x.ellipse(0, -17*u, 9*u, 17*u, 0, 0, Math.PI*2); x.stroke();
+          x.restore();
+        }
+      } else if (id === "claude"){
+        x.strokeStyle = "#d97757"; x.lineWidth = 8*u;
+        for (var i2=0;i2<8;i2++){
+          x.save(); x.rotate(i2*Math.PI/4);
+          x.beginPath(); x.moveTo(0, -11*u); x.lineTo(0, -38*u); x.stroke();
+          x.restore();
+        }
+        x.fillStyle = "#d97757"; x.beginPath(); x.arc(0, 0, 9*u, 0, Math.PI*2); x.fill();
+      } else if (id === "grok"){
+        x.strokeStyle = "#141418"; x.lineWidth = 11*u;
+        x.beginPath(); x.moveTo(-30*u,-30*u); x.lineTo(30*u,30*u); x.stroke();
+        x.beginPath(); x.moveTo(30*u,-30*u); x.lineTo(-6*u,6*u); x.stroke();
+        x.beginPath(); x.moveTo(-30*u,30*u); x.lineTo(-4*u,4*u); x.stroke();
+      } else if (id === "perplexity"){
+        x.fillStyle = "#20808d";
+        x.beginPath();
+        if (x.roundRect) x.roundRect(-27*u,-32*u,14*u,64*u,5*u); else x.rect(-27*u,-32*u,14*u,64*u);
+        x.fill();
+        x.strokeStyle = "#20808d"; x.lineWidth = 9*u;
+        x.beginPath(); x.moveTo(-8*u,-26*u); x.lineTo(26*u,0); x.lineTo(-8*u,26*u); x.stroke();
+      } else if (id === "qwen"){
+        x.strokeStyle = "#615ced"; x.lineWidth = 8*u;
+        x.beginPath();
+        for (var k=0;k<6;k++){
+          var a2 = -Math.PI/2 + k*Math.PI/3, px2 = Math.cos(a2)*34*u, py2 = Math.sin(a2)*34*u;
+          if (k===0) x.moveTo(px2,py2); else x.lineTo(px2,py2);
+        }
+        x.closePath(); x.stroke();
+        x.beginPath(); x.moveTo(14*u,14*u); x.lineTo(34*u,34*u); x.stroke();
+      } else if (id === "deepseek"){
+        x.strokeStyle = "#4d6bfe"; x.lineWidth = 7*u;
+        x.beginPath(); x.arc(0, 0, 32*u, 0, Math.PI*2); x.stroke();
+        x.beginPath(); x.moveTo(-22*u,6*u); x.quadraticCurveTo(-6*u,-12*u,10*u,2*u); x.quadraticCurveTo(18*u,8*u,24*u,-2*u); x.stroke();
+      } else if (id === "kimi"){
+        x.fillStyle = "#141418";
+        x.beginPath(); x.arc(0, 0, 30*u, 0, Math.PI*2); x.fill();
+        x.globalCompositeOperation = "destination-out";
+        x.beginPath(); x.arc(12*u, -7*u, 26*u, 0, Math.PI*2); x.fill();
+        x.globalCompositeOperation = "source-over";
+      } else if (id === "copilot"){
+        var g2 = x.createLinearGradient(-30*u,-30*u,30*u,30*u);
+        g2.addColorStop(0,"#0ea5e9"); g2.addColorStop(0.55,"#8b5cf6"); g2.addColorStop(1,"#f472b6");
+        x.strokeStyle = g2; x.lineWidth = 13*u;
+        x.beginPath(); x.ellipse(0, -12*u, 26*u, 15*u, -0.35, 0, Math.PI*2); x.stroke();
+        x.beginPath(); x.ellipse(0, 12*u, 26*u, 15*u, 0.35, 0, Math.PI*2); x.stroke();
+      } else if (id === "kling"){
+        x.strokeStyle = "#141418"; x.lineWidth = 10*u;
+        x.beginPath(); x.moveTo(-22*u,-30*u); x.lineTo(-22*u,30*u); x.stroke();
+        x.beginPath(); x.moveTo(-22*u,2*u); x.lineTo(16*u,-26*u); x.stroke();
+        x.beginPath(); x.moveTo(-22*u,2*u); x.lineTo(16*u,28*u); x.stroke();
+      } else {
+        x.strokeStyle = "#141418"; x.lineWidth = 10*u;
+        x.beginPath(); x.moveTo(-28*u,28*u); x.lineTo(-28*u,-24*u); x.lineTo(0,10*u); x.lineTo(28*u,-24*u); x.lineTo(28*u,28*u); x.stroke();
+      }
+    }
+    function logoTexture(id){
+      if (LOGO_TEX[id]) return LOGO_TEX[id];
+      var S = 256;
+      var cvs = document.createElement("canvas"); cvs.width = S; cvs.height = S;
+      var lx = cvs.getContext("2d");
+      function card(){
+        lx.clearRect(0,0,S,S);
+        lx.fillStyle = "#f3f0e8";
+        lx.beginPath();
+        if (lx.roundRect) lx.roundRect(4,4,S-8,S-8,18); else lx.rect(4,4,S-8,S-8);
+        lx.fill();
+        lx.strokeStyle = "rgba(20,20,24,0.35)"; lx.lineWidth = 3; lx.stroke();
+      }
+      card();
+      var tex = new T.CanvasTexture(cvs);
+      srgb(tex); tex.anisotropy = 4;
+      var img = LOGO_IMG[id];
+      if (img){
+        var im = new Image();
+        im.onload = function(){ card(); var pad = 34; lx.drawImage(im, pad, pad, S-2*pad, S-2*pad); tex.needsUpdate = true; };
+        im.src = img;
+      } else {
+        lx.save(); lx.translate(S/2, S/2 - 4); markDraw(lx, id, S*1.02); lx.restore();
+      }
+      LOGO_TEX[id] = tex; return tex;
     }
 
-    var frameMat = std(0x6d4a28, 0.5, 0.45), frameMat2 = std(0x2a2b31, 0.55, 0.5);
-    function painting(kind, w, h, x, y, z, ry, gold){
-      var fg = new T.Group(); fg.position.set(x, y, z); fg.rotation.y = ry || 0;
-      var fr = new T.Mesh(new T.BoxGeometry(w + 0.13, h + 0.13, 0.06), gold ? frameMat : frameMat2);
-      fr.castShadow = true; fg.add(fr);
-      var inner = new T.Mesh(new T.PlaneGeometry(w + 0.04, h + 0.04), std(0x0e0e12, 0.8, 0.1));
-      inner.position.z = 0.033; fg.add(inner);
-      var canv = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({map:artTex(kind), toneMapped:false}));
-      canv.position.z = 0.037; fg.add(canv);
-      g.add(fg); return fg;
-    }
-
-    /* back wall, either side of the window */
-    var backZ = -D/2 + 0.19;
-    painting("portrait", 1.24, 1.62, -6.85, 1.42, backZ, 0, true);
-    painting("landscape", 1.28, 0.98, -5.28, 1.6, backZ, 0, true);
-    painting("abstract", 1.18, 1.18, 5.32, 1.5, backZ, 0, true);
-    painting("still", 1.3, 1.02, 6.95, 1.55, backZ, 0, true);
-    /* side walls */
-    painting("landscape", 1.55, 1.15, -W/2 + 0.2, 1.5, -D/2 + 6.2, Math.PI/2, true);
-    painting("abstract", 1.2, 1.2, -W/2 + 0.2, 1.45, -D/2 + 8.7, Math.PI/2, true);
-    painting("portrait", 1.0, 1.3, W/2 - 0.2, 1.5, -D/2 + 5.4, -Math.PI/2, true);
-    painting("still", 1.25, 1.0, W/2 - 0.2, 1.45, -D/2 + 8.5, -Math.PI/2, true);
+    /* one row, evenly spaced along the left wall, sized so the frames can never touch */
+    (function(){
+      var n = LOGO_IDS.length;
+      var span = Math.min(D - 2.8, n * 1.2);
+      var step = span / (n - 1);
+      var cardW = Math.min(0.92, step * 0.9);
+      var y = 1.52;
+      var logoFrame = std(0x6d4a28, 0.5, 0.45);
+      for (var i = 0; i < n; i++){
+        var lg = new T.Group();
+        lg.position.set(-W/2 + 0.15, y, -span/2 + i*step);
+        lg.rotation.y = Math.PI/2;
+        var fr = new T.Mesh(new T.BoxGeometry(cardW + 0.07, cardW + 0.07, 0.05), logoFrame);
+        fr.castShadow = true; lg.add(fr);
+        var cardMesh = new T.Mesh(new T.PlaneGeometry(cardW, cardW), new T.MeshBasicMaterial({map: logoTexture(LOGO_IDS[i]), transparent:true, toneMapped:false}));
+        cardMesh.position.z = 0.031; lg.add(cardMesh);
+        g.add(lg);
+      }
+    })();
 
     /* marble busts on plinths, standing clear of the desks along the front of the room */
     var marble = std(0xe9e7e0, 0.42, 0.06), marble2 = std(0xd9d6cd, 0.45, 0.06);
@@ -1024,12 +1034,19 @@
     mergeStatic(g, function(o){ return o.userData.wall || skipDeco(o); });
     return {group:g, walls:{back:backG, left:leftG, right:rightG}, W:W, D:D, H:H};
   }
-  function setLabel(el, name, on){
-    el.className = "lbl" + (on ? " on" : "");
+  function setLabel(el, name, mode){
+    el.className = "lbl" + (mode === "on" ? " on" : (mode === "unk" ? " unk" : ""));
     el.textContent = "";
     var dot = document.createElement("span"); dot.className = "ld";
     el.appendChild(dot);
     el.appendChild(document.createTextNode(name == null ? "" : String(name)));
+    /* a lamp that cannot be read as "working" says so in words */
+    if (mode === "unk"){
+      var ns = document.createElement("span"); ns.className = "ns";
+      ns.textContent = "\u0645\u0627 \u0641\u064a \u0625\u0634\u0627\u0631\u0629";
+      el.appendChild(document.createTextNode(" "));
+      el.appendChild(ns);
+    }
     el._w = el.offsetWidth || 90;
   }
 
@@ -1239,7 +1256,7 @@
     var narrow = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
     /* phone framing: pulled back far enough to hold the whole floor. The walls no longer
        double on a phone, so portrait no longer needs the old deep-room preset. */
-    var PHONE = { r: 17.5, pol: 0.98, az: 0.06, fov: 52, ty: 1.15, tx: 0, tz: 0 };
+    var PHONE = { r: 17.5, pol: 0.96, az: 0.52, fov: 52, ty: 1.15, tx: 0, tz: 0 };
     var extraRows = Math.max(0, (floorRows || 2) - 2);
     var userZoomed = false;
     var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.01, radius = 20;
@@ -1294,7 +1311,7 @@
         for (var i=0;i<roomBoxPts.length;i++){
           _fitV.copy(roomBoxPts[i]).project(camera);
           if (_fitV.z > 1) return false;
-          if (Math.abs(_fitV.x) > 0.95 || Math.abs(_fitV.y) > 0.91) return false;
+          if (Math.abs(_fitV.x) > 0.97 || Math.abs(_fitV.y) > 0.94) return false;
         }
         return true;
       }
@@ -1639,6 +1656,11 @@
           var pulse = 0.82 + Math.sin(t * 2.2 + ph) * 0.18;
           d.halo.material.opacity = 0.5 * pulse;
           d.pool.material.opacity = 0.45 * pulse;
+        } else if (d.lampMode === "unk"){
+          /* no signal: a slow cool breath, half the speed of the working glow */
+          var nsPulse = 0.5 + 0.5 * Math.sin(t * 1.05 + ph);
+          d.halo.material.opacity = 0.03 + 0.10 * nsPulse;
+          d.pool.material.opacity = 0.02 + 0.05 * nsPulse;
         }
       }
     }
@@ -1708,23 +1730,23 @@
         var mode = on ? "on" : ((a.state === "unknown" || !hasSignal) ? "unk" : "idle");
         var brand = DESKCOLS[a.id] || 0xff5566;
         d.on = on; d.lampMode = mode;
-        d.bulbMat.color.setHex(mode === "on" ? brand : (mode === "unk" ? 0xffc531 : 0x9a8d7e));
+        d.bulbMat.color.setHex(mode === "on" ? brand : (mode === "unk" ? 0x46506a : 0x9a8d7e));
         d.halo.visible = (mode !== "idle"); d.pool.visible = (mode !== "idle"); if (d.cone) d.cone.visible = (mode !== "idle");
         if (mode === "on"){
           d.halo.material.color.setHex(brand); d.pool.material.color.setHex(brand); if (d.cone) d.cone.material.color.setHex(brand);
           d.halo.material.opacity = 0.42; d.pool.material.opacity = 0.38;
           d.shade.material.emissive.setHex(brand);
         } else if (mode === "unk"){
-          d.halo.material.color.setHex(0xffc531); d.pool.material.color.setHex(0xffc531); if (d.cone) d.cone.material.color.setHex(0xffc531);
-          d.halo.material.opacity = 0.16; d.pool.material.opacity = 0.12;
-          if (d.cone) d.cone.material.opacity = 0.08;
-          d.shade.material.emissive.setHex(0x2a2208);
+          d.halo.material.color.setHex(0x93a7c4); d.pool.material.color.setHex(0x93a7c4);
+          d.halo.material.opacity = 0.09; d.pool.material.opacity = 0.05;
+          /* no lamp cone and no warm shade: an unknown desk must not look like a working one */
+          if (d.cone) d.cone.visible = false;
+          d.shade.material.emissive.setHex(0x0e1119);
         } else {
           d.halo.material.opacity = 0; d.pool.material.opacity = 0;
           d.shade.material.emissive.setHex(0x1a120e);
         }
-        setLabel(d.label, a.name, on);
-        if (d.label) d.label.className = "lbl" + (mode === "on" ? " on" : (mode === "unk" ? " unk" : ""));
+        setLabel(d.label, a.name, mode);
         if (d.screens) for (var sk = 0; sk < d.screens.length; sk++) paintScreen(d.screens[sk].userData.screen, a, on, 0);
         if (on) working.push(d);
       }
