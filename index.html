@@ -366,7 +366,7 @@
 </nav>
 
 <script src="three.min.js?v=2026-12-20T10:05Z"></script>
-<script src="office.js?v=2026-12-21T11:40Z"></script>
+<script src="office.js?v=2026-12-21T10:45Z"></script>
 <script>
 (function(){
   "use strict";
@@ -849,16 +849,38 @@
 
   /* ---------- 3D office (office.js) ---------- */
   var office = null, noGL = false;
+  /* a game desk is named by the specialist's role, not by the project: three desks all
+     reading "BORDER SY" said nothing about who sits where. The project name stays in the
+     game card. Anything unrecognised keeps the old project-prefix label. */
+  function gameRoleLabel(t){
+    var full = String((t && t.title) || '');
+    var part = full.indexOf('—') > -1 ? full.split('—').pop().trim() : '';
+    var s = part || full;
+    if (/الرسومات|الفن|عربيات|رسم/.test(s)) return 'الفن والعربيات';
+    if (/فحص|جودة|اختبار/.test(s)) return 'فحص الجودة';
+    if (/download|develop|build|code|engineer|implement/i.test(s)) return 'المطوّر';
+    if (/[؀-ۿ]/.test(part)) return part.slice(0, 22);
+    return full.split('—')[0].trim().slice(0, 22);
+  }
+
   function renderOffice(){
     /* the floor carries the desks and, beside them, the agents working on the game:
        a task that starts on its own gets a desk on its own */
     var desks = rows(state.data && state.data.agents);
     var gameTasks = rows(state.data && state.data.tasks).filter(function(t){ return t.kind === "game"; });
     var floor = desks.slice(0);
+    /* one desk per specialist: when the agent list already carries a role name (المطوّر،
+       الفن والعربيات), that specialist's game desk would be a second copy of the same
+       person, so the game desk is only added for a role the floor does not show yet */
+    var taken = {};
+    desks.forEach(function(a){ var k = String((a && a.name) || '').trim(); if (k) taken[k] = 1; });
     gameTasks.forEach(function(t){
+      var roleName = gameRoleLabel(t);
+      if (taken[roleName]) return;
+      taken[roleName] = 1;
       floor.push({
         id: "task-" + t.id,
-        name: (t.title || '').split('—')[0].trim().slice(0, 22),
+        name: roleName,
         role: t.title,
         state: t.state,
         last: t.last_task,
