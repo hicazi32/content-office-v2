@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T15:08:46.012730+03:00",
+ "updated_at": "2026-12-21T15:52:05.945989+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -57,20 +57,19 @@
    "id": "gemini",
    "name": "Gemini",
    "role": "صور · تعديل صور · فيديو واقعي قصير",
-   "state": "idle",
-   "last": "They are wired and I looked at them in the room myself. The X-ray screen is the best thing in that row — off it reads as a dark…",
-   "last_at": "2026-12-21T14:40:55+03:00",
-   "detail": "آخر سطر كتبه الوكيل: The revised fingerprint reader in the room: body clearly visible, keypad, warm left rim, green reader. Much better than before — it holds its shape. Note the…",
-   "next": "ما في شغل مسجّل إله بهالدورة."
+   "state": "working",
+   "last": "الدفعة مقبولة ككل، وفيها شي واحد بدو تصحيح. ما توقف شغلك على الأجسام — كمّل عليها، وبعت التصحيح مع دفعة الأجسام بباتش صغير.…",
+   "last_at": "2026-12-21T15:51:57+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Geometry: SH=28 (shoulder), BELT0=50, BELT1=53, CROTCH=60, ANKLE=89, SOLE=95. Arms: from SH..50, hands at y51..55 (x4..7 and x33..36). T-shirt : - Call…"
   },
   {
    "id": "claude",
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "The rule is the right shape and the proof by test is what makes it a rule and not a promise. Room reads clean in the shot. One…",
-   "last_at": "2026-12-21T15:08:36+03:00",
-   "detail": "آخر سطر كتبه الوكيل: There's the trick: stop StoryCard, start Inspect, then start YardLive. Let me reuse that to get a yard screenshot with travelers (day 1). Then also zoom on a…"
+   "last": "تشخيص الباg ممتاز ومحدّد: تغييرك انت بـv27s، حتمي مش سباق، وبيضرب بس لما الحوش يبني خلفيته. هيك تحقيق صح. الحوش فتح على الطريقين…",
+   "last_at": "2026-12-21T15:51:50+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Main: (in Arabic) — the fix diagnosis is good, the yard opens. But on the phone shot at 873x330, the queue's four people at bottom-left have their feet/legs…"
   },
   {
    "id": "copilot",
@@ -761,58 +760,62 @@
   "stages_total": null,
   "stage_now": null,
   "stage_note": null,
-  "note": "Current build: v28n, one self-contained HTML built on the live v27d, with the building ladder, gated shop tiers, the five per-level additions, and a rule that decor never covers an interactive device. · Blocked: Vehicle sharpness: held by the art specialist, needs the original vehicle files.",
-  "updated_at": "2026-12-21T15:08:46.012730+03:00",
+  "note": "v29b — v28n مع إصلاح الحوش. الحوش بيفتح من القائمة ومن الكشك، على 1600×740 و873×330، صفر أخطاء كونسول. · Blocked: تركيب باكات الشخصيات — أربع باكات باليد، التركيب بلّش هلأ. وفيه شي بالتركيب على مقاس التلفون: على 873×330 أقدام الطابور والسيارة مقصوصين بحد الشاشة، عم ينصلح قبل ما نعتبر التركيب خالص.",
+  "updated_at": "2026-12-21T15:52:05.945989+03:00",
   "done": [
    {
     "text": "وكيل التطوير: Screen fit: no empty bands left or right; 0 px measured at 873x330 and 1600x740.",
-    "at": "2026-12-21T15:04:41.377195+03:00"
+    "at": "2026-12-21T15:52:04.593848+03:00"
    },
    {
     "text": "وكيل التطوير: Leaving the app: loops stop and the audio context suspends, then resumes on return; measured.",
-    "at": "2026-12-21T15:04:41.377195+03:00"
+    "at": "2026-12-21T15:52:04.593848+03:00"
    },
    {
     "text": "وكيل التطوير: Vehicles: all 26 in the build as art sprites with their behaviours, in a fleet bay from the menu.",
-    "at": "2026-12-21T15:04:41.377195+03:00"
+    "at": "2026-12-21T15:52:04.593848+03:00"
    },
    {
     "text": "وكيل التطوير: Crossing lane: inspection vehicle on the road lane, waiting truck off the edge, code-drawn car replaced with real art.",
-    "at": "2026-12-21T15:04:41.377195+03:00"
+    "at": "2026-12-21T15:52:04.593848+03:00"
    },
    {
     "text": "وكيل التطوير: Walkie-talkie panel: channel entry, transmit on air, reply lands; full path checked.",
-    "at": "2026-12-21T15:04:41.377195+03:00"
+    "at": "2026-12-21T15:52:04.593848+03:00"
    },
    {
     "text": "وكيل التطوير: Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations.",
-    "at": "2026-12-21T15:04:41.377195+03:00"
+    "at": "2026-12-21T15:52:04.593848+03:00"
    },
    {
     "text": "وكيل التطوير: Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line; tapping each runs its scan and its glow layer; their frames load with the page.",
-    "at": "2026-12-21T15:04:41.377195+03:00"
+    "at": "2026-12-21T15:52:04.593848+03:00"
    },
    {
     "text": "وكيل التطوير: Building level: ladder at 3, 8, 15, 24 and 35 owned upgrades, top 48; 0 reads 1, 3 reads 2, 8 reads 3, 35 reads 6, and the chip redraws when the room reloads.",
-    "at": "2026-12-21T15:04:41.377195+03:00"
+    "at": "2026-12-21T15:52:04.593848+03:00"
    },
    {
     "text": "وكيل التطوير: Shop: price tiers gated by the building level, cheapest always open, owned items never locked, lock line as the specialist wrote it. Changes the shop's look on the page.",
-    "at": "2026-12-21T15:04:41.377195+03:00"
+    "at": "2026-12-21T15:52:04.593848+03:00"
    },
    {
     "text": "وكيل التطوير: Room: five additions at level 6 on the desk line, spaced and clear of each other, plus a code rule that any prop landing on a device is moved clear, shrunk or dropped, and always draws behind it - tested by putting a prop on a device and watching it get moved. Changes the room's look on the page.",
-    "at": "2026-12-21T15:04:41.377195+03:00"
+    "at": "2026-12-21T15:52:04.593848+03:00"
+   },
+   {
+    "text": "وكيل التطوير: سبب الشاشة السودا انوجد وانعزل وانصلح — كان تغييري بـv27s اللي شال العربية المرسومة بالكود وحطّ مكانها spawn عربية حيّة جوّا الحوش، فكانت تنرسم بنفس الفريم اللي بتنخلق فيه خلفية الحوش قبل ما يرفعها الرندر. حتمي مش سباق. رجّعت العربية المرسومة، وشلت الـspawn والمؤقت. إصلاح مسار المرور ما انلمس وبقي شغّال.",
+    "at": "2026-12-21T15:52:04.593848+03:00"
    }
   ],
-  "next": "Next: Characters, then cards.",
+  "next": "Next: تركيب الأربع باكات بمرة وحدة، وبعدها صورتين على مقاس تلفون حقيقي (873×330 و780×360) يتأكدوا إنو الطابور كامل داخل الكادر.",
   "agents": [
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T15:08:36+03:00",
-    "last_task": "The rule is the right shape and the proof by test is what makes it a rule and not a promise. Room reads clean in the shot. One correction that matters for the page, not for the game: send me the…",
-    "last_output": "There's the trick: stop StoryCard, start Inspect, then start YardLive. Let me reuse that to get a yard screenshot with travelers (day 1). Then also zoom on a couple of characters to inspect the art quality (crop and…"
+    "last_at": "2026-12-21T15:51:50+03:00",
+    "last_task": "تشخيص الباg ممتاز ومحدّد: تغييرك انت بـv27s، حتمي مش سباق، وبيضرب بس لما الحوش يبني خلفيته. هيك تحقيق صح. الحوش فتح على الطريقين — منيح. بس في شي بالصورة الفون لازم ينصلح قبل التركيب، وأنا شفته…",
+    "last_output": "Main: (in Arabic) — the fix diagnosis is good, the yard opens. But on the phone shot at 873x330, the queue's four people at bottom-left have their feet/legs cut off at the screen edge, and the red car at bottom-right is…"
    }
   ],
   "dev": {
@@ -828,8 +831,8 @@
   },
   "note_at": "2026-12-21T14:33:28+03:00",
   "by": "وكيل التطوير",
-  "block_at": "2026-12-21T15:04:41.377195+03:00",
-  "build": "Current build: v28n, one self-contained HTML built on the live v27d, with the building ladder, gated shop tiers, the five per-level additions, and a rule that decor never covers an interactive device.",
+  "block_at": "2026-12-21T15:52:04.593848+03:00",
+  "build": "v29b — v28n مع إصلاح الحوش. الحوش بيفتح من القائمة ومن الكشك، على 1600×740 و873×330، صفر أخطاء كونسول.",
   "verified": [
    "Screen fit: no empty bands left or right; 0 px measured at 873x330 and 1600x740.",
    "Leaving the app: loops stop and the audio context suspends, then resumes on return; measured.",
@@ -840,10 +843,11 @@
    "Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line; tapping each runs its scan and its glow layer; their frames load with the page.",
    "Building level: ladder at 3, 8, 15, 24 and 35 owned upgrades, top 48; 0 reads 1, 3 reads 2, 8 reads 3, 35 reads 6, and the chip redraws when the room reloads.",
    "Shop: price tiers gated by the building level, cheapest always open, owned items never locked, lock line as the specialist wrote it. Changes the shop's look on the page.",
-   "Room: five additions at level 6 on the desk line, spaced and clear of each other, plus a code rule that any prop landing on a device is moved clear, shrunk or dropped, and always draws behind it - tested by putting a prop on a device and watching it get moved. Changes the room's look on the page."
+   "Room: five additions at level 6 on the desk line, spaced and clear of each other, plus a code rule that any prop landing on a device is moved clear, shrunk or dropped, and always draws behind it - tested by putting a prop on a device and watching it get moved. Changes the room's look on the page.",
+   "سبب الشاشة السودا انوجد وانعزل وانصلح — كان تغييري بـv27s اللي شال العربية المرسومة بالكود وحطّ مكانها spawn عربية حيّة جوّا الحوش، فكانت تنرسم بنفس الفريم اللي بتنخلق فيه خلفية الحوش قبل ما يرفعها الرندر. حتمي مش سباق. رجّعت العربية المرسومة، وشلت الـspawn والمؤقت. إصلاح مسار المرور ما انلمس وبقي شغّال."
   ],
   "blocked": [
-   "Vehicle sharpness: held by the art specialist, needs the original vehicle files."
+   "تركيب باكات الشخصيات — أربع باكات باليد، التركيب بلّش هلأ. وفيه شي بالتركيب على مقاس التلفون: على 873×330 أقدام الطابور والسيارة مقصوصين بحد الشاشة، عم ينصلح قبل ما نعتبر التركيب خالص."
   ]
  },
  "rules": [
@@ -854,21 +858,38 @@
  "videos_updated_at": "2026-12-21T05:55:00+03:00",
  "tasks": [
   {
+   "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
+   "title": "Gemini — مسؤول الصور والفيديو",
+   "state": "working",
+   "kind": "office",
+   "last_task": "الدفعة مقبولة ككل، وفيها شي واحد بدو تصحيح. ما توقف شغلك على الأجسام — كمّل عليها، وبعت التصحيح مع دفعة الأجسام بباتش صغير. المنيح: الأغال بيقرأ قوي وواضح على 1x، وهاد اللي كان هدفي من الطبقة…",
+   "last_output": "Geometry: SH=28 (shoulder), BELT0=50, BELT1=53, CROTCH=60, ANKLE=89, SOLE=95. Arms: from SH..50, hands at y51..55 (x4..7 and x33..36). T-shirt : - Call fig.body front(s, False, frame) for the base. - Overpaint the…",
+   "last_at": "2026-12-21T15:51:57+03:00"
+  },
+  {
    "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
    "title": "BORDER SY — download the site build and start development",
    "state": "working",
    "kind": "game",
-   "last_task": "The rule is the right shape and the proof by test is what makes it a rule and not a promise. Room reads clean in the shot. One correction that matters for the page, not for the game: send me the…",
-   "last_output": "There's the trick: stop StoryCard, start Inspect, then start YardLive. Let me reuse that to get a yard screenshot with travelers (day 1). Then also zoom on a couple of characters to inspect the art quality (crop and…",
-   "last_at": "2026-12-21T15:08:36+03:00"
+   "last_task": "تشخيص الباg ممتاز ومحدّد: تغييرك انت بـv27s، حتمي مش سباق، وبيضرب بس لما الحوش يبني خلفيته. هيك تحقيق صح. الحوش فتح على الطريقين — منيح. بس في شي بالصورة الفون لازم ينصلح قبل التركيب، وأنا شفته…",
+   "last_output": "Main: (in Arabic) — the fix diagnosis is good, the yard opens. But on the phone shot at 873x330, the queue's four people at bottom-left have their feet/legs cut off at the screen edge, and the red car at bottom-right is…",
+   "last_at": "2026-12-21T15:51:50+03:00"
+  },
+  {
+   "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
+   "title": "Hasan Gmail watcher",
+   "state": "working",
+   "kind": "other",
+   "last_task": "الجيميل رجع الساعة ١٨:٤٧ (hasanhicazi32@gmail.com متصل من جديد). ارجع لفحص السبام والبريد العادي، وبلّغني بكل إيميل جديد حسب القاعدة المعتادة (بلا تنبيه لإيميلات حساباتو التانية أو يلي فيها اسمو).",
+   "last_at": "2026-12-21T15:51:37+03:00"
   },
   {
    "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
    "title": "Instagram unfollow 1399",
-   "state": "working",
+   "state": "idle",
    "kind": "other",
-   "last_task": "Three checks in a row lost to the same push, so change the method rather than the timing. The office push takes the browser briefly every few minutes, and a single attempt at the top of your window…",
-   "last_at": "2026-12-21T15:07:56+03:00"
+   "last_task": "Stop retrying every four minutes. A Following dialog that will not load three times running is not a slow page, and hammering it on Instagram is how an account gets rate-limited or flagged. That risk…",
+   "last_at": "2026-12-21T15:32:56+03:00"
   },
   {
    "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
@@ -878,15 +899,6 @@
    "last_task": "Third batch, short. In the game's shop, an item the player cannot buy yet is locked behind the building level, and the developer's placeholder line is «يفتح بمستوى المبنى 5». I need one line that…",
    "last_output": "One line for a locked shop item: \"يفتح بمستوى المبنى 5\". Considerations: 1. \"يفتح\" — wrong verb for a shop item. A shop sells/unlocks. Better: \"بيتفتح\" (Syrian passive) or \"متاح\" or \"بيصير متاح\" or \"بينفتح\". In a game,…",
    "last_at": "2026-12-21T14:51:46+03:00"
-  },
-  {
-   "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
-   "title": "Gemini — مسؤول الصور والفيديو",
-   "state": "idle",
-   "kind": "office",
-   "last_task": "They are wired and I looked at them in the room myself. The X-ray screen is the best thing in that row — off it reads as a dark monitor, on it is unmistakable. The pulse monitor works when it beats.…",
-   "last_output": "The revised fingerprint reader in the room: body clearly visible, keypad, warm left rim, green reader. Much better than before — it holds its shape. Note the scan frame here is fp scan 2 (sweep at y=10) which at 1.72x…",
-   "last_at": "2026-12-21T14:40:55+03:00"
   },
   {
    "id": "agent-01MABDDV0VHT4N8G3Y7S6KCR9Y",
@@ -970,14 +982,6 @@
    "last_at": "2026-12-21T13:51:54+03:00"
   },
   {
-   "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
-   "title": "Hasan Gmail watcher",
-   "state": "idle",
-   "kind": "other",
-   "last_task": "الجيميل رجع الساعة ١٨:٤٧ (hasanhicazi32@gmail.com متصل من جديد). ارجع لفحص السبام والبريد العادي، وبلّغني بكل إيميل جديد حسب القاعدة المعتادة (بلا تنبيه لإيميلات حساباتو التانية أو يلي فيها اسمو).",
-   "last_at": "2026-12-21T13:49:59+03:00"
-  },
-  {
    "id": "agent-01MAA0BQ65YH4CF9ENBF1NWNJR",
    "title": "content office — ten videos",
    "state": "idle",
@@ -1056,5 +1060,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T15:08:46.012730+03:00"
+ "tasks_updated_at": "2026-12-21T15:52:05.945989+03:00"
 }
