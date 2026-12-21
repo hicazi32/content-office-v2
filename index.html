@@ -267,6 +267,8 @@
     background:#1b1b21;color:#e8e8ee;border:1px solid #33333b;font-size:18px;line-height:1}
   .sheet .card{margin:0;border:1px solid #2a2a32;background:#101014}
   .sheet .card details{margin-top:8px}
+  /* a short stage (phone in landscape) needs smaller labels or they collide */
+  @media (max-height:460px){.lbl{font-size:9px;padding:1px 6px;gap:3px}.lbl .ld{width:4px;height:4px}}
   @media (max-width:520px){.lbl{font-size:10.5px;padding:3px 8px}.stage{height:calc(100dvh - var(--hdrH) + var(--barH))}}
 </style>
 </head>

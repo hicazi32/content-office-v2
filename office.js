@@ -1074,7 +1074,7 @@
        double on a phone, so portrait no longer needs the old deep-room preset. */
     var PHONE = { r: 17.5, pol: 0.98, az: 0.06, fov: 52, ty: 1.15, tx: 0, tz: 0 };
     var extraRows = Math.max(0, (floorRows || 2) - 2);
-    var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.01, radius = (narrow ? PHONE.r : 15.6) + extraRows * 2.7;
+    var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.01, radius = ((narrow ? PHONE.r : 15.6) + extraRows * 2.7) * (window.innerHeight < 480 ? 0.82 : 1);
     /* a full turn, and a pitch that never puts the camera under the floor or inside the ceiling */
     var azMin = -Math.PI, azMax = Math.PI, polMin = 0.26, polMax = 1.30, rMin = 6.0, rMax = 26;
     var azT = az, polT = pol, rT = radius;
@@ -1205,7 +1205,7 @@
       var nn = (w / h) < 0.85;
       if (nn !== narrow){
         narrow = nn;
-        azT = narrow ? PHONE.az : 0.40; polT = narrow ? PHONE.pol : 1.01; rT = (narrow ? PHONE.r : 15.6) + extraRows * 2.7;
+        azT = narrow ? PHONE.az : 0.40; polT = narrow ? PHONE.pol : 1.01; rT = ((narrow ? PHONE.r : 15.6) + extraRows * 2.7) * (window.innerHeight < 480 ? 0.82 : 1);
         tgtT.set(narrow ? PHONE.tx : 0.25, narrow ? PHONE.ty : 1.30, narrow ? PHONE.tz : -0.15);
         homeAz = azT; homePol = polT; homeR = rT; homeTgt.copy(tgtT);
       }
