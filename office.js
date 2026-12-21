@@ -1,4 +1,4 @@
-/* build 2026-12-20T15:25Z seated-desks */
+/* build 2026-12-21T05:55Z phone-fill */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -385,6 +385,10 @@
     grok:0x333333, perplexity:0x20808d, chatgpt:0x10a37f, qwen:0x615ced, kling:0x00d9ff,
     gemini:0x4285f4, claude:0xd97757, copilot:0x0078d4, deepseek:0x4d6bfe, kimi:0x4a4a4a
   };
+  /* the blue corner of the palette (perplexity teal, gemini blue, copilot azure,
+     deepseek indigo, kling cyan) collapses into one shade on a small screen, so each
+     of those keeps its hue and takes its own step on the lightness ladder */
+  var DEEP_F = { perplexity:0.30, gemini:0.42, copilot:0.62, deepseek:0.85, kling:1.0 };
   var CHAIRCOL = [0x2b2f38, 0x3a2a2a, 0x2a3a34, 0x3a3428, 0x2c2a3a, 0x33363c, 0x402f2f, 0x2a3438, 0x38322c, 0x2e3038];
 
   /* screen textures: mipmapped and anisotropic so the small canvas stops shimmering at shallow angles.
@@ -399,7 +403,8 @@
        little of its own colour and the edge keeps the hue instead of fading to white */
     /* the room's key light lifts every surface, so the slab is built from a darker
        version of the brand colour and lands on the brand hue once it is lit */
-    var topDeep = new T.Color(topCol).multiplyScalar(0.5).getHex();
+    var deepF = (agent && DEEP_F[agent.id] != null) ? DEEP_F[agent.id] : 0.5;
+    var topDeep = new T.Color(topCol).multiplyScalar(deepF).getHex();
     var topMat = std(topDeep, 0.78, 0.02, {emissive: topDeep, emissiveIntensity: 0.25});
     var metal = std(0x3c4048, 0.35, 0.85);
     var dark = std(0x1b1c22, 0.6, 0.3);
@@ -662,13 +667,17 @@
     }
   }
 
-  function buildRoom(scene){
+  function buildRoom(scene, narrow){
     var g = new T.Group(); scene.add(g);
     var W = 18, D = 12.4, H = 3.3;
+    /* a portrait camera sits high above the room and looks down, so it sees over the
+       back wall into nothing: the walls go up on a phone, and the floor runs forward
+       past the frame, so the room fills the screen instead of floating in black. */
+    var wallH = narrow ? H + 2.8 : H;
 
     var ft = floorTex(); ft.wrapS = ft.wrapT = T.RepeatWrapping; ft.repeat.set(5,4);
-    var floor = new T.Mesh(new T.PlaneGeometry(W,D), std(0xf2f3f6, 0.9, 0.03, {map:ft}));
-    floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; g.add(floor);
+    var floor = new T.Mesh(new T.PlaneGeometry(W, narrow ? D + 9 : D), std(0xf2f3f6, 0.9, 0.03, {map:ft}));
+    floor.rotation.x = -Math.PI/2; floor.position.z = narrow ? 4.5 : 0; floor.receiveShadow = true; g.add(floor);
 
     var ceil = new T.Mesh(new T.PlaneGeometry(W,D), std(0x24252d, 0.95, 0.04));
     ceil.rotation.x = Math.PI/2; ceil.position.y = H; g.add(ceil);
@@ -694,13 +703,13 @@
       m.position.set(x,y,z); m.receiveShadow = true; g.add(m); return m;
     }
     /* back wall with window 9 wide, 0.9..2.6 */
-    wall(4.5, H, 0.28, -6.75, H/2, -D/2, wallMat);
-    wall(4.5, H, 0.28, 6.75, H/2, -D/2, wallMat);
+    wall(4.5, wallH, 0.28, -6.75, wallH/2, -D/2, wallMat);
+    wall(4.5, wallH, 0.28, 6.75, wallH/2, -D/2, wallMat);
     wall(9.0, 0.9, 0.28, 0, 0.45, -D/2, wallMat2);
-    wall(9.0, H-2.6, 0.28, 0, (H+2.6)/2, -D/2, wallMat2);
+    wall(9.0, wallH-2.6, 0.28, 0, (wallH+2.6)/2, -D/2, wallMat2);
     /* side walls */
-    wall(0.28, H, D, -W/2, H/2, 0, wallMat);
-    wall(0.28, H, D, W/2, H/2, 0, wallMat);
+    wall(0.28, wallH, D, -W/2, wallH/2, 0, wallMat);
+    wall(0.28, wallH, D, W/2, wallH/2, 0, wallMat);
     /* skirting: grounds the walls against the floor */
     var skirtMat = std(0x2b2d36, 0.6, 0.15);
     wall(W - 0.1, 0.16, 0.05, 0, 0.08, -D/2 + 0.165, skirtMat);
@@ -880,16 +889,17 @@
     key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
     scene.add(key);
 
-    buildRoom(scene);
+    var narrowRoom = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
+    buildRoom(scene, narrowRoom);
 
     /* ten desks, and the room re-flows by screen shape: a wide screen gets two rows
        of five, a phone gets four-three-three, because five across is too wide to read
        in portrait. Same agents, same order, so nobody moves between devices. */
-    var narrowRoom = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
     var SLOTS = narrowRoom ? [
-      [-4.2, -3.6, Math.PI], [-1.4, -3.6, Math.PI], [1.4, -3.6, Math.PI], [4.2, -3.6, Math.PI],
-      [-2.8, -0.3, 0], [0, -0.3, 0], [2.8, -0.3, 0],
-      [-2.8, 3.0, Math.PI], [0, 3.0, Math.PI], [2.8, 3.0, Math.PI]
+      [-2.75, -4.6, Math.PI], [0, -4.6, Math.PI], [2.75, -4.6, Math.PI],
+      [-2.75, -1.7, 0], [0, -1.7, 0], [2.75, -1.7, 0],
+      [-1.45, 1.1, Math.PI], [1.45, 1.1, Math.PI],
+      [-1.25, 3.6, Math.PI], [1.25, 3.6, Math.PI]
     ] : [
       [-6.4, -3.2, Math.PI], [-3.2, -3.2, Math.PI], [0, -3.2, Math.PI], [3.2, -3.2, Math.PI], [6.4, -3.2, Math.PI],
       [-6.4, 1.6, 0], [-3.2, 1.6, 0], [0, 1.6, 0], [3.2, 1.6, 0], [6.4, 1.6, 0]
@@ -1003,7 +1013,7 @@
     /* phone framing: pulled back far enough to hold the wall sign and both desk rows.
        pol 0.92 is the polar angle the phone view actually settled at before this pass (it used to
        start at 0.83 and drift up to the 0.92 clamp), so the shipped framing is kept and the drift is gone. */
-    var PHONE = { r: 17.8, pol: 0.95, az: 0.06, fov: 72, ty: 1.45, tz: 0 };
+    var PHONE = { r: 15.5, pol: 1.05, az: 0.06, fov: 52, ty: 1.4, tz: 0 };
     var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.14, radius = narrow ? PHONE.r : 14.2;
     var azMin = -0.6, azMax = 1.3, polMin = Math.min(0.92, PHONE.pol), polMax = 1.2, rMin = 6, rMax = 19;
     var azT = az, polT = pol, rT = radius, rHome = radius;
@@ -1116,7 +1126,7 @@
       /* tall screens: a narrower vertical fov so the room fills the stage instead of leaving a band */
       /* taller phones: narrow the vertical field slightly so no empty sky shows above the back wall */
       var fov0 = (w/h0 < 0.85)
-        ? Math.max(58, Math.min(80, PHONE.fov - (0.66 - w/h0) * 100))
+        ? Math.max(30, Math.min(80, PHONE.fov))
         : Math.max(42, Math.min(72, fov));
       /* same pixels per degree as before: widen the field for the taller canvas */
       camera.fov = 2*Math.atan(Math.tan(fov0*Math.PI/360) * (h/h0)) * 180/Math.PI;
@@ -1146,19 +1156,36 @@
     var frameSum = 0, frameSamples = 0, v3 = new T.Vector3();
 
     function drawLabels(){
-      var w = canvas.clientWidth, h = canvas.clientHeight;
-      for (var i=0;i<desks.length;i++){
+      var w = canvas.clientWidth, h = canvas.clientHeight, i, k;
+      /* every desk is named, so the whole team reads at a glance;
+         the working ones stay red and bright, the rest sit back at lower contrast */
+      var pts = [];
+      for (i=0;i<desks.length;i++){
         var d = desks[i];
         v3.copy(d.anchor).project(camera);
-        /* every desk is named, so the whole team reads at a glance;
-           the working ones stay red and bright, the rest sit back at lower contrast */
-        var vis = true;
-        if (v3.z > 1 || !vis){ d.label.style.display = "none"; continue; }
+        if (v3.z > 1){ d.label.style.display = "none"; continue; }
         d.label.style.display = "block";
-        var lw = (d.label._w || d.label.offsetWidth || 90) / 2 + 5;
-        var x = Math.max(lw, Math.min(w-lw, (v3.x*0.5+0.5)*w));
-        var y = Math.max(18, Math.min(labelMaxY, (-v3.y*0.5+0.5)*h));
-        d.label.style.transform = "translate(-50%,-50%) translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+        d._lx = (v3.x*0.5+0.5)*w;
+        d._ly = (-v3.y*0.5+0.5)*h;
+        d._lw = d.label._w || d.label.offsetWidth || 90;
+        pts.push(d);
+      }
+      /* two desks can line up on a narrow screen: the one further back takes a step
+         down so both names stay readable instead of merging into one pill */
+      pts.sort(function(a,b){ return a._ly - b._ly; });
+      var placed = [];
+      for (i=0;i<pts.length;i++){
+        var dd = pts[i];
+        var half = dd._lw/2 + 5;
+        var x = Math.max(half, Math.min(w-half, dd._lx));
+        var y = dd._ly;
+        for (k=0;k<placed.length;k++){
+          var q = placed[k];
+          if (Math.abs(x - q.x) < (dd._lw + q.w)/2 + 4 && y - q.y < 27 && q.y - y < 27) y = q.y + 27;
+        }
+        y = Math.max(18, Math.min(labelMaxY, y));
+        dd.label.style.transform = "translate(-50%,-50%) translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+        placed.push({x:x, y:y, w:dd._lw});
       }
     }
 
