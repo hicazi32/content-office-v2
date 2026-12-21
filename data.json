@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T14:20:40.982457+03:00",
+ "updated_at": "2026-12-21T14:26:28.145966+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -66,9 +66,9 @@
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "Walkie copy, final, from the language specialist. Map each one to its slot in a single table: - Panel title: اضبط القناة - Idle…",
-   "last_at": "2026-12-21T14:20:29+03:00",
-   "detail": "آخر سطر كتبه الوكيل: The panel now shows the final copy: title \"اضبط القناة\", display \"2\", status \"وصل الرد\", channel name \"الدورية 4\" (slightly overlapping the status line — the…"
+   "last": "Walkie panel is closed, that shot proves the whole path. Good on the timer fix, and the reason you gave for it is the right kind…",
+   "last_at": "2026-12-21T14:26:17+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Results: - 873x330: gaps 0/0 ✓ - 1600x740: 0/0 ✓ - 2400x780: left 0, right 1527?! That's suspicious — the canvas is 873 CSS wide but the viewport is 2400 wide?…"
   },
   {
    "id": "copilot",
@@ -760,7 +760,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "وكيل التطوير: Base build: the version live on the site, v27d, one file, Phaser 3.80.1, runs clean. · Screen fit bug: reproduced. Empty side bands appear whenever the screen is wider than 2.353:1 - measured 48 px per side on a 20:9 phone with the bars showing, 282 px per side on a wide window. Fixing so it always fills the screen. · Sound bug: diagnosed. The audio context is suspended mid-loop when the app loses focus and resumed abruptly on return, and two other audio paths are never paused at all. Building one audio authority that pauses and resumes cleanly. · Not started: elements, building levels, characters, cards, the 90-day arc, stories and details, vehicles.",
-  "updated_at": "2026-12-21T14:20:40.982457+03:00",
+  "updated_at": "2026-12-21T14:26:28.145966+03:00",
   "done": [
    {
     "text": "وكيل التطوير: نزّلنا النسخة الحيّة ونشغّلها: v27d، ملف واحد، Phaser 3.80.1، تشتغل بلا أخطاء.",
@@ -784,9 +784,9 @@
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T14:20:29+03:00",
-    "last_task": "Walkie copy, final, from the language specialist. Map each one to its slot in a single table: - Panel title: اضبط القناة - Idle prompt: شو لازم تعمل أول شي - Channel accepted: القناة مفتوحة - Channel…",
-    "last_output": "The panel now shows the final copy: title \"اضبط القناة\", display \"2\", status \"وصل الرد\", channel name \"الدورية 4\" (slightly overlapping the status line — the name at py+212 is too close to status at py+186; they…"
+    "last_at": "2026-12-21T14:26:17+03:00",
+    "last_task": "Walkie panel is closed, that shot proves the whole path. Good on the timer fix, and the reason you gave for it is the right kind of reason. Next phase, and I want it in this order because the first…",
+    "last_output": "Results: - 873x330: gaps 0/0 ✓ - 1600x740: 0/0 ✓ - 2400x780: left 0, right 1527?! That's suspicious — the canvas is 873 CSS wide but the viewport is 2400 wide? Because Emulation.setDeviceMetricsOverride with width 2400…"
    }
   ],
   "dev": {
@@ -809,21 +809,30 @@
  "videos_updated_at": "2026-12-21T05:55:00+03:00",
  "tasks": [
   {
-   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
-   "title": "BORDER SY — download the site build and start development",
-   "state": "working",
-   "kind": "game",
-   "last_task": "Walkie copy, final, from the language specialist. Map each one to its slot in a single table: - Panel title: اضبط القناة - Idle prompt: شو لازم تعمل أول شي - Channel accepted: القناة مفتوحة - Channel…",
-   "last_output": "The panel now shows the final copy: title \"اضبط القناة\", display \"2\", status \"وصل الرد\", channel name \"الدورية 4\" (slightly overlapping the status line — the name at py+212 is too close to status at py+186; they…",
-   "last_at": "2026-12-21T14:20:29+03:00"
-  },
-  {
    "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
    "title": "Instagram unfollow 1399",
    "state": "working",
    "kind": "other",
    "last_task": "The browser is free right now — go and take it this minute. Recheck aresh 7773 live: if the request is still pending, cancel it and confirm from the page after the click (reload the profile and read…",
-   "last_at": "2026-12-21T14:17:18+03:00"
+   "last_at": "2026-12-21T14:26:23+03:00"
+  },
+  {
+   "id": "agent-01MABDDV0VHT4N8G3Y7S6KCR9Y",
+   "title": "Custom link page for Hasan AI",
+   "state": "working",
+   "kind": "other",
+   "last_task": "The zeros question is settled by me, do not wait on him for it: hide the count on any platform sitting at zero rather than printing \"0\", keep the real numbers on the rest. A zero next to X and…",
+   "last_output": "Still \"uploading: true\" and name null after 6s. Hmm — maybe the innerText check is unreliable, or the upload really is slow (300KB should be fast). Wait: maybe the \"Uploading\" text is a leftover label in a hidden…",
+   "last_at": "2026-12-21T14:26:21+03:00"
+  },
+  {
+   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
+   "title": "BORDER SY — download the site build and start development",
+   "state": "working",
+   "kind": "game",
+   "last_task": "Walkie panel is closed, that shot proves the whole path. Good on the timer fix, and the reason you gave for it is the right kind of reason. Next phase, and I want it in this order because the first…",
+   "last_output": "Results: - 873x330: gaps 0/0 ✓ - 1600x740: 0/0 ✓ - 2400x780: left 0, right 1527?! That's suspicious — the canvas is 873 CSS wide but the viewport is 2400 wide? Because Emulation.setDeviceMetricsOverride with width 2400…",
+   "last_at": "2026-12-21T14:26:17+03:00"
   },
   {
    "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
@@ -957,15 +966,6 @@
    "last_at": "2026-12-21T08:01:53+03:00"
   },
   {
-   "id": "agent-01MABDDV0VHT4N8G3Y7S6KCR9Y",
-   "title": "Custom link page for Hasan AI",
-   "state": "idle",
-   "kind": "other",
-   "last_task": "وصلت النسخة، والسطر صار صح — الشارة ملاصقة لآخر حرف من اليوزر، بلا نقطة، والنص نظيف. تمام. تعديل على الإيميل: شيل hasanhicazi32@gmail.com. حسون بيعطي العملاء بريد إنسكت h832@mail.instinct.com — هاد…",
-   "last_output": "Confirmed and now more precise: the URL is a separate link element (Instagram's website/links field), not part of the bio text. Its href includes utm source=ig&utm medium=social&utm content=link in bio — Instagram's own…",
-   "last_at": "2026-12-21T07:55:21+03:00"
-  },
-  {
    "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
    "title": "publisher — two-a-day",
    "state": "idle",
@@ -1011,5 +1011,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T14:20:40.982457+03:00"
+ "tasks_updated_at": "2026-12-21T14:26:28.145966+03:00"
 }
