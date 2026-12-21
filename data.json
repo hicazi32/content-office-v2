@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T15:54:05.817675+03:00",
+ "updated_at": "2026-12-21T16:09:41.021492+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -57,19 +57,20 @@
    "id": "gemini",
    "name": "Gemini",
    "role": "صور · تعديل صور · فيديو واقعي قصير",
-   "state": "working",
-   "last": "فحصت الملفات بنفسي مش بس بالصور، ونتيجتك صحيحة على التنين. الغترة والعمامة: 12 ملف جانبي وفرونت، كل واحد قطعة وحدة متصلة، صفر…",
-   "last_at": "2026-12-21T15:54:03+03:00",
-   "detail": "آخر سطر كتبه الوكيل: The list is complete and reported. Now I wait for the parent's response. Per my role: report results, then hold. But should I keep working? The parent said…"
+   "state": "idle",
+   "last": "الطابور مقبول، والفحص اللي عملتيه — إنو ما في بكسل بنطلون أو حزام بيطلع من تحت الفستان — هو بالضبط الفحص الصح. صفر تسريب مقبول.…",
+   "last_at": "2026-12-21T15:54:21+03:00",
+   "detail": "آخر سطر كتبه الوكيل: The parent says: stop drawing now, stay ready. They'll come back if the integration reveals anchor/layer issues, or send the next work brief. So I should…",
+   "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
    "id": "claude",
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "وقّف التركيب شوي — وصلت الدفعة الكاملة للشخصيات. ركّب كل شي بمرة وحدة بدل ما تركّب مرتين، وبعدها ابعت الصورتين. الملفات: 1)…",
-   "last_at": "2026-12-21T15:53:47+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Main: stop mounting briefly, the full batch arrived. Mount everything in one pass, then send the two shots. Packs: hair (55 files, 9 shapes × 6 frames), bodies…"
+   "last": "تمام، التنين إلك. بس نقطتين تقنية قبل ما توصلهم، لأنهن بيكلّفوك جولة تصحيح كاملة إذا طلعوا بعد الربط. الأولى: افتح الكومبوزيتور…",
+   "last_at": "2026-12-21T15:57:11+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Main: two technical points: 1. Open the compositor and test it on one character before wiring — fix fold/anchor/tint issues on one character, not on a whole…"
   },
   {
    "id": "copilot",
@@ -761,7 +762,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "v29b — v28n مع إصلاح الحوش. الحوش بيفتح من القائمة ومن الكشك، على 1600×740 و873×330، صفر أخطاء كونسول. · Blocked: تركيب باكات الشخصيات — أربع باكات باليد، التركيب بلّش هلأ. وفيه شي بالتركيب على مقاس التلفون: على 873×330 أقدام الطابور والسيارة مقصوصين بحد الشاشة، عم ينصلح قبل ما نعتبر التركيب خالص.",
-  "updated_at": "2026-12-21T15:54:05.817675+03:00",
+  "updated_at": "2026-12-21T16:09:41.021492+03:00",
   "done": [
    {
     "text": "وكيل التطوير: سبب الشاشة السودا انوجد وانعزل وانصلح — كان تغييري بـv27s اللي شال العربية المرسومة بالكود وحطّ مكانها spawn عربية حيّة جوّا الحوش، فكانت تنرسم بنفس الفريم اللي بتنخلق فيه خلفية الحوش قبل ما يرفعها الرندر. حتمي مش سباق. رجّعت العربية المرسومة، وشلت الـspawn والمؤقت. إصلاح مسار المرور ما انلمس وبقي شغّال.",
@@ -793,9 +794,9 @@
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T15:53:47+03:00",
-    "last_task": "وقّف التركيب شوي — وصلت الدفعة الكاملة للشخصيات. ركّب كل شي بمرة وحدة بدل ما تركّب مرتين، وبعدها ابعت الصورتين. الملفات: 1) BORDER SY people hair-3bb5de.zip — دفعة الشعر كاملة، 55 ملف. 9 أشكال × 6…",
-    "last_output": "Main: stop mounting briefly, the full batch arrived. Mount everything in one pass, then send the two shots. Packs: hair (55 files, 9 shapes × 6 frames), bodies (96 images + palette bodies.json, 4 new bodies × 6 frames ×…"
+    "last_at": "2026-12-21T15:57:11+03:00",
+    "last_task": "تمام، التنين إلك. بس نقطتين تقنية قبل ما توصلهم، لأنهن بيكلّفوك جولة تصحيح كاملة إذا طلعوا بعد الربط. الأولى: افتح الكومبوزيتور وجرّبه على شخصية وحدة قبل ما تربط. ركّب طبقاتها، لوّنها، وطلّعها بصورة.…",
+    "last_output": "Main: two technical points: 1. Open the compositor and test it on one character before wiring — fix fold/anchor/tint issues on one character, not on a whole queue inside the yard. 2. Texture key: if every traveller gets…"
    }
   ],
   "dev": {
@@ -833,27 +834,27 @@
  "videos_updated_at": "2026-12-21T05:55:00+03:00",
  "tasks": [
   {
-   "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
-   "title": "Gemini — مسؤول الصور والفيديو",
-   "state": "working",
-   "kind": "office",
-   "last_task": "فحصت الملفات بنفسي مش بس بالصور، ونتيجتك صحيحة على التنين. الغترة والعمامة: 12 ملف جانبي وفرونت، كل واحد قطعة وحدة متصلة، صفر جزر. الجزيرة انشالت فعلاً. الباg التاني: كل ملفات الشعر بكل الدفعات آخر…",
-   "last_output": "The list is complete and reported. Now I wait for the parent's response. Per my role: report results, then hold. But should I keep working? The parent said \"بعدها كمّلي دفعة الطابور 31×71 وبتكون القائمة خالصة. ابعتيهم…",
-   "last_at": "2026-12-21T15:54:03+03:00"
-  },
-  {
    "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
    "title": "BORDER SY — download the site build and start development",
    "state": "working",
    "kind": "game",
-   "last_task": "وقّف التركيب شوي — وصلت الدفعة الكاملة للشخصيات. ركّب كل شي بمرة وحدة بدل ما تركّب مرتين، وبعدها ابعت الصورتين. الملفات: 1) BORDER SY people hair-3bb5de.zip — دفعة الشعر كاملة، 55 ملف. 9 أشكال × 6…",
-   "last_output": "Main: stop mounting briefly, the full batch arrived. Mount everything in one pass, then send the two shots. Packs: hair (55 files, 9 shapes × 6 frames), bodies (96 images + palette bodies.json, 4 new bodies × 6 frames ×…",
-   "last_at": "2026-12-21T15:53:47+03:00"
+   "last_task": "تمام، التنين إلك. بس نقطتين تقنية قبل ما توصلهم، لأنهن بيكلّفوك جولة تصحيح كاملة إذا طلعوا بعد الربط. الأولى: افتح الكومبوزيتور وجرّبه على شخصية وحدة قبل ما تربط. ركّب طبقاتها، لوّنها، وطلّعها بصورة.…",
+   "last_output": "Main: two technical points: 1. Open the compositor and test it on one character before wiring — fix fold/anchor/tint issues on one character, not on a whole queue inside the yard. 2. Texture key: if every traveller gets…",
+   "last_at": "2026-12-21T15:57:11+03:00"
+  },
+  {
+   "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
+   "title": "Gemini — مسؤول الصور والفيديو",
+   "state": "idle",
+   "kind": "office",
+   "last_task": "الطابور مقبول، والفحص اللي عملتيه — إنو ما في بكسل بنطلون أو حزام بيطلع من تحت الفستان — هو بالضبط الفحص الصح. صفر تسريب مقبول. الفحمي 3a3d42 والكحلي 2c3446 شغلوا شغلهم: التوب الجانبي بالغترة السودا…",
+   "last_output": "The parent says: stop drawing now, stay ready. They'll come back if the integration reveals anchor/layer issues, or send the next work brief. So I should acknowledge briefly and hold. Per my role: don't send user-facing…",
+   "last_at": "2026-12-21T15:54:21+03:00"
   },
   {
    "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
    "title": "Hasan Gmail watcher",
-   "state": "working",
+   "state": "idle",
    "kind": "other",
    "last_task": "الجيميل رجع الساعة ١٨:٤٧ (hasanhicazi32@gmail.com متصل من جديد). ارجع لفحص السبام والبريد العادي، وبلّغني بكل إيميل جديد حسب القاعدة المعتادة (بلا تنبيه لإيميلات حساباتو التانية أو يلي فيها اسمو).",
    "last_at": "2026-12-21T15:51:37+03:00"
@@ -1035,5 +1036,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T15:54:05.817675+03:00"
+ "tasks_updated_at": "2026-12-21T16:09:41.021492+03:00"
 }
