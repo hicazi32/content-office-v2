@@ -395,10 +395,15 @@
     var v = i % 5;
     var topCol = (agent && DESKCOLS[agent.id] != null) ? DESKCOLS[agent.id] : TOPCOLS[i % TOPCOLS.length];
     var g = new T.Group();
-    var topMat = std(topCol, 0.55, 0.04);
+    /* the brand colour has to survive the room's dim warm light, so the slab carries a
+       little of its own colour and the edge keeps the hue instead of fading to white */
+    /* the room's key light lifts every surface, so the slab is built from a darker
+       version of the brand colour and lands on the brand hue once it is lit */
+    var topDeep = new T.Color(topCol).multiplyScalar(0.5).getHex();
+    var topMat = std(topDeep, 0.78, 0.02, {emissive: topDeep, emissiveIntensity: 0.25});
     var metal = std(0x3c4048, 0.35, 0.85);
     var dark = std(0x1b1c22, 0.6, 0.3);
-    var accent = std(0xd0202f, 0.45, 0.2);
+    var accent = std(topCol, 0.35, 0.18, {emissive: topCol, emissiveIntensity: 0.85});
     /* every desk is worked seated: the one standing figure read as out of place next to nine seated people */
     var standing = false;
     var topY = standing ? 1.05 : 0.75;
@@ -424,7 +429,7 @@
     var trim = box(dW + 0.02, 0.018, dD + 0.02, accent, 0, topY - 0.035, 0);
     trim.castShadow = false;
     /* chamfer: a lit edge line so the top catches light instead of reading flat */
-    var edgeMat = std(new T.Color(topCol).lerp(new T.Color(0xffffff), 0.42).getHex(), 0.42, 0.05);
+    var edgeMat = std(new T.Color(topCol).lerp(new T.Color(0xffffff), 0.16).getHex(), 0.36, 0.05, {emissive: topCol, emissiveIntensity: 0.35});
     box(dW + 0.008, 0.014, 0.014, edgeMat, 0, topY + 0.044, dD/2);
     box(dW + 0.008, 0.014, 0.014, edgeMat, 0, topY + 0.044, -dD/2);
     box(0.014, 0.014, dD, edgeMat, dW/2, topY + 0.044, 0);
@@ -1361,14 +1366,30 @@
       for (var i=0;i<desks.length;i++){
         var d = desks[i], a = byId[d.agent.id] || {id:d.agent.id, name:d.agent.name, state:"unknown"};
         d.agent = a;
+        /* the lamp follows the last real activity: on = working, dim = worked before and
+           stopped, yellow = no activity signal at all (never pretend "off" means idle) */
         var on = (a.state === "working");
-        d.on = on;
-        d.bulbMat.color.setHex(on ? 0xff5566 : 0x9a8d7e);
-        d.halo.visible = on; d.pool.visible = on; if (d.cone) d.cone.visible = on;
-        d.halo.material.opacity = on ? 0.42 : 0;
-        d.pool.material.opacity = on ? 0.38 : 0;
-        d.shade.material.emissive.setHex(on ? 0x3a0b12 : 0x1a120e);
+        var hasSignal = (a.last_at != null) || (a.last != null);
+        var mode = on ? "on" : ((a.state === "unknown" || !hasSignal) ? "unk" : "idle");
+        var brand = DESKCOLS[a.id] || 0xff5566;
+        d.on = on; d.lampMode = mode;
+        d.bulbMat.color.setHex(mode === "on" ? brand : (mode === "unk" ? 0xffc531 : 0x9a8d7e));
+        d.halo.visible = (mode !== "idle"); d.pool.visible = (mode !== "idle"); if (d.cone) d.cone.visible = (mode !== "idle");
+        if (mode === "on"){
+          d.halo.material.color.setHex(brand); d.pool.material.color.setHex(brand); if (d.cone) d.cone.material.color.setHex(brand);
+          d.halo.material.opacity = 0.42; d.pool.material.opacity = 0.38;
+          d.shade.material.emissive.setHex(brand);
+        } else if (mode === "unk"){
+          d.halo.material.color.setHex(0xffc531); d.pool.material.color.setHex(0xffc531); if (d.cone) d.cone.material.color.setHex(0xffc531);
+          d.halo.material.opacity = 0.16; d.pool.material.opacity = 0.12;
+          if (d.cone) d.cone.material.opacity = 0.08;
+          d.shade.material.emissive.setHex(0x2a2208);
+        } else {
+          d.halo.material.opacity = 0; d.pool.material.opacity = 0;
+          d.shade.material.emissive.setHex(0x1a120e);
+        }
         setLabel(d.label, a.name, on);
+        if (d.label) d.label.className = "lbl" + (mode === "on" ? " on" : (mode === "unk" ? " unk" : ""));
         if (d.screens) for (var sk = 0; sk < d.screens.length; sk++) paintScreen(d.screens[sk].userData.screen, a, on, 0);
         if (on) working.push(d);
       }
