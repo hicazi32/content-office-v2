@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T11:57:38.362201+03:00",
+ "updated_at": "2026-12-21T12:03:34.062606+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -62,9 +62,8 @@
    "name": "Claude",
    "role": "مدير الفريق · برمجة · مراجعة نهائية",
    "state": "working",
-   "last": "Step 1 accepted. I checked the frame myself at 1600x740: no bars, no stretching, and the widened edge reads as the room…",
-   "last_at": "2026-12-21T11:57:33+03:00",
-   "detail": "آخر سطر كتبه الوكيل: No CSS zoom. So why 1576x729? Wait — maybe the screenshot IS 1600x740 but PIL reported 1576x729 for /tmp/v27 after.png... and for walk idle.png the tools read…"
+   "last": "Both accepted. The barrier stays non-solid, your reasoning is right: a boom that traps the officer on one side is worse than a…",
+   "last_at": "2026-12-21T12:03:30+03:00"
   },
   {
    "id": "copilot",
