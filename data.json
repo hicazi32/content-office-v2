@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T14:34:20.812193+03:00",
+ "updated_at": "2026-12-21T14:36:19.677331+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -37,11 +37,10 @@
    "id": "qwen",
    "name": "Qwen Studio",
    "role": "مسؤول اللغة والنسخ العربي",
-   "state": "idle",
-   "last": "New copy task, small but it goes inside the game so it has to be right. The border game has a walkie-talkie panel in the office:…",
-   "last_at": "2026-12-21T14:16:42+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Write UI strings for a walkie-talkie panel in the border game. Register: Syrian, military-radio, cold, terse. Strings needed: 1. panel title 2. idle prompt…",
-   "next": "ما في شغل مسجّل إله بهالدورة."
+   "state": "working",
+   "last": "Second batch, the radio panel in the game. Same register as the walkie, military and cold, and these are visible strings in fixed…",
+   "last_at": "2026-12-21T14:35:46+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Strings: 1. panel title (the set itself) 2. on action label (press to switch on) 3. off action label (same line when on, pressing switches off) 4. label for…"
   },
   {
    "id": "kling",
@@ -59,17 +58,17 @@
    "role": "صور · تعديل صور · فيديو واقعي قصير",
    "state": "working",
    "last": "The spec, measured from the build. Attached is the crop of the real desk in the room's lighting: lamp on the left, handset…",
-   "last_at": "2026-12-21T14:34:11+03:00",
-   "detail": "آخر سطر كتبه الوكيل: The amber dot is now too big and looks like a blob/light. The rest is similar. Issues remaining: 1. The amber \"dot\" is huge (5×5 with halo). Should be ~2×2…"
+   "last_at": "2026-12-21T14:36:13+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Glow layers are correct: only the emissive pixels, same canvas, transparent elsewhere. Now package. Files: 12 PNGs (6 states × body+glow), a preview sheet…"
   },
   {
    "id": "claude",
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "Right call on not faking them out of rectangles. The art request goes out now, and I need the spec from you so it drops in…",
-   "last_at": "2026-12-21T14:33:28+03:00",
-   "detail": "آخر سطر كتبه الوكيل: The rows bookkeeping is hacky (filtering rectangles with input). Let me simplify: collect the row rectangles directly in the forEach. Let me rewrite that part:…"
+   "last": "Radio copy, final, from the specialist. Four strings, no fifth: - Panel title: الراديو - Off state, the button reads: تشغيل - On…",
+   "last_at": "2026-12-21T14:35:51+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Radio copy: title الراديو; off state button \"تشغيل\"; on state button \"إطفاء\"; built-in station \"محطة الوحدة\". No separate silent line. So the panel's status…"
   },
   {
    "id": "copilot",
@@ -760,34 +759,42 @@
   "stages_total": null,
   "stage_now": null,
   "stage_note": null,
-  "note": "آخر ما كتبه وكيل التطوير (14:33): The rows bookkeeping is hacky (filtering rectangles with input). Let me simplify: collect the row rectangles directly in the forEach. Let me rewrite that part: in the forEach, push {url, r} into rows. Let me fix before…",
-  "updated_at": "2026-12-21T14:34:20.812193+03:00",
+  "note": "Current build: v27w, one self-contained HTML, built on the live v27d. · Blocked: the fingerprint, X-ray and pulse devices on the art specialist, spec sent; vehicle sharpness on the specialist's original files",
+  "updated_at": "2026-12-21T14:36:19.677331+03:00",
   "done": [
    {
-    "text": "وكيل التطوير: نزّلنا النسخة الحيّة ونشغّلها: v27d، ملف واحد، Phaser 3.80.1، تشتغل بلا أخطاء.",
-    "at": "2026-12-21T13:28:21.685627+03:00"
+    "text": "وكيل التطوير: screen fit, no empty bands at any size tested",
+    "at": "2026-12-21T14:36:18.493305+03:00"
    },
    {
-    "text": "وكيل التطوير: مشكلة الفراغات عالجوانب: انحلّت. صار ملء الشاشة دايماً، متحقَّق على 873×330 و2400×780.",
-    "at": "2026-12-21T13:28:21.685627+03:00"
+    "text": "وكيل التطوير: leaving the app stops the sound and suspends audio, and it resumes on return",
+    "at": "2026-12-21T14:36:18.493305+03:00"
    },
    {
-    "text": "وكيل التطوير: مشكلة الصوت: انحلّت. الصوت بيتوقف ويرجع بسلاسة وقت الخروج والرجوع، متحقَّق على صفحة مخفية.",
-    "at": "2026-12-21T13:28:21.685627+03:00"
+    "text": "وكيل التطوير: all 26 vehicles with their behaviours",
+    "at": "2026-12-21T14:36:18.493305+03:00"
    },
    {
-    "text": "وكيل التطوير: ٢٦ عربية انرسمت على مقاس اللعبة، جاهزة للتركيب.",
-    "at": "2026-12-21T13:28:21.685627+03:00"
+    "text": "وكيل التطوير: the crossing lane placement",
+    "at": "2026-12-21T14:36:18.493305+03:00"
+   },
+   {
+    "text": "وكيل التطوير: the walkie panel end to end",
+    "at": "2026-12-21T14:36:18.493305+03:00"
+   },
+   {
+    "text": "وكيل التطوير: the radio panel",
+    "at": "2026-12-21T14:36:18.493305+03:00"
    }
   ],
-  "next": "Next: the two fixes on the build, then elements starting with the walkie-talkie panel, then vehicle integration as the art arrives.",
+  "next": "Next: the rest of the office elements, then building levels, then characters, then cards.",
   "agents": [
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T14:33:28+03:00",
-    "last_task": "Right call on not faking them out of rectangles. The art request goes out now, and I need the spec from you so it drops in without a rescale: 1. The exact pixel size of an existing prop at the scale…",
-    "last_output": "The rows bookkeeping is hacky (filtering rectangles with input). Let me simplify: collect the row rectangles directly in the forEach. Let me rewrite that part: in the forEach, push {url, r} into rows. Let me fix before…"
+    "last_at": "2026-12-21T14:35:51+03:00",
+    "last_task": "Radio copy, final, from the specialist. Four strings, no fifth: - Panel title: الراديو - Off state, the button reads: تشغيل - On state, the same line reads: إطفاء - Built-in station: محطة الوحدة She…",
+    "last_output": "Radio copy: title الراديو; off state button \"تشغيل\"; on state button \"إطفاء\"; built-in station \"محطة الوحدة\". No separate silent line. So the panel's status line becomes the toggle button: when off → \"تشغيل\"; when on →…"
    }
   ],
   "dev": {
@@ -801,7 +808,22 @@
    ],
    "next": "Next: the two fixes on the build, then elements starting with the walkie-talkie panel, then vehicle integration as the art arrives."
   },
-  "note_at": "2026-12-21T14:33:28+03:00"
+  "note_at": "2026-12-21T14:33:28+03:00",
+  "by": "وكيل التطوير",
+  "block_at": "2026-12-21T14:36:18.493305+03:00",
+  "build": "Current build: v27w, one self-contained HTML, built on the live v27d.",
+  "verified": [
+   "screen fit, no empty bands at any size tested",
+   "leaving the app stops the sound and suspends audio, and it resumes on return",
+   "all 26 vehicles with their behaviours",
+   "the crossing lane placement",
+   "the walkie panel end to end",
+   "the radio panel"
+  ],
+  "blocked": [
+   "the fingerprint, X-ray and pulse devices on the art specialist, spec sent",
+   "vehicle sharpness on the specialist's original files"
+  ]
  },
  "rules": [
   "بلا هاشتاغات بالكابشنات.",
@@ -816,17 +838,26 @@
    "state": "working",
    "kind": "office",
    "last_task": "The spec, measured from the build. Attached is the crop of the real desk in the room's lighting: lamp on the left, handset middle, radio on the right. That is what you paint to. Grid rule, and it is…",
-   "last_output": "The amber dot is now too big and looks like a blob/light. The rest is similar. Issues remaining: 1. The amber \"dot\" is huge (5×5 with halo). Should be ~2×2 with a dim 1px halo. 2. The head's platen reads as a dark green…",
-   "last_at": "2026-12-21T14:34:11+03:00"
+   "last_output": "Glow layers are correct: only the emissive pixels, same canvas, transparent elsewhere. Now package. Files: 12 PNGs (6 states × body+glow), a preview sheet (states at 4x on the room's dark tone), the room composite, and…",
+   "last_at": "2026-12-21T14:36:13+03:00"
   },
   {
    "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
    "title": "BORDER SY — download the site build and start development",
    "state": "working",
    "kind": "game",
-   "last_task": "Right call on not faking them out of rectangles. The art request goes out now, and I need the spec from you so it drops in without a rescale: 1. The exact pixel size of an existing prop at the scale…",
-   "last_output": "The rows bookkeeping is hacky (filtering rectangles with input). Let me simplify: collect the row rectangles directly in the forEach. Let me rewrite that part: in the forEach, push {url, r} into rows. Let me fix before…",
-   "last_at": "2026-12-21T14:33:28+03:00"
+   "last_task": "Radio copy, final, from the specialist. Four strings, no fifth: - Panel title: الراديو - Off state, the button reads: تشغيل - On state, the same line reads: إطفاء - Built-in station: محطة الوحدة She…",
+   "last_output": "Radio copy: title الراديو; off state button \"تشغيل\"; on state button \"إطفاء\"; built-in station \"محطة الوحدة\". No separate silent line. So the panel's status line becomes the toggle button: when off → \"تشغيل\"; when on →…",
+   "last_at": "2026-12-21T14:35:51+03:00"
+  },
+  {
+   "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
+   "title": "Qwen Studio — مسؤول اللغة والنسخ العربي",
+   "state": "working",
+   "kind": "office",
+   "last_task": "Second batch, the radio panel in the game. Same register as the walkie, military and cold, and these are visible strings in fixed boxes: - panel title (the set itself) - the on action label, what the…",
+   "last_output": "Strings: 1. panel title (the set itself) 2. on action label (press to switch on) 3. off action label (same line when on, pressing switches off) 4. label for the built-in station with no name 5. short line for when the…",
+   "last_at": "2026-12-21T14:35:46+03:00"
   },
   {
    "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
@@ -844,15 +875,6 @@
    "last_task": "The zeros question is settled by me, do not wait on him for it: hide the count on any platform sitting at zero rather than printing \"0\", keep the real numbers on the rest. A zero next to X and…",
    "last_output": "Committed (068af09b) and the live page matches local exactly. Now verify on the live page that X and Threads have no count, others do; and take a fresh live screenshot. Let me run a live check + screenshot.",
    "last_at": "2026-12-21T14:29:19+03:00"
-  },
-  {
-   "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
-   "title": "Qwen Studio — مسؤول اللغة والنسخ العربي",
-   "state": "idle",
-   "kind": "office",
-   "last_task": "New copy task, small but it goes inside the game so it has to be right. The border game has a walkie-talkie panel in the office: you tap the handset, a panel opens with an LCD line, a keypad 1-9 plus…",
-   "last_output": "Write UI strings for a walkie-talkie panel in the border game. Register: Syrian, military-radio, cold, terse. Strings needed: 1. panel title 2. idle prompt (what to do first) 3. tuning result line when a channel is…",
-   "last_at": "2026-12-21T14:16:42+03:00"
   },
   {
    "id": "agent-01MABV46Q2YY0Y4QFHWY0FAY1Y",
@@ -1013,5 +1035,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T14:34:20.812193+03:00"
+ "tasks_updated_at": "2026-12-21T14:36:19.677331+03:00"
 }
