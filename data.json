@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T11:36:44.525382+03:00",
+ "updated_at": "2026-12-21T11:41:00.380168+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -10,7 +10,6 @@
    "state": "idle",
    "last": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه):…",
    "last_at": "2026-12-21T05:26:17+03:00",
-   "detail": "آخر سطر كتبه الوكيل: I need to vote on 4 items, and cannot vote for myself (Grok). I already voted in the tallies apparently (the parent lists \"Grok\" among voters in some options —…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
@@ -19,17 +18,16 @@
    "role": "بحث وتحقق من المعلومة",
    "state": "working",
    "last": "Verification task, one number. Sonatype's Q1 2026 Open Source Malware Index is quoted as saying \"one malicious package every six…",
-   "last_at": "2026-12-21T11:30:27+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Confirmed. Two official Sonatype pages, both dated April 14, 2026: 1. Press release: \"In the first three months of 2026, Sonatype observed the equivalent of…"
+   "last_at": "2026-12-21T11:30:27+03:00"
   },
   {
    "id": "chatgpt",
    "name": "ChatGPT",
    "role": "كتابة عربي · هوكات · سكربتات · برومبتات 3D",
-   "state": "working",
+   "state": "idle",
    "last": "Stop the 3D rebuild. Hasan has decided the art direction: the game must be pixel art, his words «المفروض يكون الاسلوب بيكسل ارت».…",
    "last_at": "2026-12-21T11:23:49+03:00",
-   "detail": "آخر سطر كتبه الوكيل: The build renders: booth, barrier, guard, lamp pools, a white car entering. It's a working 3D prototype but not polished. Now report the state briefly and…"
+   "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
    "id": "qwen",
@@ -37,8 +35,7 @@
    "role": "مسؤول اللغة والنسخ العربي",
    "state": "working",
    "last": "New script for you to sign — the next video after v12. Production has the build ready and is blocked on you; nothing has moved…",
-   "last_at": "2026-12-21T11:30:09+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Review this new script. Key checks: numbers, terminology, dialect, rhythm, source-claim placement, bidi risks, forbidden words. Lines: 1. \"المهاجم ما بيكسر…"
+   "last_at": "2026-12-21T11:30:09+03:00"
   },
   {
    "id": "kling",
@@ -47,7 +44,6 @@
    "state": "idle",
    "last": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه):…",
    "last_at": "2026-12-21T05:26:13+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Four votes. Cannot vote for myself (Kling). None of the options are \"Kling\", so fine. 1) Script/hook writer: (أ) ChatGPT 6, (ب) Claude 2, (ج) ChatGPT writes +…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
@@ -57,7 +53,6 @@
    "state": "idle",
    "last": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه):…",
    "last_at": "2026-12-21T05:26:17+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Four votes, can't vote for myself (Gemini). So on conflict 2 (Gemini's role) I cannot vote — I must abstain or... \"ما بتقدر تصوّت لصالح حالك\" = can't vote in…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
@@ -66,8 +61,7 @@
    "role": "مدير الفريق · برمجة · مراجعة نهائية",
    "state": "working",
    "last": "Big improvement, and I verified it myself in headless Chrome at 1600x740 — it renders and the scene reads. I have sent the…",
-   "last_at": "2026-12-21T11:35:34+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Improvements: - The beige bar is gone ✓ (replaced by a subtle grey dashed strip at y=300, visible as small grey dashes). - Brighter ✓. - The prompt moved to…"
+   "last_at": "2026-12-21T11:38:15+03:00"
   },
   {
    "id": "copilot",
@@ -76,7 +70,6 @@
    "state": "idle",
    "last": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه):…",
    "last_at": "2026-12-21T05:26:18+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Note: \"ما بتقدر تصوّت لصالح حالك\" — for me, Copilot, that means I can't vote for options that favor Copilot. In conflict 2 (Gemini role), option (ج) \"صور…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
@@ -86,7 +79,6 @@
    "state": "idle",
    "last": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه):…",
    "last_at": "2026-12-21T05:26:17+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Four votes, one line each, cannot vote for myself (DeepSeek role: I can't vote for (أ) numbers?). Hmm — \"وما بتقدر تصوّت لصالح حالك\" means I can't vote for my…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
@@ -96,7 +88,6 @@
    "state": "idle",
    "last": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه):…",
    "last_at": "2026-12-21T05:26:21+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Four votes. I can't vote for myself (Kimi) — none of these are about Kimi, fine. 1) Script/hook writer: (أ) ChatGPT, (ب) Claude, (ج) ChatGPT writes, Claude…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   }
  ],
