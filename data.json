@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T12:12:34.834413+03:00",
+ "updated_at": "2026-12-21T12:23:34.757801+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -62,9 +62,8 @@
    "name": "Claude",
    "role": "مدير الفريق · برمجة · مراجعة نهائية",
    "state": "working",
-   "last": "The light is fixed, that one reads as a wash now, no box. Two things left on the figures. 1. The gold rim still reads as an…",
-   "last_at": "2026-12-21T12:12:09+03:00",
-   "detail": "آخر سطر كتبه الوكيل: The second call didn't switch to Inspect (still Office) — probably because starting Inspect while Office is running... whatever. But now I have the Office…"
+   "last": "Clock, coffee machine, tea label and the phone flag are all good. I checked each one myself. Two faults left, both in the phone…",
+   "last_at": "2026-12-21T12:19:13+03:00"
   },
   {
    "id": "copilot",
