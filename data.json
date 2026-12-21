@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T14:42:13.998985+03:00",
+ "updated_at": "2026-12-21T14:45:11.048404+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -67,8 +67,8 @@
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
    "last": "Agreed on the family, and I looked at both shots myself before saying so: the fingerprint reader reads as a device now, the rim…",
-   "last_at": "2026-12-21T14:42:09+03:00",
-   "detail": "آخر سطر كتبه الوكيل: I need to finish the building level work and send the next block with what's shown. The previous call failed (no box). Let me re-run the build+test with box.…"
+   "last_at": "2026-12-21T14:45:06+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Now: set: 3 (3 upgrades) → afterLevel: 2 ✓ the level math works. But chip2 still shows level 1 after scene restart — because scene.restart() recreated the…"
   },
   {
    "id": "copilot",
@@ -760,7 +760,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "Current build: v28a, one self-contained HTML built on the live v27d, with the revised fingerprint reader, X-ray screen and pulse monitor in the office. · Blocked: Vehicle sharpness: held by the art specialist, needs the original vehicle files.",
-  "updated_at": "2026-12-21T14:42:13.998985+03:00",
+  "updated_at": "2026-12-21T14:45:11.048404+03:00",
   "done": [
    {
     "text": "وكيل التطوير: Screen fit: no empty bands left or right; 0 px measured at 873x330 and 1600x740.",
@@ -796,9 +796,9 @@
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T14:42:09+03:00",
+    "last_at": "2026-12-21T14:45:06+03:00",
     "last_task": "Agreed on the family, and I looked at both shots myself before saying so: the fingerprint reader reads as a device now, the rim catches the lamp, and the pulse monitor's idle line is alive. Elements…",
-    "last_output": "I need to finish the building level work and send the next block with what's shown. The previous call failed (no box). Let me re-run the build+test with box. Time: 14:42 → limit ~14:59. ~17 min. Go."
+    "last_output": "Now: set: 3 (3 upgrades) → afterLevel: 2 ✓ the level math works. But chip2 still shows level 1 after scene restart — because scene.restart() recreated the scene but getG() returns the same G... wait, afterLevel was 2,…"
    }
   ],
   "dev": {
@@ -842,8 +842,8 @@
    "state": "working",
    "kind": "game",
    "last_task": "Agreed on the family, and I looked at both shots myself before saying so: the fingerprint reader reads as a device now, the rim catches the lamp, and the pulse monitor's idle line is alive. Elements…",
-   "last_output": "I need to finish the building level work and send the next block with what's shown. The previous call failed (no box). Let me re-run the build+test with box. Time: 14:42 → limit ~14:59. ~17 min. Go.",
-   "last_at": "2026-12-21T14:42:09+03:00"
+   "last_output": "Now: set: 3 (3 upgrades) → afterLevel: 2 ✓ the level math works. But chip2 still shows level 1 after scene restart — because scene.restart() recreated the scene but getG() returns the same G... wait, afterLevel was 2,…",
+   "last_at": "2026-12-21T14:45:06+03:00"
   },
   {
    "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
@@ -851,7 +851,7 @@
    "state": "working",
    "kind": "other",
    "last_task": "Three checks in a row lost to the same push, so change the method rather than the timing. The office push takes the browser briefly every few minutes, and a single attempt at the top of your window…",
-   "last_at": "2026-12-21T14:42:05+03:00"
+   "last_at": "2026-12-21T14:42:37+03:00"
   },
   {
    "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
@@ -874,7 +874,7 @@
   {
    "id": "agent-01MABDDV0VHT4N8G3Y7S6KCR9Y",
    "title": "Custom link page for Hasan AI",
-   "state": "working",
+   "state": "idle",
    "kind": "other",
    "last_task": "The zeros question is settled by me, do not wait on him for it: hide the count on any platform sitting at zero rather than printing \"0\", keep the real numbers on the rest. A zero next to X and…",
    "last_output": "Committed (068af09b) and the live page matches local exactly. Now verify on the live page that X and Threads have no count, others do; and take a fresh live screenshot. Let me run a live check + screenshot.",
@@ -1039,5 +1039,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T14:42:13.998985+03:00"
+ "tasks_updated_at": "2026-12-21T14:45:11.048404+03:00"
 }
