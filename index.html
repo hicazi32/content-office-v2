@@ -105,8 +105,10 @@
   .lbl.on{border-color:rgba(224,27,43,.7);background:rgba(28,6,10,.86);box-shadow:0 0 12px rgba(224,27,43,.35)}
   .lbl:not(.on){opacity:.62}
   .lbl.on .ld{background:var(--red2);box-shadow:0 0 7px var(--red2)}
-  .lbl.unk{border-color:rgba(255,197,49,.55);opacity:.85}
-  .lbl.unk .ld{background:#ffc531;box-shadow:0 0 7px rgba(255,197,49,.7)}
+  .lbl.unk{border-color:rgba(147,167,196,.55);background:rgba(9,12,19,.88);opacity:.92}
+  .lbl.unk .ld{background:#93a7c4;box-shadow:none;animation:nsbreath 2.6s ease-in-out infinite}
+  .lbl .ns{font-size:.84em;opacity:.72;margin-inline-start:5px;font-weight:600}
+  @keyframes nsbreath{0%,100%{opacity:.3}50%{opacity:1}}
   .hint{
     position:absolute;z-index:3;top:14px;inset-inline-start:50%;transform:translateX(50%);
     font-size:10.5px;color:#c9c9d1;background:rgba(8,8,11,.7);
@@ -366,7 +368,7 @@
 </nav>
 
 <script src="three.min.js?v=2026-12-20T10:05Z"></script>
-<script src="office.js?v=2026-12-21T10:45Z"></script>
+<script src="office.js?v=2026-12-21T10:55Z"></script>
 <script>
 (function(){
   "use strict";
