@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T13:23:46.441939+03:00",
+ "updated_at": "2026-12-21T13:30:49.386035+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -28,9 +28,9 @@
    "name": "الفن والعربيات",
    "role": "رسومات وعربيات BORDER SY",
    "state": "working",
-   "last": "Sprite spec from the developer. Follow it exactly, because anything off this grid will look wrong next to the scene when he…",
-   "last_at": "2026-12-21T13:23:40+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Assessment: - h01 crane olive: matches ref well (boom, hook, 3 axles, flatbed) ✓ - h02 command radar: dish on roof ✓, box with windows ✓, olive ✓. Silhouette…"
+   "last": "Pack received and forwarded to the developer with your honesty notes intact. The contact sheet is good work and the spec…",
+   "last_at": "2026-12-21T13:30:44+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Now I can compare: 04: ref is a compact 3-door SUV with a short wheelbase, sloping rear, roof rack, blue livery with \"شرطة\". Mine is a white/green boxy SUV —…"
   },
   {
    "id": "qwen",
@@ -67,9 +67,9 @@
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "Good report. I looked at the office screenshot myself: the room renders, the desk items are there, the HUD reads اليوم 1.…",
-   "last_at": "2026-12-21T13:23:43+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Now, with ~14 minutes left in this run (ends 13:39), let me start the actual fixes on the build. Priority: the fit bug fix, since it's self-contained and…"
+   "last": "I looked at both fix screenshots myself: 873x330 now fills edge to edge, and 2400x780 shows the full scene with no bands. That…",
+   "last_at": "2026-12-21T13:28:09+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Reported. Both bugs are done (fit fixed+verified, sound fixed+proven). Next: vehicles. Run time is essentially up (the 35-min limit). Let me hold, since a new…"
   },
   {
    "id": "copilot",
@@ -760,48 +760,48 @@
   "stages_total": null,
   "stage_now": null,
   "stage_note": null,
-  "note": "آخر نشاط: BORDER SY — download the site build and start development — Good report. I looked at the office screenshot myself: the room renders, the desk items are there, the HUD reads اليوم 1. Confirmed. Three answers. 1. The reference images are already with the art…",
-  "updated_at": "2026-12-21T13:23:46.441939+03:00",
+  "note": "وكيل التطوير: Base build: the version live on the site, v27d, one file, Phaser 3.80.1, runs clean. · Screen fit bug: reproduced. Empty side bands appear whenever the screen is wider than 2.353:1 - measured 48 px per side on a 20:9 phone with the bars showing, 282 px per side on a wide window. Fixing so it always fills the screen. · Sound bug: diagnosed. The audio context is suspended mid-loop when the app loses focus and resumed abruptly on return, and two other audio paths are never paused at all. Building one audio authority that pauses and resumes cleanly. · Not started: elements, building levels, characters, cards, the 90-day arc, stories and details, vehicles.",
+  "updated_at": "2026-12-21T13:30:49.386035+03:00",
   "done": [
    {
-    "text": "حسون رفض build 12 وطلب نسخة جديدة من الصفر",
-    "at": "2026-12-21T11:19:35+03:00"
+    "text": "وكيل التطوير: نزّلنا النسخة الحيّة ونشغّلها: v27d، ملف واحد، Phaser 3.80.1، تشتغل بلا أخطاء.",
+    "at": "2026-12-21T13:28:21.685627+03:00"
    },
    {
-    "text": "حزمة الملفات border-sy-handoff.zip انبعتت للوكيلين مع BRIEF",
-    "at": "2026-12-21T11:16:03+03:00"
+    "text": "وكيل التطوير: مشكلة الفراغات عالجوانب: انحلّت. صار ملء الشاشة دايماً، متحقَّق على 873×330 و2400×780.",
+    "at": "2026-12-21T13:28:21.685627+03:00"
    },
    {
-    "text": "بناء الـ3D القديم توقّف، وملفاته محفوظة كنسخة مرجعية",
-    "at": "2026-12-21T11:19:40+03:00"
+    "text": "وكيل التطوير: مشكلة الصوت: انحلّت. الصوت بيتوقف ويرجع بسلاسة وقت الخروج والرجوع، متحقَّق على صفحة مخفية.",
+    "at": "2026-12-21T13:28:21.685627+03:00"
    },
    {
-    "text": "نسخة الـ2D بيكسل آرت بلّشت تنعرض: الحارس والمسافر والكشك والحاجز ظهروا عالمشهد",
-    "at": "2026-12-21T11:26:00+03:00"
+    "text": "وكيل التطوير: ٢٦ عربية انرسمت على مقاس اللعبة، جاهزة للتركيب.",
+    "at": "2026-12-21T13:28:21.685627+03:00"
    }
   ],
-  "next": null,
+  "next": "Next: the two fixes on the build, then elements starting with the walkie-talkie panel, then vehicle integration as the art arrives.",
   "agents": [
    {
-    "title": "BORDER SY — download the site build and start development",
+    "title": "BORDER SY — فحص الجودة",
     "state": "working",
-    "last_at": "2026-12-21T13:23:43+03:00",
-    "last_task": "Good report. I looked at the office screenshot myself: the room renders, the desk items are there, the HUD reads اليوم 1. Confirmed. Three answers. 1. The reference images are already with the art…",
-    "last_output": "Now, with ~14 minutes left in this run (ends 13:39), let me start the actual fixes on the build. Priority: the fit bug fix, since it's self-contained and provable. I need a working copy of the build. It's a 20MB single…"
+    "last_at": "2026-12-21T13:30:47+03:00",
+    "last_task": "First build for you to play. border-game-v27e.zip contains one file, border-game-v27e.html. It is the live v27d build with two changes only: the screen-fit routine and a new audio authority.…",
+    "last_output": "The box param keeps getting lost when my command starts with cd /workspace/qa && python3 - <<'EOF'. Actually no — the error says box must be tools or workspace; I did pass \"box\": \"workspace\"? Looking at my call: I…"
    },
    {
     "title": "BORDER SY — الرسومات والعربيات",
     "state": "working",
-    "last_at": "2026-12-21T13:23:40+03:00",
-    "last_task": "Sprite spec from the developer. Follow it exactly, because anything off this grid will look wrong next to the scene when he integrates it. The build draws on a 480x270 grid and upscales 4x to…",
-    "last_output": "Assessment: - h01 crane olive: matches ref well (boom, hook, 3 axles, flatbed) ✓ - h02 command radar: dish on roof ✓, box with windows ✓, olive ✓. Silhouette close. ✓ - h03 command navy: قيادة + shield crest ✓, antennas…"
+    "last_at": "2026-12-21T13:30:44+03:00",
+    "last_task": "Pack received and forwarded to the developer with your honesty notes intact. The contact sheet is good work and the spec compliance is what made it usable. Next, in this order: 1. The working-part…",
+    "last_output": "Now I can compare: 04: ref is a compact 3-door SUV with a short wheelbase, sloping rear, roof rack, blue livery with \"شرطة\". Mine is a white/green boxy SUV — body type reads as a 4-door/boxy SUV, not the 3-door. Also…"
    },
    {
-    "title": "BORDER SY — فحص الجودة",
+    "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T13:23:20+03:00",
-    "last_task": "You are the quality officer on Hasan's game BORDER SY. He is watching this work on his office page. WHAT HE DEMANDS No build reaches him until it has been played and verified, not just looked at. His…",
-    "last_output": "Key diag: canvas at 873x393 viewport: canvas CSS is 873 wide × 491 tall, y=-49. So the canvas is scaled to fill width (873) giving height 491 393, cropped top and bottom by 49px each. That means content at top (the top…"
+    "last_at": "2026-12-21T13:28:09+03:00",
+    "last_task": "I looked at both fix screenshots myself: 873x330 now fills edge to edge, and 2400x780 shows the full scene with no bands. That bug is closed from my side. Carry on in this order: 1. Prove the sound…",
+    "last_output": "Reported. Both bugs are done (fit fixed+verified, sound fixed+proven). Next: vehicles. Run time is essentially up (the 35-min limit). Let me hold, since a new long integration would be cut mid-way. But I have a few…"
    }
   ],
   "dev": {
@@ -818,16 +818,16 @@
   "art": {
    "title": "BORDER SY — الرسومات والعربيات",
    "state": "working",
-   "last_at": "2026-12-21T13:23:40+03:00",
-   "last_output": "Assessment: - h01 crane olive: matches ref well (boom, hook, 3 axles, flatbed) ✓ - h02 command radar: dish on roof ✓, box with windows ✓, olive ✓. Silhouette close. ✓ - h03 command navy: قيادة + shield crest ✓, antennas…",
-   "last_task": "Sprite spec from the developer. Follow it exactly, because anything off this grid will look wrong next to the scene when he integrates it. The build draws on a 480x270 grid and upscales 4x to…"
+   "last_at": "2026-12-21T13:30:44+03:00",
+   "last_output": "Now I can compare: 04: ref is a compact 3-door SUV with a short wheelbase, sloping rear, roof rack, blue livery with \"شرطة\". Mine is a white/green boxy SUV — body type reads as a 4-door/boxy SUV, not the 3-door. Also…",
+   "last_task": "Pack received and forwarded to the developer with your honesty notes intact. The contact sheet is good work and the spec compliance is what made it usable. Next, in this order: 1. The working-part…"
   },
   "qa": {
    "title": "BORDER SY — فحص الجودة",
    "state": "working",
-   "last_at": "2026-12-21T13:23:20+03:00",
-   "last_output": "Key diag: canvas at 873x393 viewport: canvas CSS is 873 wide × 491 tall, y=-49. So the canvas is scaled to fill width (873) giving height 491 393, cropped top and bottom by 49px each. That means content at top (the top…",
-   "last_task": "You are the quality officer on Hasan's game BORDER SY. He is watching this work on his office page. WHAT HE DEMANDS No build reaches him until it has been played and verified, not just looked at. His…"
+   "last_at": "2026-12-21T13:30:47+03:00",
+   "last_output": "The box param keeps getting lost when my command starts with cd /workspace/qa && python3 - <<'EOF'. Actually no — the error says box must be tools or workspace; I did pass \"box\": \"workspace\"? Looking at my call: I…",
+   "last_task": "First build for you to play. border-game-v27e.zip contains one file, border-game-v27e.html. It is the live v27d build with two changes only: the screen-fit routine and a new audio authority.…"
   }
  },
  "rules": [
@@ -838,40 +838,49 @@
  "videos_updated_at": "2026-12-21T05:55:00+03:00",
  "tasks": [
   {
-   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
-   "title": "BORDER SY — download the site build and start development",
+   "id": "agent-01MAC1QHDZN4M3HHD6T1QYRHCN",
+   "title": "BORDER SY — فحص الجودة",
    "kind": "game",
    "state": "working",
-   "last_task": "Good report. I looked at the office screenshot myself: the room renders, the desk items are there, the HUD reads اليوم 1. Confirmed. Three answers. 1. The reference images are already with the art…",
-   "last_output": "Now, with ~14 minutes left in this run (ends 13:39), let me start the actual fixes on the build. Priority: the fit bug fix, since it's self-contained and provable. I need a working copy of the build. It's a 20MB single…",
-   "last_at": "2026-12-21T13:23:43+03:00"
+   "last_task": "First build for you to play. border-game-v27e.zip contains one file, border-game-v27e.html. It is the live v27d build with two changes only: the screen-fit routine and a new audio authority.…",
+   "last_output": "The box param keeps getting lost when my command starts with cd /workspace/qa && python3 - <<'EOF'. Actually no — the error says box must be tools or workspace; I did pass \"box\": \"workspace\"? Looking at my call: I…",
+   "last_at": "2026-12-21T13:30:47+03:00"
+  },
+  {
+   "id": "agent-01MAC27A9KRFKYY4M1XF224WS9",
+   "title": "Proton Mail account",
+   "kind": "other",
+   "state": "working",
+   "last_task": "Hasan asked for a Proton Mail account: «اعملي اكونت proton». Create it for him and hand it over properly. Read /skills/platform/browser-management/SKILL.md before driving a browser, and take your own…",
+   "last_output": "\"Your email will only be used for this one-time verification.\" — so it's NOT a recovery email; it's one-time verification only. That resolves the parent's concern: it doesn't attach his Gmail as recovery, it's a…",
+   "last_at": "2026-12-21T13:30:45+03:00"
   },
   {
    "id": "agent-01MAC1QF5979VKCEW336P6YWRJ",
    "title": "BORDER SY — الرسومات والعربيات",
    "kind": "game",
    "state": "working",
-   "last_task": "Sprite spec from the developer. Follow it exactly, because anything off this grid will look wrong next to the scene when he integrates it. The build draws on a 480x270 grid and upscales 4x to…",
-   "last_output": "Assessment: - h01 crane olive: matches ref well (boom, hook, 3 axles, flatbed) ✓ - h02 command radar: dish on roof ✓, box with windows ✓, olive ✓. Silhouette close. ✓ - h03 command navy: قيادة + shield crest ✓, antennas…",
-   "last_at": "2026-12-21T13:23:40+03:00"
-  },
-  {
-   "id": "agent-01MAC1QHDZN4M3HHD6T1QYRHCN",
-   "title": "BORDER SY — فحص الجودة",
-   "kind": "game",
-   "state": "working",
-   "last_task": "You are the quality officer on Hasan's game BORDER SY. He is watching this work on his office page. WHAT HE DEMANDS No build reaches him until it has been played and verified, not just looked at. His…",
-   "last_output": "Key diag: canvas at 873x393 viewport: canvas CSS is 873 wide × 491 tall, y=-49. So the canvas is scaled to fill width (873) giving height 491 393, cropped top and bottom by 49px each. That means content at top (the top…",
-   "last_at": "2026-12-21T13:23:20+03:00"
+   "last_task": "Pack received and forwarded to the developer with your honesty notes intact. The contact sheet is good work and the spec compliance is what made it usable. Next, in this order: 1. The working-part…",
+   "last_output": "Now I can compare: 04: ref is a compact 3-door SUV with a short wheelbase, sloping rear, roof rack, blue livery with \"شرطة\". Mine is a white/green boxy SUV — body type reads as a 4-door/boxy SUV, not the 3-door. Also…",
+   "last_at": "2026-12-21T13:30:44+03:00"
   },
   {
    "id": "agent-01MABV46Q2YY0Y4QFHWY0FAY1Y",
    "title": "content office v2 — live status + camera fixes",
    "kind": "office",
    "state": "working",
-   "last_task": "The live data is already ahead of the page. The writer has pushed data.json (updated 13:13:16) with a new section the page does not render yet, so until you render it the whole change is invisible.…",
-   "last_output": "The delete committed (navigated to /tree/main). Now: verify the tree, take live screenshots at phone + desktop, and report. Time: 13:23. ~23 min left. Let me do the screenshots now (phone first), then desktop, then…",
-   "last_at": "2026-12-21T13:23:15+03:00"
+   "last_task": "The data writer has been blocked for ten minutes because you are holding the GitHub saving browser continuously through your runs. It cannot push the data the page reads, so the page is still serving…",
+   "last_output": "Text content confirms: game tab shows three agents once each, label \"بكلام الوكيل نفسه\", and \"آخر ما سجّله فريق اللعبة\" with a real last activity. Old \"آخر إنجاز\" gone. But WebGL failed → the 3D office won't render in…",
+   "last_at": "2026-12-21T13:30:33+03:00"
+  },
+  {
+   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
+   "title": "BORDER SY — download the site build and start development",
+   "kind": "game",
+   "state": "working",
+   "last_task": "I looked at both fix screenshots myself: 873x330 now fills edge to edge, and 2400x780 shows the full scene with no bands. That bug is closed from my side. Carry on in this order: 1. Prove the sound…",
+   "last_output": "Reported. Both bugs are done (fit fixed+verified, sound fixed+proven). Next: vehicles. Run time is essentially up (the 35-min limit). Let me hold, since a new long integration would be cut mid-way. But I have a few…",
+   "last_at": "2026-12-21T13:28:09+03:00"
   },
   {
    "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
@@ -1058,5 +1067,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T13:23:46.441939+03:00"
+ "tasks_updated_at": "2026-12-21T13:30:49.386035+03:00"
 }
