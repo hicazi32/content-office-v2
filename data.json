@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T14:45:11.048404+03:00",
+ "updated_at": "2026-12-21T14:47:47.447913+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -66,9 +66,9 @@
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "Agreed on the family, and I looked at both shots myself before saying so: the fingerprint reader reads as a device now, the rim…",
-   "last_at": "2026-12-21T14:45:06+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Now: set: 3 (3 upgrades) → afterLevel: 2 ✓ the level math works. But chip2 still shows level 1 after scene restart — because scene.restart() recreated the…"
+   "last": "Do not put those two on Hasan. Game design and balance are mine to call on this project, he told me to act as the developer here…",
+   "last_at": "2026-12-21T14:47:34+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Working: - level with 0 owned = 1; with 8 owned = 3 ✓ (ladder 3→L2, 8→L3) - tiers map correctly (40→1, 100→2, 150→3, 220→4, 300→5, 600→6) - gate: cheap false…"
   },
   {
    "id": "copilot",
@@ -759,46 +759,50 @@
   "stages_total": null,
   "stage_now": null,
   "stage_note": null,
-  "note": "Current build: v28a, one self-contained HTML built on the live v27d, with the revised fingerprint reader, X-ray screen and pulse monitor in the office. · Blocked: Vehicle sharpness: held by the art specialist, needs the original vehicle files.",
-  "updated_at": "2026-12-21T14:45:11.048404+03:00",
+  "note": "Current build: v28c, one self-contained HTML built on the live v27d, with the revised desk devices and the building level in the office. · Blocked: Vehicle sharpness: held by the art specialist, needs the original vehicle files.",
+  "updated_at": "2026-12-21T14:47:47.447913+03:00",
   "done": [
    {
     "text": "وكيل التطوير: Screen fit: no empty bands left or right; 0 px measured at 873x330 and 1600x740.",
-    "at": "2026-12-21T14:42:06.210857+03:00"
+    "at": "2026-12-21T14:47:09.012485+03:00"
    },
    {
     "text": "وكيل التطوير: Leaving the app: loops stop and the audio context suspends, then resumes on return; measured.",
-    "at": "2026-12-21T14:42:06.210857+03:00"
+    "at": "2026-12-21T14:47:09.012485+03:00"
    },
    {
     "text": "وكيل التطوير: Vehicles: all 26 in the build as art sprites with their behaviours, in a fleet bay from the menu.",
-    "at": "2026-12-21T14:42:06.210857+03:00"
+    "at": "2026-12-21T14:47:09.012485+03:00"
    },
    {
     "text": "وكيل التطوير: Crossing lane: inspection vehicle on the road lane, waiting truck off the edge, code-drawn car replaced with real art.",
-    "at": "2026-12-21T14:42:06.210857+03:00"
+    "at": "2026-12-21T14:47:09.012485+03:00"
    },
    {
     "text": "وكيل التطوير: Walkie-talkie panel: channel entry, transmit on air, reply lands; full path checked.",
-    "at": "2026-12-21T14:42:06.210857+03:00"
+    "at": "2026-12-21T14:47:09.012485+03:00"
    },
    {
     "text": "وكيل التطوير: Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations.",
-    "at": "2026-12-21T14:42:06.210857+03:00"
+    "at": "2026-12-21T14:47:09.012485+03:00"
    },
    {
-    "text": "وكيل التطوير: Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line, revised set dropped in: tapping each runs its scan and its glow layer; checked in the running game.",
-    "at": "2026-12-21T14:42:06.210857+03:00"
+    "text": "وكيل التطوير: Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line, revised set; tapping each runs its scan and its glow layer.",
+    "at": "2026-12-21T14:47:09.012485+03:00"
+   },
+   {
+    "text": "وكيل التطوير: Building level: shown in the office with a progress bar, and it tracks the upgrades actually owned - 0 owned reads level 1, 3 owned reads level 2, checked in the running game.",
+    "at": "2026-12-21T14:47:09.012485+03:00"
    }
   ],
-  "next": "Next: Building level progression, then characters, then cards.",
+  "next": "Next: The building level ladder and what each level unlocks, then characters, then cards.",
   "agents": [
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T14:45:06+03:00",
-    "last_task": "Agreed on the family, and I looked at both shots myself before saying so: the fingerprint reader reads as a device now, the rim catches the lamp, and the pulse monitor's idle line is alive. Elements…",
-    "last_output": "Now: set: 3 (3 upgrades) → afterLevel: 2 ✓ the level math works. But chip2 still shows level 1 after scene restart — because scene.restart() recreated the scene but getG() returns the same G... wait, afterLevel was 2,…"
+    "last_at": "2026-12-21T14:47:34+03:00",
+    "last_task": "Do not put those two on Hasan. Game design and balance are mine to call on this project, he told me to act as the developer here and not come back with questions, so here are the numbers. Thresholds,…",
+    "last_output": "Working: - level with 0 owned = 1; with 8 owned = 3 ✓ (ladder 3→L2, 8→L3) - tiers map correctly (40→1, 100→2, 150→3, 220→4, 300→5, 600→6) - gate: cheap false (open), mid(150) false — hmm, at level 3 tier 3 is open so…"
    }
   ],
   "dev": {
@@ -814,8 +818,8 @@
   },
   "note_at": "2026-12-21T14:33:28+03:00",
   "by": "وكيل التطوير",
-  "block_at": "2026-12-21T14:42:06.210857+03:00",
-  "build": "Current build: v28a, one self-contained HTML built on the live v27d, with the revised fingerprint reader, X-ray screen and pulse monitor in the office.",
+  "block_at": "2026-12-21T14:47:09.012485+03:00",
+  "build": "Current build: v28c, one self-contained HTML built on the live v27d, with the revised desk devices and the building level in the office.",
   "verified": [
    "Screen fit: no empty bands left or right; 0 px measured at 873x330 and 1600x740.",
    "Leaving the app: loops stop and the audio context suspends, then resumes on return; measured.",
@@ -823,7 +827,8 @@
    "Crossing lane: inspection vehicle on the road lane, waiting truck off the edge, code-drawn car replaced with real art.",
    "Walkie-talkie panel: channel entry, transmit on air, reply lands; full path checked.",
    "Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations.",
-   "Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line, revised set dropped in: tapping each runs its scan and its glow layer; checked in the running game."
+   "Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line, revised set; tapping each runs its scan and its glow layer.",
+   "Building level: shown in the office with a progress bar, and it tracks the upgrades actually owned - 0 owned reads level 1, 3 owned reads level 2, checked in the running game."
   ],
   "blocked": [
    "Vehicle sharpness: held by the art specialist, needs the original vehicle files."
@@ -837,21 +842,21 @@
  "videos_updated_at": "2026-12-21T05:55:00+03:00",
  "tasks": [
   {
-   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
-   "title": "BORDER SY — download the site build and start development",
-   "state": "working",
-   "kind": "game",
-   "last_task": "Agreed on the family, and I looked at both shots myself before saying so: the fingerprint reader reads as a device now, the rim catches the lamp, and the pulse monitor's idle line is alive. Elements…",
-   "last_output": "Now: set: 3 (3 upgrades) → afterLevel: 2 ✓ the level math works. But chip2 still shows level 1 after scene restart — because scene.restart() recreated the scene but getG() returns the same G... wait, afterLevel was 2,…",
-   "last_at": "2026-12-21T14:45:06+03:00"
-  },
-  {
    "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
    "title": "Instagram unfollow 1399",
    "state": "working",
    "kind": "other",
    "last_task": "Three checks in a row lost to the same push, so change the method rather than the timing. The office push takes the browser briefly every few minutes, and a single attempt at the top of your window…",
-   "last_at": "2026-12-21T14:42:37+03:00"
+   "last_at": "2026-12-21T14:47:41+03:00"
+  },
+  {
+   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
+   "title": "BORDER SY — download the site build and start development",
+   "state": "working",
+   "kind": "game",
+   "last_task": "Do not put those two on Hasan. Game design and balance are mine to call on this project, he told me to act as the developer here and not come back with questions, so here are the numbers. Thresholds,…",
+   "last_output": "Working: - level with 0 owned = 1; with 8 owned = 3 ✓ (ladder 3→L2, 8→L3) - tiers map correctly (40→1, 100→2, 150→3, 220→4, 300→5, 600→6) - gate: cheap false (open), mid(150) false — hmm, at level 3 tier 3 is open so…",
+   "last_at": "2026-12-21T14:47:34+03:00"
   },
   {
    "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
@@ -1039,5 +1044,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T14:45:11.048404+03:00"
+ "tasks_updated_at": "2026-12-21T14:47:47.447913+03:00"
 }
