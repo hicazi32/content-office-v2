@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T14:50:36.472363+03:00",
+ "updated_at": "2026-12-21T14:52:30.308310+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -38,9 +38,9 @@
    "name": "Qwen Studio",
    "role": "مسؤول اللغة والنسخ العربي",
    "state": "working",
-   "last": "Second batch, the radio panel in the game. Same register as the walkie, military and cold, and these are visible strings in fixed…",
-   "last_at": "2026-12-21T14:35:46+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Strings: 1. panel title (the set itself) 2. on action label (press to switch on) 3. off action label (same line when on, pressing switches off) 4. label for…"
+   "last": "Third batch, short. In the game's shop, an item the player cannot buy yet is locked behind the building level, and the…",
+   "last_at": "2026-12-21T14:51:46+03:00",
+   "detail": "آخر سطر كتبه الوكيل: One line for a locked shop item: \"يفتح بمستوى المبنى 5\". Considerations: 1. \"يفتح\" — wrong verb for a shop item. A shop sells/unlocks. Better: \"بيتفتح\" (Syrian…"
   },
   {
    "id": "kling",
@@ -66,9 +66,9 @@
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "Do not put those two on Hasan. Game design and balance are mine to call on this project, he told me to act as the developer here…",
-   "last_at": "2026-12-21T14:50:31+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Problem: after restart, decorB still only 2 — because the scene restart re-created decor but the level read was 6... wait lvlB = 6, but decor only has level 2…"
+   "last": "Ladder and gating are in and I agree with the design. Three things before characters. 1. The level-6 room shot is not judgeable —…",
+   "last_at": "2026-12-21T14:51:49+03:00",
+   "detail": "آخر سطر كتبه الوكيل: officeAmb is audio, not lighting. The office's darkness comes from the background art + the dark overlay image (this.add.image(GW/2, GH/2,…"
   },
   {
    "id": "copilot",
@@ -759,50 +759,54 @@
   "stages_total": null,
   "stage_now": null,
   "stage_note": null,
-  "note": "Current build: v28c, one self-contained HTML built on the live v27d, with the revised desk devices and the building level in the office. · Blocked: Vehicle sharpness: held by the art specialist, needs the original vehicle files.",
-  "updated_at": "2026-12-21T14:50:36.472363+03:00",
+  "note": "Current build: v28f, one self-contained HTML built on the live v27d, with the building level ladder, the shop's tiers gated by it, and one small addition to the room per level. · Blocked: Vehicle sharpness: held by the art specialist, needs the original vehicle files.",
+  "updated_at": "2026-12-21T14:52:30.308310+03:00",
   "done": [
    {
     "text": "وكيل التطوير: Screen fit: no empty bands left or right; 0 px measured at 873x330 and 1600x740.",
-    "at": "2026-12-21T14:47:09.012485+03:00"
+    "at": "2026-12-21T14:52:29.109723+03:00"
    },
    {
     "text": "وكيل التطوير: Leaving the app: loops stop and the audio context suspends, then resumes on return; measured.",
-    "at": "2026-12-21T14:47:09.012485+03:00"
+    "at": "2026-12-21T14:52:29.109723+03:00"
    },
    {
     "text": "وكيل التطوير: Vehicles: all 26 in the build as art sprites with their behaviours, in a fleet bay from the menu.",
-    "at": "2026-12-21T14:47:09.012485+03:00"
+    "at": "2026-12-21T14:52:29.109723+03:00"
    },
    {
     "text": "وكيل التطوير: Crossing lane: inspection vehicle on the road lane, waiting truck off the edge, code-drawn car replaced with real art.",
-    "at": "2026-12-21T14:47:09.012485+03:00"
+    "at": "2026-12-21T14:52:29.109723+03:00"
    },
    {
     "text": "وكيل التطوير: Walkie-talkie panel: channel entry, transmit on air, reply lands; full path checked.",
-    "at": "2026-12-21T14:47:09.012485+03:00"
+    "at": "2026-12-21T14:52:29.109723+03:00"
    },
    {
     "text": "وكيل التطوير: Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations.",
-    "at": "2026-12-21T14:47:09.012485+03:00"
+    "at": "2026-12-21T14:52:29.109723+03:00"
    },
    {
-    "text": "وكيل التطوير: Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line, revised set; tapping each runs its scan and its glow layer.",
-    "at": "2026-12-21T14:47:09.012485+03:00"
+    "text": "وكيل التطوير: Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line; tapping each runs its scan and its glow layer.",
+    "at": "2026-12-21T14:52:29.109723+03:00"
    },
    {
-    "text": "وكيل التطوير: Building level: shown in the office with a progress bar, and it tracks the upgrades actually owned - 0 owned reads level 1, 3 owned reads level 2, checked in the running game.",
-    "at": "2026-12-21T14:47:09.012485+03:00"
+    "text": "وكيل التطوير: Building level: ladder at 3, 8, 15, 24 and 35 owned upgrades, top at 48, computed from the upgrades actually owned. Checked in the running game: 0 owned reads level 1, 3 reads 2, 8 reads 3, 35 reads 6, and the chip redraws when the room reloads.",
+    "at": "2026-12-21T14:52:29.109723+03:00"
+   },
+   {
+    "text": "وكيل التطوير: Shop: price tiers gated by the building level, cheapest tier always open; owned items keep showing as owned, never as locked; the gate line names the level needed. Checked in the shop with 8 items owned.",
+    "at": "2026-12-21T14:52:29.109723+03:00"
    }
   ],
-  "next": "Next: The building level ladder and what each level unlocks, then characters, then cards.",
+  "next": "Next: Characters, then cards.",
   "agents": [
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T14:50:31+03:00",
-    "last_task": "Do not put those two on Hasan. Game design and balance are mine to call on this project, he told me to act as the developer here and not come back with questions, so here are the numbers. Thresholds,…",
-    "last_output": "Problem: after restart, decorB still only 2 — because the scene restart re-created decor but the level read was 6... wait lvlB = 6, but decor only has level 2 item. Why? Because decor(scene, lv) is called inside draw()…"
+    "last_at": "2026-12-21T14:51:49+03:00",
+    "last_task": "Ladder and gating are in and I agree with the design. Three things before characters. 1. The level-6 room shot is not judgeable — it is night and almost everything in it is a dark shape. Send the…",
+    "last_output": "officeAmb is audio, not lighting. The office's darkness comes from the background art + the dark overlay image (this.add.image(GW/2, GH/2, \"dark\").setDisplaySize(GW 1.5, GH 1.6).setAlpha(0.6)) seen at line ~12029.…"
    }
   ],
   "dev": {
@@ -818,8 +822,8 @@
   },
   "note_at": "2026-12-21T14:33:28+03:00",
   "by": "وكيل التطوير",
-  "block_at": "2026-12-21T14:47:09.012485+03:00",
-  "build": "Current build: v28c, one self-contained HTML built on the live v27d, with the revised desk devices and the building level in the office.",
+  "block_at": "2026-12-21T14:52:29.109723+03:00",
+  "build": "Current build: v28f, one self-contained HTML built on the live v27d, with the building level ladder, the shop's tiers gated by it, and one small addition to the room per level.",
   "verified": [
    "Screen fit: no empty bands left or right; 0 px measured at 873x330 and 1600x740.",
    "Leaving the app: loops stop and the audio context suspends, then resumes on return; measured.",
@@ -827,8 +831,9 @@
    "Crossing lane: inspection vehicle on the road lane, waiting truck off the edge, code-drawn car replaced with real art.",
    "Walkie-talkie panel: channel entry, transmit on air, reply lands; full path checked.",
    "Radio panel: station list, on/off line, live level meter; double tap in the room still cycles stations.",
-   "Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line, revised set; tapping each runs its scan and its glow layer.",
-   "Building level: shown in the office with a progress bar, and it tracks the upgrades actually owned - 0 owned reads level 1, 3 owned reads level 2, checked in the running game."
+   "Fingerprint reader, X-ray screen and pulse monitor in the room on the desk line; tapping each runs its scan and its glow layer.",
+   "Building level: ladder at 3, 8, 15, 24 and 35 owned upgrades, top at 48, computed from the upgrades actually owned. Checked in the running game: 0 owned reads level 1, 3 reads 2, 8 reads 3, 35 reads 6, and the chip redraws when the room reloads.",
+   "Shop: price tiers gated by the building level, cheapest tier always open; owned items keep showing as owned, never as locked; the gate line names the level needed. Checked in the shop with 8 items owned."
   ],
   "blocked": [
    "Vehicle sharpness: held by the art specialist, needs the original vehicle files."
@@ -842,21 +847,30 @@
  "videos_updated_at": "2026-12-21T05:55:00+03:00",
  "tasks": [
   {
-   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
-   "title": "BORDER SY — download the site build and start development",
-   "state": "working",
-   "kind": "game",
-   "last_task": "Do not put those two on Hasan. Game design and balance are mine to call on this project, he told me to act as the developer here and not come back with questions, so here are the numbers. Thresholds,…",
-   "last_output": "Problem: after restart, decorB still only 2 — because the scene restart re-created decor but the level read was 6... wait lvlB = 6, but decor only has level 2 item. Why? Because decor(scene, lv) is called inside draw()…",
-   "last_at": "2026-12-21T14:50:31+03:00"
-  },
-  {
    "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
    "title": "Instagram unfollow 1399",
    "state": "working",
    "kind": "other",
    "last_task": "Three checks in a row lost to the same push, so change the method rather than the timing. The office push takes the browser briefly every few minutes, and a single attempt at the top of your window…",
-   "last_at": "2026-12-21T14:47:48+03:00"
+   "last_at": "2026-12-21T14:52:26+03:00"
+  },
+  {
+   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
+   "title": "BORDER SY — download the site build and start development",
+   "state": "working",
+   "kind": "game",
+   "last_task": "Ladder and gating are in and I agree with the design. Three things before characters. 1. The level-6 room shot is not judgeable — it is night and almost everything in it is a dark shape. Send the…",
+   "last_output": "officeAmb is audio, not lighting. The office's darkness comes from the background art + the dark overlay image (this.add.image(GW/2, GH/2, \"dark\").setDisplaySize(GW 1.5, GH 1.6).setAlpha(0.6)) seen at line ~12029.…",
+   "last_at": "2026-12-21T14:51:49+03:00"
+  },
+  {
+   "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
+   "title": "Qwen Studio — مسؤول اللغة والنسخ العربي",
+   "state": "working",
+   "kind": "office",
+   "last_task": "Third batch, short. In the game's shop, an item the player cannot buy yet is locked behind the building level, and the developer's placeholder line is «يفتح بمستوى المبنى 5». I need one line that…",
+   "last_output": "One line for a locked shop item: \"يفتح بمستوى المبنى 5\". Considerations: 1. \"يفتح\" — wrong verb for a shop item. A shop sells/unlocks. Better: \"بيتفتح\" (Syrian passive) or \"متاح\" or \"بيصير متاح\" or \"بينفتح\". In a game,…",
+   "last_at": "2026-12-21T14:51:46+03:00"
   },
   {
    "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
@@ -866,15 +880,6 @@
    "last_task": "They are wired and I looked at them in the room myself. The X-ray screen is the best thing in that row — off it reads as a dark monitor, on it is unmistakable. The pulse monitor works when it beats.…",
    "last_output": "The revised fingerprint reader in the room: body clearly visible, keypad, warm left rim, green reader. Much better than before — it holds its shape. Note the scan frame here is fp scan 2 (sweep at y=10) which at 1.72x…",
    "last_at": "2026-12-21T14:40:55+03:00"
-  },
-  {
-   "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
-   "title": "Qwen Studio — مسؤول اللغة والنسخ العربي",
-   "state": "working",
-   "kind": "office",
-   "last_task": "Second batch, the radio panel in the game. Same register as the walkie, military and cold, and these are visible strings in fixed boxes: - panel title (the set itself) - the on action label, what the…",
-   "last_output": "Strings: 1. panel title (the set itself) 2. on action label (press to switch on) 3. off action label (same line when on, pressing switches off) 4. label for the built-in station with no name 5. short line for when the…",
-   "last_at": "2026-12-21T14:35:46+03:00"
   },
   {
    "id": "agent-01MABDDV0VHT4N8G3Y7S6KCR9Y",
@@ -1044,5 +1049,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T14:50:36.472363+03:00"
+ "tasks_updated_at": "2026-12-21T14:52:30.308310+03:00"
 }
