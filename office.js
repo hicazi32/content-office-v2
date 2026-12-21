@@ -776,35 +776,16 @@
 
     var signTex = cv(1024,256,function(x,w,h){
       x.clearRect(0,0,w,h);
-      x.fillStyle = "#f4f4f6"; x.font = "700 132px Tahoma, Arial"; x.textAlign = "center"; x.textBaseline = "middle";
-      x.fillText("الوكالة", w/2, h/2 - 8);
-      x.fillStyle = "#e01b2b"; x.fillRect(w/2 - 150, h/2 + 62, 300, 9);
+      x.textAlign = "center"; x.textBaseline = "middle";
+      x.font = "900 118px Arial, Helvetica, sans-serif";
+      x.shadowColor = "rgba(224,27,43,0.95)"; x.shadowBlur = 46; x.fillStyle = "#ff2d3d";
+      x.fillText("AGENCY", w/2, h/2 - 6);
+      x.shadowBlur = 22; x.fillStyle = "#ff7a84"; x.fillText("AGENCY", w/2, h/2 - 6);
+      x.shadowBlur = 0; x.fillStyle = "#fff2f4"; x.fillText("AGENCY", w/2, h/2 - 6);
+      x.fillStyle = "rgba(224,27,43,0.85)"; x.fillRect(w/2 - 190, h/2 + 62, 380, 7);
     });
-    var sign = new T.Mesh(new T.PlaneGeometry(2.5, 0.62), new T.MeshBasicMaterial({map:signTex, transparent:true, toneMapped:false}));
+    var sign = new T.Mesh(new T.PlaneGeometry(3.2, 0.8), new T.MeshBasicMaterial({map:signTex, transparent:true, toneMapped:false}));
     sign.position.set(0, 2.16, -D/2 + 0.17); backG.add(sign);
-
-    /* the left wall is left bare: it carries the row of brand logos and nothing else, so
-       nothing on it can stack on top of anything else. The whiteboard, the poster and the
-       clock move to the right wall. */
-    var wbf = new T.Mesh(new T.BoxGeometry(0.08, 1.02, 2.1), std(0x27282f, 0.6, 0.4));
-    wbf.position.set(W/2 - 0.17, 1.28, D/2 - 3.6); rightG.add(wbf);
-    var wb = new T.Mesh(new T.BoxGeometry(0.04, 0.92, 1.98), std(0xc7cad2, 0.92, 0.02));
-    wb.position.set(W/2 - 0.22, 1.28, D/2 - 3.6); rightG.add(wb);
-    for (var li=0; li<5; li++){
-      var line = new T.Mesh(new T.BoxGeometry(0.012, 0.035, 1.35 - li*0.14), new T.MeshBasicMaterial({color: li===0?0xd0202f:0x8f9098, toneMapped:false}));
-      line.position.set(W/2 - 0.245, 1.62 - li*0.16, D/2 - 3.6 + (li%2 ? 0.14 : -0.05));
-      rightG.add(line);
-    }
-    var poster = new T.Mesh(new T.PlaneGeometry(0.75, 1.1), new T.MeshBasicMaterial({map:posterTex(), toneMapped:false}));
-    poster.rotation.y = -Math.PI/2; poster.position.set(W/2 - 0.18, 1.32, D/2 - 1.1); rightG.add(poster);
-
-    var clock = new T.Group(); clock.position.set(W/2 - 0.19, 2.08, -D/2 + 1.5); clock.rotation.y = -Math.PI/2; rightG.add(clock);
-    var rim2 = new T.Mesh(new T.CylinderGeometry(0.2,0.2,0.045,24), std(0x27282f, 0.5, 0.5)); rim2.rotation.x = Math.PI/2; clock.add(rim2);
-    var face = new T.Mesh(new T.CircleGeometry(0.175, 24), std(0xf0efe9, 0.8, 0)); face.position.z = 0.028; clock.add(face);
-    var hh = new T.Mesh(new T.BoxGeometry(0.018, 0.09, 0.01), std(0x111114, 0.6, 0)); hh.position.set(0, 0.04, 0.036); clock.add(hh);
-    var mm = new T.Mesh(new T.BoxGeometry(0.013, 0.14, 0.01), std(0xd0202f, 0.6, 0)); mm.position.set(0.025, 0.06, 0.04); mm.rotation.z = -0.9; clock.add(mm);
-
-    /* right wall: the whiteboard, the poster and the clock above */
 
     function plant(x, z, s){
       var pg = new T.Group(); pg.position.set(x, 0, z); pg.scale.setScalar(s || 1);
@@ -851,179 +832,105 @@
     /* ---------- the gallery: framed paintings and marble busts ---------- */
     /* every canvas is drawn once on a 2D canvas and reused, so the art costs no network
        request and almost nothing on the GPU */
-    /* ---------- the wall of logos: one framed brand mark per agent ---------- */
-    /* Every mark is drawn on a canvas inside the page, so there is no extra download and
-       nothing to load on a phone. To swap in an official image later, set
-       LOGO_IMG["gemini"] = "https://.../gemini.png" (one line per agent). */
-    var LOGO_IDS = ["gemini","chatgpt","claude","grok","perplexity","qwen","deepseek","kimi","copilot","kling","manus"];
-    var LOGO_IMG = {};
-    var LOGO_TEX = {};
-    function starPath(x, cx, cy, R, r, pts){
-      x.beginPath();
-      for (var i=0;i<pts*2;i++){
-        var a = -Math.PI/2 + i*Math.PI/pts, rad = (i%2===0) ? R : r;
-        var px = cx + Math.cos(a)*rad, py = cy + Math.sin(a)*rad;
-        if (i===0) x.moveTo(px,py); else x.lineTo(px,py);
-      }
-      x.closePath(); x.fill();
-    }
-    function markDraw(x, id, S){
-      var u = S/100;
-      x.lineCap = "round"; x.lineJoin = "round";
-      if (id === "gemini"){
-        var g = x.createLinearGradient(-35*u,-35*u,35*u,35*u);
-        g.addColorStop(0,"#4e8df5"); g.addColorStop(0.5,"#9b72cb"); g.addColorStop(1,"#d96570");
-        x.fillStyle = g; starPath(x, 0, 0, 40*u, 11*u, 4);
-      } else if (id === "chatgpt"){
-        x.strokeStyle = "#10a37f"; x.lineWidth = 7*u;
-        for (var i=0;i<6;i++){
-          x.save(); x.rotate(i*Math.PI/3);
-          x.beginPath(); x.ellipse(0, -17*u, 9*u, 17*u, 0, 0, Math.PI*2); x.stroke();
-          x.restore();
-        }
-      } else if (id === "claude"){
-        x.strokeStyle = "#d97757"; x.lineWidth = 8*u;
-        for (var i2=0;i2<8;i2++){
-          x.save(); x.rotate(i2*Math.PI/4);
-          x.beginPath(); x.moveTo(0, -11*u); x.lineTo(0, -38*u); x.stroke();
-          x.restore();
-        }
-        x.fillStyle = "#d97757"; x.beginPath(); x.arc(0, 0, 9*u, 0, Math.PI*2); x.fill();
-      } else if (id === "grok"){
-        x.strokeStyle = "#141418"; x.lineWidth = 11*u;
-        x.beginPath(); x.moveTo(-30*u,-30*u); x.lineTo(30*u,30*u); x.stroke();
-        x.beginPath(); x.moveTo(30*u,-30*u); x.lineTo(-6*u,6*u); x.stroke();
-        x.beginPath(); x.moveTo(-30*u,30*u); x.lineTo(-4*u,4*u); x.stroke();
-      } else if (id === "perplexity"){
-        x.fillStyle = "#20808d";
-        x.beginPath();
-        if (x.roundRect) x.roundRect(-27*u,-32*u,14*u,64*u,5*u); else x.rect(-27*u,-32*u,14*u,64*u);
-        x.fill();
-        x.strokeStyle = "#20808d"; x.lineWidth = 9*u;
-        x.beginPath(); x.moveTo(-8*u,-26*u); x.lineTo(26*u,0); x.lineTo(-8*u,26*u); x.stroke();
-      } else if (id === "qwen"){
-        x.strokeStyle = "#615ced"; x.lineWidth = 8*u;
-        x.beginPath();
-        for (var k=0;k<6;k++){
-          var a2 = -Math.PI/2 + k*Math.PI/3, px2 = Math.cos(a2)*34*u, py2 = Math.sin(a2)*34*u;
-          if (k===0) x.moveTo(px2,py2); else x.lineTo(px2,py2);
-        }
-        x.closePath(); x.stroke();
-        x.beginPath(); x.moveTo(14*u,14*u); x.lineTo(34*u,34*u); x.stroke();
-      } else if (id === "deepseek"){
-        x.strokeStyle = "#4d6bfe"; x.lineWidth = 7*u;
-        x.beginPath(); x.arc(0, 0, 32*u, 0, Math.PI*2); x.stroke();
-        x.beginPath(); x.moveTo(-22*u,6*u); x.quadraticCurveTo(-6*u,-12*u,10*u,2*u); x.quadraticCurveTo(18*u,8*u,24*u,-2*u); x.stroke();
-      } else if (id === "kimi"){
-        x.fillStyle = "#141418";
-        x.beginPath(); x.arc(0, 0, 30*u, 0, Math.PI*2); x.fill();
-        x.globalCompositeOperation = "destination-out";
-        x.beginPath(); x.arc(12*u, -7*u, 26*u, 0, Math.PI*2); x.fill();
-        x.globalCompositeOperation = "source-over";
-      } else if (id === "copilot"){
-        var g2 = x.createLinearGradient(-30*u,-30*u,30*u,30*u);
-        g2.addColorStop(0,"#0ea5e9"); g2.addColorStop(0.55,"#8b5cf6"); g2.addColorStop(1,"#f472b6");
-        x.strokeStyle = g2; x.lineWidth = 13*u;
-        x.beginPath(); x.ellipse(0, -12*u, 26*u, 15*u, -0.35, 0, Math.PI*2); x.stroke();
-        x.beginPath(); x.ellipse(0, 12*u, 26*u, 15*u, 0.35, 0, Math.PI*2); x.stroke();
-      } else if (id === "kling"){
-        x.strokeStyle = "#141418"; x.lineWidth = 10*u;
-        x.beginPath(); x.moveTo(-22*u,-30*u); x.lineTo(-22*u,30*u); x.stroke();
-        x.beginPath(); x.moveTo(-22*u,2*u); x.lineTo(16*u,-26*u); x.stroke();
-        x.beginPath(); x.moveTo(-22*u,2*u); x.lineTo(16*u,28*u); x.stroke();
-      } else {
-        x.strokeStyle = "#141418"; x.lineWidth = 10*u;
-        x.beginPath(); x.moveTo(-28*u,28*u); x.lineTo(-28*u,-24*u); x.lineTo(0,10*u); x.lineTo(28*u,-24*u); x.lineTo(28*u,28*u); x.stroke();
-      }
-    }
-    function logoTexture(id){
-      if (LOGO_TEX[id]) return LOGO_TEX[id];
-      var S = 256;
-      var cvs = document.createElement("canvas"); cvs.width = S; cvs.height = S;
-      var lx = cvs.getContext("2d");
-      function card(){
-        lx.clearRect(0,0,S,S);
-        lx.fillStyle = "#f3f0e8";
-        lx.beginPath();
-        if (lx.roundRect) lx.roundRect(4,4,S-8,S-8,18); else lx.rect(4,4,S-8,S-8);
-        lx.fill();
-        lx.strokeStyle = "rgba(20,20,24,0.35)"; lx.lineWidth = 3; lx.stroke();
-      }
-      card();
-      var tex = new T.CanvasTexture(cvs);
-      srgb(tex); tex.anisotropy = 4;
-      var img = LOGO_IMG[id];
-      if (img){
-        var im = new Image();
-        im.onload = function(){ card(); var pad = 34; lx.drawImage(im, pad, pad, S-2*pad, S-2*pad); tex.needsUpdate = true; };
-        im.src = img;
-      } else {
-        lx.save(); lx.translate(S/2, S/2 - 4); markDraw(lx, id, S*1.02); lx.restore();
-      }
-      LOGO_TEX[id] = tex; return tex;
-    }
-
-    /* one row, evenly spaced along the left wall, sized so the frames can never touch */
+    /* ---------- his own wall art: six framed pieces, nothing else on the walls ---------- */
+    var ART_PIECES = [
+      { src: "art1.jpg", wall: "back",  side: -1, y: 1.45, h: 1.5 },   /* horse in calligraphy */
+      { src: "art4.jpg", wall: "back",  side:  1, y: 1.45, w: 1.55 },  /* Syria map + flag */
+      { src: "art2.jpg", wall: "left",  at: -1,   y: 1.45, h: 1.35 },  /* vertical panel */
+      { src: "art5.jpg", wall: "left",  at:  1,   y: 1.45, h: 1.35 },  /* gold on black */
+      { src: "art3.jpg", wall: "right", at: -1,   y: 1.45, h: 1.25 },  /* mandala */
+      { src: "art6.jpg", wall: "right", at:  1,   y: 1.55, w: 1.7 }    /* the republic banner */
+    ];
+    var artLoader = new T.TextureLoader();
+    var artFrameMat = std(0x2a2118, 0.55, 0.35);
+    var artMatMat = std(0xefe9dc, 0.85, 0.02);
     (function(){
-      var n = LOGO_IDS.length;
-      var span = Math.min(D - 2.8, n * 1.2);
-      var step = span / (n - 1);
-      var cardW = Math.min(0.92, step * 0.9);
-      var y = 1.52;
-      var logoFrame = std(0x6d4a28, 0.5, 0.45);
-      for (var i = 0; i < n; i++){
-        var lg = new T.Group();
-        lg.position.set(-W/2 + 0.15, y, -span/2 + i*step);
-        lg.rotation.y = Math.PI/2;
-        var fr = new T.Mesh(new T.BoxGeometry(cardW + 0.07, cardW + 0.07, 0.05), logoFrame);
-        fr.castShadow = true; lg.add(fr);
-        var cardMesh = new T.Mesh(new T.PlaneGeometry(cardW, cardW), new T.MeshBasicMaterial({map: logoTexture(LOGO_IDS[i]), transparent:true, toneMapped:false}));
-        cardMesh.position.z = 0.031; lg.add(cardMesh);
-        g.add(lg);
+      for (var ai = 0; ai < ART_PIECES.length; ai++){
+        var A = ART_PIECES[ai];
+        var w, h;
+        if (A.h){ h = A.h; w = h * (A.aspect || 0.62); }
+        if (A.w){ w = A.w; h = w * (A.aspectY || 0.7); }
+        /* sizes are fixed per piece below, so each keeps its own shape and is never stretched */
+        var box = { "art1.jpg": [0.86, 1.5], "art2.jpg": [1.12, 1.36], "art3.jpg": [1.22, 1.22],
+                    "art4.jpg": [1.55, 1.19], "art5.jpg": [0.8, 1.42], "art6.jpg": [1.7, 0.57] }[A.src];
+        w = box[0]; h = box[1];
+        var grp = new T.Group();
+        var wall, rot;
+        if (A.wall === "back"){
+          grp.position.set(A.side * 6.7, A.y, -D/2 + 0.2); rot = 0;
+        } else if (A.wall === "left"){
+          grp.position.set(-W/2 + 0.2, A.y, A.at * (D/2 - 3.1)); rot = Math.PI/2;
+        } else {
+          grp.position.set(W/2 - 0.2, A.y, A.at * (D/2 - 3.1)); rot = -Math.PI/2;
+        }
+        grp.rotation.y = rot;
+        var fr = new T.Mesh(new T.BoxGeometry(w + 0.12, h + 0.12, 0.06), artFrameMat);
+        fr.castShadow = true; grp.add(fr);
+        var mat = new T.Mesh(new T.PlaneGeometry(w + 0.06, h + 0.06), artMatMat);
+        mat.position.z = 0.033; grp.add(mat);
+        var face = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({color: 0x1a1a1f, toneMapped:false}));
+        face.position.z = 0.037; grp.add(face);
+        (function(faceMesh, src){
+          artLoader.load(src, function(tx){
+            srgb(tx);
+            faceMesh.material.map = tx;
+            faceMesh.material.color.setHex(0xffffff);
+            faceMesh.material.needsUpdate = true;
+          });
+        })(face, A.src);
+        g.add(grp);
       }
     })();
 
-    /* marble busts on plinths, standing clear of the desks along the front of the room */
+    /* ---------- statues: rows down both side walls, two figures, one at the entrance ---------- */
     var marble = std(0xe9e7e0, 0.42, 0.06), marble2 = std(0xd9d6cd, 0.45, 0.06);
     var plinthMat = std(0x1b1c22, 0.72, 0.08), plinthCap = std(0x27282f, 0.6, 0.14);
     function bust(x, z, s, ry){
       var bg = new T.Group(); bg.position.set(x, 0, z); bg.rotation.y = ry || 0; bg.scale.setScalar(s || 1);
-      var pl = new T.Mesh(new T.BoxGeometry(0.6, 1.02, 0.6), plinthMat);
-      pl.position.y = 0.51; pl.castShadow = true; pl.receiveShadow = true; bg.add(pl);
-      var cap = new T.Mesh(new T.BoxGeometry(0.7, 0.06, 0.7), plinthCap);
-      cap.position.y = 1.05; cap.castShadow = true; bg.add(cap);
+      var pl = new T.Mesh(new T.BoxGeometry(0.58, 1.0, 0.58), plinthMat);
+      pl.position.y = 0.5; pl.castShadow = true; pl.receiveShadow = true; bg.add(pl);
+      var cap = new T.Mesh(new T.BoxGeometry(0.68, 0.06, 0.68), plinthCap);
+      cap.position.y = 1.03; cap.castShadow = true; bg.add(cap);
       var sh = new T.Mesh(new T.SphereGeometry(0.26, 16, 12), marble);
-      sh.scale.set(1, 0.42, 0.62); sh.position.y = 1.2; sh.castShadow = true; bg.add(sh);
+      sh.scale.set(1, 0.42, 0.62); sh.position.y = 1.18; sh.castShadow = true; bg.add(sh);
       var chest = new T.Mesh(new T.CylinderGeometry(0.17, 0.24, 0.34, 16), marble);
-      chest.position.y = 1.32; chest.castShadow = true; bg.add(chest);
+      chest.position.y = 1.3; chest.castShadow = true; bg.add(chest);
       var neck = new T.Mesh(new T.CylinderGeometry(0.065, 0.085, 0.16, 12), marble);
-      neck.position.y = 1.53; bg.add(neck);
+      neck.position.y = 1.51; bg.add(neck);
       var head = new T.Mesh(new T.SphereGeometry(0.145, 18, 14), marble);
-      head.scale.set(1, 1.16, 0.96); head.position.y = 1.7; head.castShadow = true; bg.add(head);
+      head.scale.set(1, 1.16, 0.96); head.position.y = 1.68; head.castShadow = true; bg.add(head);
       var hair = new T.Mesh(new T.SphereGeometry(0.15, 16, 12), marble2);
-      hair.scale.set(1.03, 0.82, 1.03); hair.position.set(0, 1.75, -0.02); bg.add(hair);
+      hair.scale.set(1.03, 0.82, 1.03); hair.position.set(0, 1.73, -0.02); bg.add(hair);
       var nose = new T.Mesh(new T.ConeGeometry(0.028, 0.07, 8), marble);
-      nose.rotation.x = Math.PI/2; nose.position.set(0, 1.69, 0.135); bg.add(nose);
+      nose.rotation.x = Math.PI/2; nose.position.set(0, 1.67, 0.135); bg.add(nose);
       g.add(bg); return bg;
     }
-    bust(-W/2 + 2.6, D/2 - 1.5, 1.0, 0.5);
-    bust(W/2 - 2.6, D/2 - 1.5, 1.0, -0.5);
-    bust(-W/2 + 4.4, -D/2 + 1.6, 0.95, 1.4);
-    /* one standing figure on a low plinth, centre front, so the room has a focal point */
-    (function(){
-      var fg = new T.Group(); fg.position.set(W/2 - 4.6, 0, D/2 - 2.2); fg.rotation.y = -0.7; g.add(fg);
-      var base = new T.Mesh(new T.BoxGeometry(0.66, 0.22, 0.66), plinthCap);
-      base.position.y = 0.11; base.castShadow = true; base.receiveShadow = true; fg.add(base);
+    function figure(x, z, s, ry){
+      var fg = new T.Group(); fg.position.set(x, 0, z); fg.rotation.y = ry || 0; fg.scale.setScalar(s || 1); g.add(fg);
+      var base = new T.Mesh(new T.BoxGeometry(0.72, 0.24, 0.72), plinthCap);
+      base.position.y = 0.12; base.castShadow = true; base.receiveShadow = true; fg.add(base);
       var legs = new T.Mesh(new T.CylinderGeometry(0.1, 0.15, 0.72, 14), marble);
-      legs.position.y = 0.58; legs.castShadow = true; fg.add(legs);
+      legs.position.y = 0.6; legs.castShadow = true; fg.add(legs);
       var torso = new T.Mesh(new T.CylinderGeometry(0.15, 0.12, 0.52, 14), marble);
-      torso.position.y = 1.18; torso.castShadow = true; fg.add(torso);
-      var arms = new T.Mesh(new T.BoxGeometry(0.42, 0.08, 0.1), marble);
-      arms.position.y = 1.32; fg.add(arms);
+      torso.position.y = 1.2; torso.castShadow = true; fg.add(torso);
+      var arms = new T.Mesh(new T.BoxGeometry(0.44, 0.08, 0.1), marble);
+      arms.position.y = 1.34; arms.castShadow = true; fg.add(arms);
       var hd = new T.Mesh(new T.SphereGeometry(0.11, 16, 12), marble);
-      hd.position.y = 1.56; hd.castShadow = true; fg.add(hd);
-    })();
-
+      hd.position.y = 1.58; hd.castShadow = true; fg.add(hd);
+      return fg;
+    }
+    /* rows down both side walls, standing off the desks and under the frames' line of sight */
+    var rowZ = Math.min(D/2 - 2.0, 5.0);
+    [-1, 1].forEach(function(sgn){
+      for (var bi = 0; bi < 3; bi++){
+        var zz = -rowZ + bi * rowZ;
+        bust(sgn * (W/2 - 0.95), zz, 0.95 + (bi === 1 ? 0.06 : 0), sgn > 0 ? -Math.PI/2 : Math.PI/2);
+      }
+    });
+    /* two standing figures as focal points, and one greeting you at the entrance */
+    figure(-(W/2 - 1.7), D/2 - 1.5, 1.0, 0.6);
+    figure(W/2 - 1.7, D/2 - 1.5, 1.0, -0.6);
+    bust(-2.4, D/2 - 0.8, 0.9, Math.PI);
     /* each wall group is merged on its own and kept out of the room-wide merge, so hiding a
        wall takes its shelves, window and pictures with it */
     var skipDeco = function(o){ return o.material.transparent === true || o.material.isMeshBasicMaterial; };
