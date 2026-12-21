@@ -378,15 +378,22 @@
 
   /* ---------- desk ---------- */
   var TOPCOLS = [0xd6d0c2, 0xc6bfae, 0x7d5f42, 0x5f6a74, 0x8a9079, 0xa86c50, 0x446063, 0x33353d, 0xc6b696, 0x615ced];
+  /* every desk top wears its model's brand colour. two of them (#111111 Grok, #3A3A3A Kimi)
+     disappear into the dark floor, so those two are lifted just enough to stay readable
+     while keeping the same hue: Grok reads as black, Kimi as charcoal. */
+  var DESKCOLS = {
+    grok:0x333333, perplexity:0x20808d, chatgpt:0x10a37f, qwen:0x615ced, kling:0x00d9ff,
+    gemini:0x4285f4, claude:0xd97757, copilot:0x0078d4, deepseek:0x4d6bfe, kimi:0x4a4a4a
+  };
   var CHAIRCOL = [0x2b2f38, 0x3a2a2a, 0x2a3a34, 0x3a3428, 0x2c2a3a, 0x33363c, 0x402f2f, 0x2a3438, 0x38322c, 0x2e3038];
 
   /* screen textures: mipmapped and anisotropic so the small canvas stops shimmering at shallow angles.
      Mipmaps on a non-power-of-two canvas need WebGL2, so WebGL1 falls back to plain linear. */
   var TEX_ANISO = 1, TEX_MIP = false;
 
-  function makeDesk(i){
+  function makeDesk(i, agent){
     var v = i % 5;
-    var topCol = TOPCOLS[i % TOPCOLS.length];
+    var topCol = (agent && DESKCOLS[agent.id] != null) ? DESKCOLS[agent.id] : TOPCOLS[i % TOPCOLS.length];
     var g = new T.Group();
     var topMat = std(topCol, 0.55, 0.04);
     var metal = std(0x3c4048, 0.35, 0.85);
@@ -899,7 +906,7 @@
     var glowT = glowTex(), coneGrad = null;
     for (var i = 0; i < Math.min(agents.length, SLOTS.length); i++){
       var a = agents[i], slot = SLOTS[i];
-      var d = makeDesk(i);
+      var d = makeDesk(i, a);
       d.group.position.set(slot[0], 0, slot[1]);
       d.group.rotation.y = slot[2];
       d.group.userData.agentId = a.id;
