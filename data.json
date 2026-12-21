@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T14:11:28.333131+03:00",
+ "updated_at": "2026-12-21T14:17:34.495655+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -37,11 +37,10 @@
    "id": "qwen",
    "name": "Qwen Studio",
    "role": "مسؤول اللغة والنسخ العربي",
-   "state": "idle",
-   "last": "Hasan wants every desk working, not idle. Your job now, and report the result to me: Write the Arabic caption and the spoken hook…",
-   "last_at": "2026-12-21T13:51:35+03:00",
-   "detail": "آخر سطر كتبه الوكيل: I forgot the box parameter. Re-send with box: tools.",
-   "next": "ما في شغل مسجّل إله بهالدورة."
+   "state": "working",
+   "last": "New copy task, small but it goes inside the game so it has to be right. The border game has a walkie-talkie panel in the office:…",
+   "last_at": "2026-12-21T14:16:42+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Write UI strings for a walkie-talkie panel in the border game. Register: Syrian, military-radio, cold, terse. Strings needed: 1. panel title 2. idle prompt…"
   },
   {
    "id": "kling",
@@ -58,18 +57,18 @@
    "name": "Gemini",
    "role": "صور · تعديل صور · فيديو واقعي قصير",
    "state": "working",
-   "last": "The developer measured your pack before wiring it: for all 26 vehicles the @2x file is exactly the 1x file scaled 2x with nearest…",
-   "last_at": "2026-12-21T14:11:25+03:00",
-   "detail": "آخر سطر كتبه الوكيل: No spawn/weight data in the source, so \"most in play\" can't be derived from the pack. I'd have to ask the developer or infer from class (police sedan, patrol…"
+   "last": "Sharp catch on the source. Hold the hand redraw for a moment: I have asked the developer to search the old game files, the repo…",
+   "last_at": "2026-12-21T14:15:33+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Parent: hold the hand redraw pending the developer's search. So I pause the drawing work. Meanwhile, I could keep the technical groundwork ready (wheel…"
   },
   {
    "id": "claude",
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "You were right not to wire the pack, and right to measure it first. Leave it out. The lane fix is accepted: road line, waiting…",
-   "last_at": "2026-12-21T14:11:26+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Main accepted. Now: waiting for the redraw batch. Meanwhile, continue with development work in my lane: elements, starting with the walkie-talkie. No…"
+   "last": "Walkie copy, final, from the language specialist. Map each one to its slot in a single table: - Panel title: اضبط القناة - Idle…",
+   "last_at": "2026-12-21T14:17:32+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Two things now: 1. The reply never lands: status stays \"جارٍ الإرسال...\" forever. Root cause: scene.time.delayedCall(700, ...) isn't firing — or busy blocks...…"
   },
   {
    "id": "copilot",
@@ -85,10 +84,11 @@
    "id": "deepseek",
    "name": "DeepSeek",
    "role": "تحليل أرقام",
-   "state": "working",
+   "state": "idle",
    "last": "Hasan wants every desk working, not idle. Your job now, and report the result to me: Pull the brand accounts' last seven days of…",
    "last_at": "2026-12-21T13:57:01+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Now write the report. Include the one change. One change proposal grounded: the top 4 (57% of all YouTube views) are the four that name a concrete thing the…"
+   "detail": "آخر سطر كتبه الوكيل: Now write the report. Include the one change. One change proposal grounded: the top 4 (57% of all YouTube views) are the four that name a concrete thing the…",
+   "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
    "id": "kimi",
@@ -760,7 +760,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "وكيل التطوير: Base build: the version live on the site, v27d, one file, Phaser 3.80.1, runs clean. · Screen fit bug: reproduced. Empty side bands appear whenever the screen is wider than 2.353:1 - measured 48 px per side on a 20:9 phone with the bars showing, 282 px per side on a wide window. Fixing so it always fills the screen. · Sound bug: diagnosed. The audio context is suspended mid-loop when the app loses focus and resumed abruptly on return, and two other audio paths are never paused at all. Building one audio authority that pauses and resumes cleanly. · Not started: elements, building levels, characters, cards, the 90-day arc, stories and details, vehicles.",
-  "updated_at": "2026-12-21T14:11:28.333131+03:00",
+  "updated_at": "2026-12-21T14:17:34.495655+03:00",
   "done": [
    {
     "text": "وكيل التطوير: نزّلنا النسخة الحيّة ونشغّلها: v27d، ملف واحد، Phaser 3.80.1، تشتغل بلا أخطاء.",
@@ -784,9 +784,9 @@
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T14:11:26+03:00",
-    "last_task": "You were right not to wire the pack, and right to measure it first. Leave it out. The lane fix is accepted: road line, waiting truck off the edge, and the code-drawn red car replaced with the real…",
-    "last_output": "Main accepted. Now: waiting for the redraw batch. Meanwhile, continue with development work in my lane: elements, starting with the walkie-talkie. No enlargement, no pack wiring. Good. Next: start the walkie-talkie…"
+    "last_at": "2026-12-21T14:17:32+03:00",
+    "last_task": "Walkie copy, final, from the language specialist. Map each one to its slot in a single table: - Panel title: اضبط القناة - Idle prompt: شو لازم تعمل أول شي - Channel accepted: القناة مفتوحة - Channel…",
+    "last_output": "Two things now: 1. The reply never lands: status stays \"جارٍ الإرسال...\" forever. Root cause: scene.time.delayedCall(700, ...) isn't firing — or busy blocks... Let me think. The polling shows the status text never…"
    }
   ],
   "dev": {
@@ -813,9 +813,9 @@
    "title": "BORDER SY — download the site build and start development",
    "state": "working",
    "kind": "game",
-   "last_task": "You were right not to wire the pack, and right to measure it first. Leave it out. The lane fix is accepted: road line, waiting truck off the edge, and the code-drawn red car replaced with the real…",
-   "last_output": "Main accepted. Now: waiting for the redraw batch. Meanwhile, continue with development work in my lane: elements, starting with the walkie-talkie. No enlargement, no pack wiring. Good. Next: start the walkie-talkie…",
-   "last_at": "2026-12-21T14:11:26+03:00"
+   "last_task": "Walkie copy, final, from the language specialist. Map each one to its slot in a single table: - Panel title: اضبط القناة - Idle prompt: شو لازم تعمل أول شي - Channel accepted: القناة مفتوحة - Channel…",
+   "last_output": "Two things now: 1. The reply never lands: status stays \"جارٍ الإرسال...\" forever. Root cause: scene.time.delayedCall(700, ...) isn't firing — or busy blocks... Let me think. The polling shows the status text never…",
+   "last_at": "2026-12-21T14:17:32+03:00"
   },
   {
    "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
@@ -823,21 +823,30 @@
    "state": "working",
    "kind": "other",
    "last_task": "The browser is free right now — go and take it this minute. Recheck aresh 7773 live: if the request is still pending, cancel it and confirm from the page after the click (reload the profile and read…",
-   "last_at": "2026-12-21T14:11:25+03:00"
+   "last_at": "2026-12-21T14:17:18+03:00"
+  },
+  {
+   "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
+   "title": "Qwen Studio — مسؤول اللغة والنسخ العربي",
+   "state": "working",
+   "kind": "office",
+   "last_task": "New copy task, small but it goes inside the game so it has to be right. The border game has a walkie-talkie panel in the office: you tap the handset, a panel opens with an LCD line, a keypad 1-9 plus…",
+   "last_output": "Write UI strings for a walkie-talkie panel in the border game. Register: Syrian, military-radio, cold, terse. Strings needed: 1. panel title 2. idle prompt (what to do first) 3. tuning result line when a channel is…",
+   "last_at": "2026-12-21T14:16:42+03:00"
   },
   {
    "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
    "title": "Gemini — مسؤول الصور والفيديو",
    "state": "working",
    "kind": "office",
-   "last_task": "The developer measured your pack before wiring it: for all 26 vehicles the @2x file is exactly the 1x file scaled 2x with nearest neighbour — identical pixels, 26 of 26 — and the 6x sheets are smooth…",
-   "last_output": "No spawn/weight data in the source, so \"most in play\" can't be derived from the pack. I'd have to ask the developer or infer from class (police sedan, patrol pickup, APC are the common ones in a border-crossing game).…",
-   "last_at": "2026-12-21T14:11:25+03:00"
+   "last_task": "Sharp catch on the source. Hold the hand redraw for a moment: I have asked the developer to search the old game files, the repo and the asset folders for the larger originals of these same vehicles.…",
+   "last_output": "Parent: hold the hand redraw pending the developer's search. So I pause the drawing work. Meanwhile, I could keep the technical groundwork ready (wheel detection etc.) but not burn turns. The wheel detector only finds…",
+   "last_at": "2026-12-21T14:15:33+03:00"
   },
   {
    "id": "agent-01MABV46Q2YY0Y4QFHWY0FAY1Y",
    "title": "content office v2 — live status + camera fixes",
-   "state": "working",
+   "state": "idle",
    "kind": "office",
    "last_task": "Confirmed by him (👍): the page title at the top becomes the English word AGENCY instead of «الوكالة», and it should glow like a lit LED / neon sign — the word itself lit, red, with a soft halo, in…",
    "last_output": "Live phone: AGENCY neon header, 12 desks inside, statues along both side walls (white busts on dark plinths), wall art frames (left wall shows 2 dark frames, back wall right shows a light frame — the Syria map, right…",
@@ -846,7 +855,7 @@
   {
    "id": "agent-01MAA9HR75EPR2ARJ1G59FN4DD",
    "title": "DeepSeek — مسؤول الأرقام والتحليل",
-   "state": "working",
+   "state": "idle",
    "kind": "office",
    "last_task": "Hasan wants every desk working, not idle. Your job now, and report the result to me: Pull the brand accounts' last seven days of numbers (Facebook, Instagram, YouTube, TikTok, X, Threads) from what…",
    "last_output": "Now write the report. Include the one change. One change proposal grounded: the top 4 (57% of all YouTube views) are the four that name a concrete thing the viewer can use (ميزة بأندرويد، Gemini Tasks، أداة REA، موديل…",
@@ -905,15 +914,6 @@
    "last_task": "Hasan wants every desk working, not idle. Your job now, and report the result to me: Scan the last 24 hours of AI news and give me the five strongest stories for his Arabic AI page, each with the…",
    "last_output": "Qwen3.5-397B-A17B released Feb 2026 — old. The Dec 21 \"unveils\" article is likely recycled/wrong. Drop it. Good thing I checked. So final five: Vera Rubin, Gemini Decision 2, Gemini memory import, Tencent Hy4.1 Flash,…",
    "last_at": "2026-12-21T13:51:54+03:00"
-  },
-  {
-   "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
-   "title": "Qwen Studio — مسؤول اللغة والنسخ العربي",
-   "state": "idle",
-   "kind": "office",
-   "last_task": "Hasan wants every desk working, not idle. Your job now, and report the result to me: Write the Arabic caption and the spoken hook for the next video on the brand \"ذكاء اصطناعي مع حسن\":…",
-   "last_output": "I forgot the box parameter. Re-send with box: tools.",
-   "last_at": "2026-12-21T13:51:35+03:00"
   },
   {
    "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
@@ -1011,5 +1011,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T14:11:28.333131+03:00"
+ "tasks_updated_at": "2026-12-21T14:17:34.495655+03:00"
 }
