@@ -1,781 +1,781 @@
 {
- "updated_at": "2026-12-21T05:30:00+03:00",
- "updated_by": "Claude — مدير الفريق",
- "note": "كل حقل ما إله مصدر حقيقي مكتوب فيه null وبينعرض «غير معروف». «غير متوفر» بتنكتب بس لما نكون متأكدين إنه الملف أو الرقم مش موجود فعلاً.",
- "agents": [
-  {
-   "id": "grok",
-   "name": "Grok",
-   "role": "رصد ترندات X",
-   "state": "idle",
-   "last_at": null,
-   "next": "بيرصد ترندات X وقت يطلب الفريق دفعة أفكار.",
-   "note": "جاهز — ما في مهمة مسندة إله بهالدورة",
-   "icon": ""
-  },
-  {
-   "id": "perplexity",
-   "name": "Perplexity",
-   "role": "بحث وتحقق من المعلومة",
-   "state": "idle",
-   "last_at": null,
-   "next": "أي خبر أو رقم جديد بيمرق عليه قبل النشر.",
-   "note": "جاهز — ما في مهمة مسندة إله بهالدورة",
-   "icon": ""
-  },
-  {
-   "id": "chatgpt",
-   "name": "ChatGPT",
-   "role": "كتابة عربي · هوكات · سكربتات · برومبتات 3D",
-   "state": "working",
-   "last": "راجع v01 وأعطى ملاحظاته: هوك أول ٣ ثواني، كابشن كلمة-كلمة، سؤال بالنهاية",
-   "last_at": "2026-12-20T20:39:00+03:00",
-   "detail": "v01 نزل بعد ملاحظاته وانعتمد. ملاحظاته على v02 وv03 وv06 لسا بانتظار إعادة التصدير.",
-   "next": "يستلم النسخ المصدّرة من جديد ويقيّمها.",
-   "icon": ""
-  },
-  {
-   "id": "qwen",
-   "name": "Qwen Studio",
-   "role": "مسؤول اللغة والنسخ العربي",
-   "state": "idle",
-   "last": null,
-   "last_at": null,
-   "detail": "عضو جديد بالفريق، مسؤول اللغة والنسخ العربي.",
-   "next": "بيراجع صياغة ونسخ كل سكربت وكابشن بالعربي قبل ما يوصل لحسون.",
-   "icon": ""
-  },
-  {
-   "id": "kling",
-   "name": "Kling",
-   "role": "أنيميشن وتحريك",
-   "state": "idle",
-   "last_at": null,
-   "next": "بيستلم التحريك وقت يطلب الفريق مشهد متحرك.",
-   "note": "جاهز — ما في مهمة مسندة إله بهالدورة",
-   "icon": ""
-  },
-  {
-   "id": "gemini",
-   "name": "Gemini",
-   "role": "صور · تعديل صور · فيديو واقعي قصير",
-   "state": "working",
-   "last": "ملاحظات على صور ونسخ v02 وv03 وv06 قبل إعادة التصدير",
-   "last_at": "2026-12-20T20:54:00+03:00",
-   "detail": "صور الفيديوهات وتعديلاتها عليه، وملاحظاته بتنزل على النسخ قبل التصدير.",
-   "next": "صور النسخ الجديدة بعد إعادة التصدير.",
-   "icon": ""
-  },
-  {
-   "id": "claude",
-   "name": "Claude",
-   "role": "مدير الفريق · برمجة · مراجعة نهائية",
-   "state": "working",
-   "last": "استلم التوزيع الجديد وبلّش يوزّع الشغل على الفريق",
-   "last_at": "2026-12-20T20:56:00+03:00",
-   "detail": "الفريق صار عشر نماذج، وكل واحد مسؤول عن دوره. البرمجة والمراجعة النهائية على Claude.",
-   "next": "مراجعة v02 وv03 وv06 بعد إعادة التصدير قبل ما توصل لحسون.",
-   "icon": ""
-  },
-  {
-   "id": "copilot",
-   "name": "Copilot",
-   "role": "مستندات وعروض — Word · Excel · PowerPoint",
-   "state": "idle",
-   "last_at": null,
-   "note": "جاهز — ما في مهمة مسندة إله بهالدورة",
-   "next": "بيحوّل سكربتات الفريق لعروض، وأرقام المنصات لجداول، والتقارير لمستندات منظّمة.",
-   "icon": ""
-  },
-  {
-   "id": "deepseek",
-   "name": "DeepSeek",
-   "role": "تحليل أرقام",
-   "state": "idle",
-   "last_at": null,
-   "next": "بيحلّل أرقام المنصات وقت تجي.",
-   "note": "جاهز — ما في مهمة مسندة إله بهالدورة",
-   "icon": ""
-  },
-  {
-   "id": "kimi",
-   "name": "Kimi",
-   "role": "مستندات طويلة وتلخيص",
-   "state": "idle",
-   "last_at": null,
-   "next": "بيلخّص أي مستند طويل بينزل على الفريق.",
-   "note": "جاهز — ما في مهمة مسندة إله بهالدورة",
-   "icon": ""
-  }
- ],
- "videos": [
-  {
-   "id": "v01",
-   "title": "Anthropic تمنع نموذجها من مساعدة أبحاث pretraining",
-   "series": "دفعة ٢٠ كانون",
-   "episode": null,
-   "status": "scheduled",
-   "versions": {
-    "9:16": {
-     "state": "ready",
-     "file": "v01_recut_916-d76b30c0.mp4",
-     "size": "13.2 MB"
+  "updated_at": "2026-12-21T05:55:00+03:00",
+  "updated_by": "Claude — مدير الفريق",
+  "note": "كل حقل ما إله مصدر حقيقي مكتوب فيه null وبينعرض «غير معروف». «غير متوفر» بتنكتب بس لما نكون متأكدين إنه الملف أو الرقم مش موجود فعلاً.",
+  "agents": [
+    {
+      "id": "grok",
+      "name": "Grok",
+      "role": "رصد ترندات X",
+      "state": "idle",
+      "last_at": null,
+      "next": "بيرصد ترندات X وقت يطلب الفريق دفعة أفكار.",
+      "note": "جاهز — ما في مهمة مسندة إله بهالدورة",
+      "icon": ""
     },
-    "4:5": {
-     "state": "ready",
-     "file": "v01_recut_45-24549166.mp4",
-     "size": "10.2 MB"
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "role": "بحث وتحقق من المعلومة",
+      "state": "idle",
+      "last_at": null,
+      "next": "أي خبر أو رقم جديد بيمرق عليه قبل النشر.",
+      "note": "جاهز — ما في مهمة مسندة إله بهالدورة",
+      "icon": ""
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "role": "كتابة عربي · هوكات · سكربتات · برومبتات 3D",
+      "state": "working",
+      "last": "راجع v01 وأعطى ملاحظاته: هوك أول ٣ ثواني، كابشن كلمة-كلمة، سؤال بالنهاية",
+      "last_at": "2026-12-20T20:39:00+03:00",
+      "detail": "v01 نزل بعد ملاحظاته وانعتمد. ملاحظاته على v02 وv03 وv06 لسا بانتظار إعادة التصدير.",
+      "next": "يستلم النسخ المصدّرة من جديد ويقيّمها.",
+      "icon": ""
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen Studio",
+      "role": "مسؤول اللغة والنسخ العربي",
+      "state": "working",
+      "last": "وقّعت على نص v11 النهائي",
+      "last_at": "2026-12-21T05:55:00+03:00",
+      "detail": "عضو بالفريق، مسؤول اللغة والنسخ العربي. وقّعت على نص v11 النهائي. وقت آخر نشاط تقديري (مسجّل عند التحديث، مو من سجل التوقيع).",
+      "next": "بيراجع صياغة ونسخ كل سكربت وكابشن بالعربي قبل ما يوصل لحسون.",
+      "icon": ""
+    },
+    {
+      "id": "kling",
+      "name": "Kling",
+      "role": "أنيميشن وتحريك",
+      "state": "idle",
+      "last_at": null,
+      "next": "بيستلم التحريك وقت يطلب الفريق مشهد متحرك.",
+      "note": "جاهز — ما في مهمة مسندة إله بهالدورة",
+      "icon": ""
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "role": "صور · تعديل صور · فيديو واقعي قصير",
+      "state": "working",
+      "last": "ملاحظات على صور ونسخ v02 وv03 وv06 قبل إعادة التصدير",
+      "last_at": "2026-12-20T20:54:00+03:00",
+      "detail": "صور الفيديوهات وتعديلاتها عليه، وملاحظاته بتنزل على النسخ قبل التصدير.",
+      "next": "صور النسخ الجديدة بعد إعادة التصدير.",
+      "icon": ""
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "role": "مدير الفريق · برمجة · مراجعة نهائية",
+      "state": "working",
+      "last": "استلم التوزيع الجديد وبلّش يوزّع الشغل على الفريق",
+      "last_at": "2026-12-20T20:56:00+03:00",
+      "detail": "الفريق صار عشر نماذج، وكل واحد مسؤول عن دوره. البرمجة والمراجعة النهائية على Claude.",
+      "next": "مراجعة v02 وv03 وv06 بعد إعادة التصدير قبل ما توصل لحسون.",
+      "icon": ""
+    },
+    {
+      "id": "copilot",
+      "name": "Copilot",
+      "role": "مستندات وعروض — Word · Excel · PowerPoint",
+      "state": "idle",
+      "last_at": null,
+      "note": "جاهز — ما في مهمة مسندة إله بهالدورة",
+      "next": "بيحوّل سكربتات الفريق لعروض، وأرقام المنصات لجداول، والتقارير لمستندات منظّمة.",
+      "icon": ""
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "role": "تحليل أرقام",
+      "state": "idle",
+      "last_at": null,
+      "next": "بيحلّل أرقام المنصات وقت تجي.",
+      "note": "جاهز — ما في مهمة مسندة إله بهالدورة",
+      "icon": ""
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "role": "مستندات طويلة وتلخيص",
+      "state": "idle",
+      "last_at": null,
+      "next": "بيلخّص أي مستند طويل بينزل على الفريق.",
+      "note": "جاهز — ما في مهمة مسندة إله بهالدورة",
+      "icon": ""
     }
-   },
-   "platforms": [
-    {
-     "id": "facebook",
-     "state": "scheduled",
-     "at": "2026-12-21T08:00:00+03:00",
-     "label": "فيسبوك · بيد حسون"
-    },
-    {
-     "id": "instagram",
-     "state": "scheduled",
-     "at": "2026-12-21T08:30:00+03:00",
-     "label": "إنستغرام · بيد حسون"
-    },
-    {
-     "id": "tiktok",
-     "state": "scheduled",
-     "at": "2026-12-21T20:00:00+03:00"
-    },
-    {
-     "id": "threads",
-     "state": "scheduled",
-     "at": "2026-12-21T20:30:00+03:00"
-    },
-    {
-     "id": "x",
-     "state": "scheduled",
-     "at": "2026-12-21T21:00:00+03:00"
-    },
-    {
-     "id": "youtube",
-     "state": "scheduled",
-     "at": "2026-12-21T21:15:00+03:00"
-    }
-   ],
-   "updated_at": "2026-12-20T21:58:00+03:00",
-   "note": "معتمد من حسون 👍. نازل بكرة عالبلوك المسائي: تيك توك 20:00، ثريدز 20:30، إكس 21:00، يوتيوب 21:15. نسخة 4:5 وكابشن فيسبوك وإنستغرام بينزلوا بيد حسون الصبح بين 8 و9.",
-   "source": "حسون عبر المساعد"
-  },
-  {
-   "id": "v02",
-   "title": "تعليقات GitHub المزيفة اللي بتنشر برمجيات خبيثة",
-   "series": "دفعة ٢٠ كانون",
-   "episode": null,
-   "status": "render",
-   "versions": {
-    "9:16": null,
-    "4:5": null
-   },
-   "platforms": [],
-   "updated_at": "2026-12-20T20:54:00+03:00",
-   "note": "بانتظار إعادة التصدير بعد ملاحظات ChatGPT وGemini.",
-   "source": "حسون عبر المساعد"
-  },
-  {
-   "id": "v03",
-   "title": "فيديو 03",
-   "series": "دفعة ٢٠ كانون",
-   "episode": null,
-   "status": "render",
-   "versions": {
-    "9:16": null,
-    "4:5": null
-   },
-   "platforms": [],
-   "updated_at": "2026-12-20T20:54:00+03:00",
-   "note": "بانتظار إعادة التصدير بعد ملاحظات ChatGPT وGemini.",
-   "source": "حسون عبر المساعد"
-  },
-  {
-   "id": "v04",
-   "title": "فيديو 04",
-   "series": "دفعة ٢٠ كانون",
-   "episode": null,
-   "status": "published",
-   "versions": {
-    "9:16": null,
-    "4:5": null
-   },
-   "platforms": [
-    {
-     "id": "youtube",
-     "state": "published",
-     "at": null
-    },
-    {
-     "id": "tiktok",
-     "state": "published",
-     "at": null
-    }
-   ],
-   "updated_at": "2026-12-20T19:00:00+03:00",
-   "note": "منشور على يوتيوب وتيك توك بعد 👍 حسون. المواعيد الدقيقة غير متوفرة.",
-   "source": "حسون عبر المساعد"
-  },
-  {
-   "id": "v05",
-   "title": "فيديو 05",
-   "series": "دفعة ٢٠ كانون",
-   "episode": null,
-   "status": "canceled",
-   "versions": {
-    "9:16": null,
-    "4:5": null
-   },
-   "platforms": [],
-   "updated_at": "2026-12-20T20:54:00+03:00",
-   "note": "ملغى — موضوعه صفقة شركات وحسابات قانونية، مش عن الذكاء الاصطناعي. حسون شاله من اللائحة.",
-   "source": "حسون عبر المساعد"
-  },
-  {
-   "id": "v06",
-   "title": "فيديو 06",
-   "series": "دفعة ٢٠ كانون",
-   "episode": null,
-   "status": "render",
-   "versions": {
-    "9:16": null,
-    "4:5": null
-   },
-   "platforms": [],
-   "updated_at": "2026-12-20T21:03:00+03:00",
-   "note": "بانتظار إعادة التصدير بعد ملاحظات ChatGPT وGemini. الصوت الجديد للسطر الأول والأخير مسجّل.",
-   "source": "حسون عبر المساعد"
-  },
-  {
-   "id": "v07",
-   "title": "فيديو 07",
-   "series": "دفعة ٢٠ كانون",
-   "episode": null,
-   "status": "queued",
-   "versions": {
-    "9:16": null,
-    "4:5": null
-   },
-   "platforms": [],
-   "updated_at": "2026-12-20T21:10:00+03:00",
-   "note": "بالطابور — بانتظار دوره بإعادة التصدير على نفس القالب.",
-   "source": "حسون عبر المساعد"
-  },
-  {
-   "id": "v08",
-   "title": "فيديو 08",
-   "series": "دفعة ٢٠ كانون",
-   "episode": null,
-   "status": "queued",
-   "versions": {
-    "9:16": null,
-    "4:5": null
-   },
-   "platforms": [],
-   "updated_at": "2026-12-20T21:10:00+03:00",
-   "note": "بالطابور — بانتظار دوره بإعادة التصدير على نفس القالب.",
-   "source": "حسون عبر المساعد"
-  },
-  {
-   "id": "v09",
-   "title": "فيديو 09",
-   "series": "دفعة ٢٠ كانون",
-   "episode": null,
-   "status": "queued",
-   "versions": {
-    "9:16": null,
-    "4:5": null
-   },
-   "platforms": [],
-   "updated_at": "2026-12-20T21:10:00+03:00",
-   "note": "بالطابور — بانتظار دوره بإعادة التصدير على نفس القالب.",
-   "source": "حسون عبر المساعد"
-  },
-  {
-   "id": "v10",
-   "title": "فيديو 10",
-   "series": "دفعة ٢٠ كانون",
-   "episode": null,
-   "status": "queued",
-   "versions": {
-    "9:16": null,
-    "4:5": null
-   },
-   "platforms": [],
-   "updated_at": "2026-12-20T21:10:00+03:00",
-   "note": "بالطابور — بانتظار دوره بإعادة التصدير على نفس القالب.",
-   "source": "حسون عبر المساعد"
-  },
-  {
-   "id": "debunk-ai-1",
-   "title": "تكذيب الذكاء الاصطناعي — الحلقة 1",
-   "series": "تكذيب الذكاء الاصطناعي",
-   "episode": "الحلقة 1 · 3:37 · 14 خبر",
-   "status": "qa",
-   "versions": {
-    "9:16": null,
-    "4:5": null
-   },
-   "platforms": [
-    {
-     "id": "facebook",
-     "state": "paused",
-     "at": null
-    },
-    {
-     "id": "youtube",
-     "state": "paused",
-     "at": null
-    },
-    {
-     "id": "x",
-     "state": "paused",
-     "at": null
-    },
-    {
-     "id": "threads",
-     "state": "paused",
-     "at": null
-    },
-    {
-     "id": "tiktok",
-     "state": "paused",
-     "at": null
-    }
-   ],
-   "updated_at": "2026-12-19T08:07:00+03:00",
-   "note": "نسختين 9:16 و4:5 جاهزين، الروابط لسا ما وصلت. مسلّم لحسون للمراجعة، مش موافقة نشر.",
-   "source": "وكيل الإنتاج"
-  },
-  {
-   "id": "old-series-redesign",
-   "title": "إعادة تصميم السلسلة القديمة",
-   "series": "السلسلة القديمة",
-   "episode": "الوحدات ٢–١٠",
-   "status": "script",
-   "versions": {},
-   "platforms": [],
-   "updated_at": "2026-12-19T03:47:41+03:00",
-   "note": "٩ سكربتات جاهزة بالبنية المقفولة: هوك ٥ ثواني، ادعاء ٥، شو صار ٩، الرقم ١٠، الحكم ٥، المتابعة ٣–٤. المدد بتنضبط على الصوت بعد التسجيل. الوحدة ١ (Astra) بالجرد بس بلا سكربت.",
-   "source": "تقرير وكيل إعادة التصميم"
-  },
-  {
-   "id": "astra-lesson",
-   "title": "درس GPT-6.3 Astra",
-   "series": "دروس عملية",
-   "episode": "Astra يفحص فيديوك ويعطيك ١٠ إصلاحات",
-   "status": "script",
-   "versions": {},
-   "platforms": [],
-   "updated_at": null,
-   "note": "الفكرة اللي اختارها حسون. قيد الإعداد، وما في نسخة صوت أو رندر بعد.",
-   "source": null
-  },
-  {
-   "id": "ep1",
-   "title": "الحلقة 1 · الورقة والقلم",
-   "series": "حقيقي ولا كذبة؟",
-   "episode": "الحلقة 1 من 4 · v32",
-   "status": "scheduled",
-   "versions": {
-    "9:16": "https://drive.google.com/file/d/1mXyu7QYmv3nOFnxJR4HlpGKYiCtTkJLP/view",
-    "4:5": "https://drive.google.com/file/d/1Y0azoO4jVfEoXCNs8f33meC_EOYNDuq7/view"
-   },
-   "platforms": [
-    {
-     "id": "facebook",
-     "state": "scheduled",
-     "at": "2026-12-24T08:00:00+03:00"
-    },
-    {
-     "id": "youtube",
-     "state": "scheduled",
-     "at": "2026-12-24T11:00:00+03:00"
-    },
-    {
-     "id": "x",
-     "state": "scheduled",
-     "at": "2026-12-24T12:00:00+03:00"
-    },
-    {
-     "id": "threads",
-     "state": "scheduled",
-     "at": "2026-12-24T13:30:00+03:00"
-    },
-    {
-     "id": "tiktok",
-     "state": "scheduled",
-     "at": "2026-12-24T20:00:00+03:00"
-    }
-   ],
-   "updated_at": "2026-12-19T04:11:00+03:00",
-   "note": "الجدول مقفول بكلمة حسون: خميس، نفس الساعات على كل منصة. حسون لسا ما حكم على الحلقة لحالها.",
-   "source": "جدول النشر + وكيل الإنتاج"
-  },
-  {
-   "id": "ep2",
-   "title": "الحلقة 2 · كروت اللاعب",
-   "series": "حقيقي ولا كذبة؟",
-   "episode": "الحلقة 2 من 4 · v33",
-   "status": "scheduled",
-   "versions": {
-    "9:16": "https://drive.google.com/file/d/1IyfNbSBVyEVAB_FyfyRkTdltmg5_m3Ft/view",
-    "4:5": "https://drive.google.com/file/d/16Av7oHa1HBuoiAuTOmWRHzIg7ln1Oeo3/view"
-   },
-   "platforms": [
-    {
-     "id": "facebook",
-     "state": "scheduled",
-     "at": "2026-12-31T08:00:00+03:00"
-    },
-    {
-     "id": "youtube",
-     "state": "scheduled",
-     "at": "2026-12-31T11:00:00+03:00"
-    },
-    {
-     "id": "x",
-     "state": "scheduled",
-     "at": "2026-12-31T12:00:00+03:00"
-    },
-    {
-     "id": "threads",
-     "state": "scheduled",
-     "at": "2026-12-31T13:30:00+03:00"
-    },
-    {
-     "id": "tiktok",
-     "state": "scheduled",
-     "at": "2026-12-31T20:00:00+03:00"
-    }
-   ],
-   "updated_at": "2026-12-19T04:11:00+03:00",
-   "note": "الجدول مقفول بكلمة حسون: خميس، نفس الساعات على كل منصة. حسون لسا ما حكم على الحلقة لحالها.",
-   "source": "جدول النشر + وكيل الإنتاج"
-  },
-  {
-   "id": "ep3",
-   "title": "الحلقة 3 · الخلايا الحية",
-   "series": "حقيقي ولا كذبة؟",
-   "episode": "الحلقة 3 من 4 · v30",
-   "status": "scheduled",
-   "versions": {
-    "9:16": "https://drive.google.com/file/d/1ssuelX2jCtbevHkeTpu2AKdMtaE_C-vd/view",
-    "4:5": "https://drive.google.com/file/d/1A0Q4WnGb46lhhLL5tD7tWF9ifFudroWg/view"
-   },
-   "platforms": [
-    {
-     "id": "facebook",
-     "state": "scheduled",
-     "at": "2027-01-07T08:00:00+03:00"
-    },
-    {
-     "id": "youtube",
-     "state": "scheduled",
-     "at": "2027-01-07T11:00:00+03:00"
-    },
-    {
-     "id": "x",
-     "state": "scheduled",
-     "at": "2027-01-07T12:00:00+03:00"
-    },
-    {
-     "id": "threads",
-     "state": "scheduled",
-     "at": "2027-01-07T13:30:00+03:00"
-    },
-    {
-     "id": "tiktok",
-     "state": "scheduled",
-     "at": "2027-01-07T20:00:00+03:00"
-    }
-   ],
-   "updated_at": "2026-12-19T04:11:00+03:00",
-   "note": "الجدول مقفول بكلمة حسون: خميس، نفس الساعات على كل منصة. حسون لسا ما حكم على الحلقة لحالها.",
-   "source": "جدول النشر + وكيل الإنتاج"
-  },
-  {
-   "id": "ep4",
-   "title": "الحلقة 4 · النرد تحت الكوب",
-   "series": "حقيقي ولا كذبة؟",
-   "episode": "الحلقة 4 من 4 · v13",
-   "status": "scheduled",
-   "versions": {
-    "9:16": "https://drive.google.com/file/d/1XxC4GEgbF3mqhI1ikgK9KlM60f-kMb7i/view",
-    "4:5": "https://drive.google.com/file/d/1K8fBsDeTWyQ3qwfw9JLjBE8WWooA7p0e/view"
-   },
-   "platforms": [
-    {
-     "id": "facebook",
-     "state": "scheduled",
-     "at": "2027-01-14T08:00:00+03:00"
-    },
-    {
-     "id": "youtube",
-     "state": "scheduled",
-     "at": "2027-01-14T11:00:00+03:00"
-    },
-    {
-     "id": "x",
-     "state": "scheduled",
-     "at": "2027-01-14T12:00:00+03:00"
-    },
-    {
-     "id": "threads",
-     "state": "scheduled",
-     "at": "2027-01-14T13:30:00+03:00"
-    },
-    {
-     "id": "tiktok",
-     "state": "scheduled",
-     "at": "2027-01-14T20:00:00+03:00"
-    }
-   ],
-   "updated_at": "2026-12-19T04:11:00+03:00",
-   "note": "الجدول مقفول بكلمة حسون: خميس، نفس الساعات على كل منصة. حسون لسا ما حكم على الحلقة لحالها.",
-   "source": "جدول النشر + وكيل الإنتاج"
-  },
-  {
-   "id": "queue-v39",
-   "title": "الطابور اليومي · v39",
-   "series": "الطابور اليومي",
-   "episode": "v39",
-   "status": "scheduled",
-   "versions": {},
-   "platforms": [
-    {
-     "id": "facebook",
-     "state": "scheduled",
-     "at": "2026-12-22T08:00:00+03:00"
-    },
-    {
-     "id": "youtube",
-     "state": "scheduled",
-     "at": "2026-12-22T11:00:00+03:00"
-    },
-    {
-     "id": "x",
-     "state": "scheduled",
-     "at": "2026-12-22T12:00:00+03:00"
-    },
-    {
-     "id": "threads",
-     "state": "scheduled",
-     "at": "2026-12-22T13:30:00+03:00"
-    },
-    {
-     "id": "tiktok",
-     "state": "scheduled",
-     "at": "2026-12-22T20:00:00+03:00"
-    }
-   ],
-   "updated_at": "2026-12-19T04:11:00+03:00",
-   "note": "من الطابور اليومي، على نفس ساعات المنصات. روابط النسخ ما وصلت بعد.",
-   "source": "وكيل الإنتاج"
-  },
-  {
-   "id": "queue-v38",
-   "title": "الطابور اليومي · v38",
-   "series": "الطابور اليومي",
-   "episode": "v38",
-   "status": "scheduled",
-   "versions": {},
-   "platforms": [
-    {
-     "id": "facebook",
-     "state": "scheduled",
-     "at": "2026-12-23T08:00:00+03:00"
-    },
-    {
-     "id": "youtube",
-     "state": "scheduled",
-     "at": "2026-12-23T11:00:00+03:00"
-    },
-    {
-     "id": "x",
-     "state": "scheduled",
-     "at": "2026-12-23T12:00:00+03:00"
-    },
-    {
-     "id": "threads",
-     "state": "scheduled",
-     "at": "2026-12-23T13:30:00+03:00"
-    },
-    {
-     "id": "tiktok",
-     "state": "scheduled",
-     "at": "2026-12-23T20:00:00+03:00"
-    }
-   ],
-   "updated_at": "2026-12-19T04:11:00+03:00",
-   "note": "من الطابور اليومي، على نفس ساعات المنصات. روابط النسخ ما وصلت بعد.",
-   "source": "وكيل الإنتاج"
-  },
-  {
-   "id": "remove-element-lesson",
-   "title": "درس إزالة عنصر من الصورة",
-   "series": "دروس عملية",
-   "episode": "Gemini / Nano Banana",
-   "status": "published",
-   "versions": {},
-   "platforms": [
-    {
-     "id": "facebook",
-     "state": "published",
-     "at": null
-    },
-    {
-     "id": "x",
-     "state": "published",
-     "at": null
-    },
-    {
-     "id": "tiktok",
-     "state": "published",
-     "at": null
-    },
-    {
-     "id": "threads",
-     "state": "published",
-     "at": null
-    },
-    {
-     "id": "youtube",
-     "state": "published",
-     "at": null
-    }
-   ],
-   "updated_at": "2026-12-16T06:26:00+03:00",
-   "note": "أول درس معتمد كقالب. حسون قيّمه 9.5/10 وطلب أفكار جديدة بنفس القالب. المواعيد الدقيقة لكل منصة غير متوفرة.",
-   "source": "سجل النشر"
-  },
-  {
-   "id": "gemini-tasks",
-   "title": "Gemini Tasks",
-   "series": "أخبار AI",
-   "episode": "تحديث Gemini Tasks",
-   "status": "published",
-   "versions": {},
-   "platforms": [
-    {
-     "id": "facebook",
-     "state": "published",
-     "at": null
-    },
-    {
-     "id": "youtube",
-     "state": "published",
-     "at": null
-    },
-    {
-     "id": "tiktok",
-     "state": "published",
-     "at": null
-    },
-    {
-     "id": "x",
-     "state": "published",
-     "at": null
-    }
-   ],
-   "updated_at": "2026-12-14T10:30:00+03:00",
-   "note": "نُشر ١٤ كانون الأول. روابط المنشورات غير متوفرة.",
-   "source": "سجل النشر"
-  },
-  {
-   "id": "nano-banana-3",
-   "title": "Nano Banana 3",
-   "series": "أخبار AI",
-   "episode": "إصدار Nano Banana 3",
-   "status": "published",
-   "versions": {},
-   "platforms": [
-    {
-     "id": "facebook",
-     "state": "published",
-     "at": null
-    },
-    {
-     "id": "tiktok",
-     "state": "published",
-     "at": null
-    },
-    {
-     "id": "x",
-     "state": "published",
-     "at": null
-    },
-    {
-     "id": "youtube",
-     "state": "published",
-     "at": "2026-12-14T20:00:00+03:00"
-    }
-   ],
-   "updated_at": "2026-12-13T20:00:00+03:00",
-   "note": "نُشر ١٣ كانون الأول على فيسبوك وتيك توك وX، ويوتيوب مجدول ١٤ كانون الأول الساعة 20:00.",
-   "source": "سجل النشر"
-  },
-  {
-   "id": "unsloth-redesign",
-   "title": "Unsloth Desktop · إعادة تصميم",
-   "series": "سلسلة الأدوات",
-   "episode": "حلقة Unsloth Desktop",
-   "status": "rejected",
-   "versions": {
-    "9:16": "https://drive.google.com/file/d/14VTQX3L-K6F0sIQVA94uTksZPQE1sCAb/view",
-    "4:5": "https://drive.google.com/file/d/1Y4DKQM6IL04PBHOWKVXEWPehpbl2iU7-/view"
-   },
-   "platforms": [],
-   "updated_at": "2026-12-19T03:55:45+03:00",
-   "note": "مرفوض من حسون ١٩ كانون الأول. الأسباب: الشخصية مقصوصة من فيديو مضغوط فطلع فيها أجزاء ضايعة وحدود موسخة، الصوت مرّر كامل وفيه موسيقى، وبطاقة المصدر غلط. المدة 38.8 ثانية، الصوت −13.4 LUFS.",
-   "source": "ملاحظات حسون الصوتية + تقرير وكيل الإنتاج"
-  },
-  {
-   "id": "archive-dec18",
-   "title": "دفعة 18 كانون الأول",
-   "series": "أرشيف",
-   "episode": "50 ملف · v23–v73 وfof01",
-   "status": "archived",
-   "versions": {},
-   "platforms": [],
-   "count": 50,
-   "updated_at": "2026-12-18T23:59:00+03:00",
-   "note": "50 ملف على الدريف. حالتها غير مؤكد لأن ما في سجل نشر يثبت أيها انمنشور. ما بتنعرض بالواجهة، بس بالمجموعة المطوية.",
-   "source": "وكيل الإنتاج"
-  }
- ],
- "publish": {
-  "paused": false
- },
- "game": {
-  "name": "BORDER SY 3D",
-  "role": "لعبة تفتيش الحدود السورية — نسخة ثلاثية الأبعاد",
-  "state": "working",
-  "stages_total": 5,
-  "stage_now": 2,
-  "stage_note": "المراحل الخمس شغالة · معاينة خاصة عند الفريق",
-  "note": "المراحل الخمس شغالة. المرحلة الثانية معاينة خاصة عند الفريق، وما في نسخة بتنزل لحسون قبل ما تنفحص كلاعب حقيقي.",
-  "updated_at": "2026-12-20T21:03:00+03:00",
-  "done": [
-   {
-    "text": "دمج أجزاء السيارة: ٢٤٥ قطعة صارت ١٧، ونداءات الرسم نزلت من ٣٠٨ لـ٩٨ مع الرجل عالنافذة",
-    "at": "2026-12-20T21:03:00+03:00"
-   },
-   {
-    "text": "صورة بطاقة الهوية صارت وجه حقيقي من المشهد، بدل صورة مرسومة",
-    "at": "2026-12-20T20:47:00+03:00"
-   }
   ],
-  "next": "قياس وقت دخول السيارة مش بس وصولها، والتأكد إنه ولا قطعة فقدت تكسچرها بالدمج."
- },
- "rules": [
-  "بلا هاشتاغات بالكابشنات.",
-  "كل فيديو بيمرق على مراجعة ChatGPT وClaude وGemini قبل ما يوصل لحسون.",
-  "مسؤول النشر بيحدد اليوم والتوقيت، وهو اللي بينزّل الفيديو على المنصات."
- ]
+  "videos": [
+    {
+      "id": "v01",
+      "title": "Anthropic تمنع نموذجها من مساعدة أبحاث pretraining",
+      "series": "دفعة ٢٠ كانون",
+      "episode": null,
+      "status": "scheduled",
+      "versions": {
+        "9:16": {
+          "state": "ready",
+          "file": "v01_recut_916-d76b30c0.mp4",
+          "size": "13.2 MB"
+        },
+        "4:5": {
+          "state": "ready",
+          "file": "v01_recut_45-24549166.mp4",
+          "size": "10.2 MB"
+        }
+      },
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "scheduled",
+          "at": "2026-12-21T08:00:00+03:00",
+          "label": "فيسبوك · بيد حسون"
+        },
+        {
+          "id": "instagram",
+          "state": "scheduled",
+          "at": "2026-12-21T08:30:00+03:00",
+          "label": "إنستغرام · بيد حسون"
+        },
+        {
+          "id": "tiktok",
+          "state": "scheduled",
+          "at": "2026-12-21T20:00:00+03:00"
+        },
+        {
+          "id": "threads",
+          "state": "scheduled",
+          "at": "2026-12-21T20:30:00+03:00"
+        },
+        {
+          "id": "x",
+          "state": "scheduled",
+          "at": "2026-12-21T21:00:00+03:00"
+        },
+        {
+          "id": "youtube",
+          "state": "scheduled",
+          "at": "2026-12-21T21:15:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-20T21:58:00+03:00",
+      "note": "معتمد من حسون 👍. نازل بكرة عالبلوك المسائي: تيك توك 20:00، ثريدز 20:30، إكس 21:00، يوتيوب 21:15. نسخة 4:5 وكابشن فيسبوك وإنستغرام بينزلوا بيد حسون الصبح بين 8 و9.",
+      "source": "حسون عبر المساعد"
+    },
+    {
+      "id": "v02",
+      "title": "تعليقات GitHub المزيفة اللي بتنشر برمجيات خبيثة",
+      "series": "دفعة ٢٠ كانون",
+      "episode": null,
+      "status": "render",
+      "versions": {
+        "9:16": null,
+        "4:5": null
+      },
+      "platforms": [],
+      "updated_at": "2026-12-20T20:54:00+03:00",
+      "note": "بانتظار إعادة التصدير بعد ملاحظات ChatGPT وGemini.",
+      "source": "حسون عبر المساعد"
+    },
+    {
+      "id": "v03",
+      "title": "فيديو 03",
+      "series": "دفعة ٢٠ كانون",
+      "episode": null,
+      "status": "render",
+      "versions": {
+        "9:16": null,
+        "4:5": null
+      },
+      "platforms": [],
+      "updated_at": "2026-12-20T20:54:00+03:00",
+      "note": "بانتظار إعادة التصدير بعد ملاحظات ChatGPT وGemini.",
+      "source": "حسون عبر المساعد"
+    },
+    {
+      "id": "v04",
+      "title": "فيديو 04",
+      "series": "دفعة ٢٠ كانون",
+      "episode": null,
+      "status": "published",
+      "versions": {
+        "9:16": null,
+        "4:5": null
+      },
+      "platforms": [
+        {
+          "id": "youtube",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "tiktok",
+          "state": "published",
+          "at": null
+        }
+      ],
+      "updated_at": "2026-12-20T19:00:00+03:00",
+      "note": "منشور على يوتيوب وتيك توك بعد 👍 حسون. المواعيد الدقيقة غير متوفرة.",
+      "source": "حسون عبر المساعد"
+    },
+    {
+      "id": "v05",
+      "title": "فيديو 05",
+      "series": "دفعة ٢٠ كانون",
+      "episode": null,
+      "status": "canceled",
+      "versions": {
+        "9:16": null,
+        "4:5": null
+      },
+      "platforms": [],
+      "updated_at": "2026-12-20T20:54:00+03:00",
+      "note": "ملغى — موضوعه صفقة شركات وحسابات قانونية، مش عن الذكاء الاصطناعي. حسون شاله من اللائحة.",
+      "source": "حسون عبر المساعد"
+    },
+    {
+      "id": "v06",
+      "title": "فيديو 06",
+      "series": "دفعة ٢٠ كانون",
+      "episode": null,
+      "status": "render",
+      "versions": {
+        "9:16": null,
+        "4:5": null
+      },
+      "platforms": [],
+      "updated_at": "2026-12-20T21:03:00+03:00",
+      "note": "بانتظار إعادة التصدير بعد ملاحظات ChatGPT وGemini. الصوت الجديد للسطر الأول والأخير مسجّل.",
+      "source": "حسون عبر المساعد"
+    },
+    {
+      "id": "v07",
+      "title": "فيديو 07",
+      "series": "دفعة ٢٠ كانون",
+      "episode": null,
+      "status": "queued",
+      "versions": {
+        "9:16": null,
+        "4:5": null
+      },
+      "platforms": [],
+      "updated_at": "2026-12-20T21:10:00+03:00",
+      "note": "بالطابور — بانتظار دوره بإعادة التصدير على نفس القالب.",
+      "source": "حسون عبر المساعد"
+    },
+    {
+      "id": "v08",
+      "title": "فيديو 08",
+      "series": "دفعة ٢٠ كانون",
+      "episode": null,
+      "status": "queued",
+      "versions": {
+        "9:16": null,
+        "4:5": null
+      },
+      "platforms": [],
+      "updated_at": "2026-12-20T21:10:00+03:00",
+      "note": "بالطابور — بانتظار دوره بإعادة التصدير على نفس القالب.",
+      "source": "حسون عبر المساعد"
+    },
+    {
+      "id": "v09",
+      "title": "فيديو 09",
+      "series": "دفعة ٢٠ كانون",
+      "episode": null,
+      "status": "queued",
+      "versions": {
+        "9:16": null,
+        "4:5": null
+      },
+      "platforms": [],
+      "updated_at": "2026-12-20T21:10:00+03:00",
+      "note": "بالطابور — بانتظار دوره بإعادة التصدير على نفس القالب.",
+      "source": "حسون عبر المساعد"
+    },
+    {
+      "id": "v10",
+      "title": "فيديو 10",
+      "series": "دفعة ٢٠ كانون",
+      "episode": null,
+      "status": "queued",
+      "versions": {
+        "9:16": null,
+        "4:5": null
+      },
+      "platforms": [],
+      "updated_at": "2026-12-20T21:10:00+03:00",
+      "note": "بالطابور — بانتظار دوره بإعادة التصدير على نفس القالب.",
+      "source": "حسون عبر المساعد"
+    },
+    {
+      "id": "debunk-ai-1",
+      "title": "تكذيب الذكاء الاصطناعي — الحلقة 1",
+      "series": "تكذيب الذكاء الاصطناعي",
+      "episode": "الحلقة 1 · 3:37 · 14 خبر",
+      "status": "qa",
+      "versions": {
+        "9:16": null,
+        "4:5": null
+      },
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "paused",
+          "at": null
+        },
+        {
+          "id": "youtube",
+          "state": "paused",
+          "at": null
+        },
+        {
+          "id": "x",
+          "state": "paused",
+          "at": null
+        },
+        {
+          "id": "threads",
+          "state": "paused",
+          "at": null
+        },
+        {
+          "id": "tiktok",
+          "state": "paused",
+          "at": null
+        }
+      ],
+      "updated_at": "2026-12-19T08:07:00+03:00",
+      "note": "نسختين 9:16 و4:5 جاهزين، الروابط لسا ما وصلت. مسلّم لحسون للمراجعة، مش موافقة نشر.",
+      "source": "وكيل الإنتاج"
+    },
+    {
+      "id": "old-series-redesign",
+      "title": "إعادة تصميم السلسلة القديمة",
+      "series": "السلسلة القديمة",
+      "episode": "الوحدات ٢–١٠",
+      "status": "script",
+      "versions": {},
+      "platforms": [],
+      "updated_at": "2026-12-19T03:47:41+03:00",
+      "note": "٩ سكربتات جاهزة بالبنية المقفولة: هوك ٥ ثواني، ادعاء ٥، شو صار ٩، الرقم ١٠، الحكم ٥، المتابعة ٣–٤. المدد بتنضبط على الصوت بعد التسجيل. الوحدة ١ (Astra) بالجرد بس بلا سكربت.",
+      "source": "تقرير وكيل إعادة التصميم"
+    },
+    {
+      "id": "astra-lesson",
+      "title": "درس GPT-6.3 Astra",
+      "series": "دروس عملية",
+      "episode": "Astra يفحص فيديوك ويعطيك ١٠ إصلاحات",
+      "status": "script",
+      "versions": {},
+      "platforms": [],
+      "updated_at": null,
+      "note": "الفكرة اللي اختارها حسون. قيد الإعداد، وما في نسخة صوت أو رندر بعد.",
+      "source": null
+    },
+    {
+      "id": "ep1",
+      "title": "الحلقة 1 · الورقة والقلم",
+      "series": "حقيقي ولا كذبة؟",
+      "episode": "الحلقة 1 من 4 · v32",
+      "status": "scheduled",
+      "versions": {
+        "9:16": "https://drive.google.com/file/d/1mXyu7QYmv3nOFnxJR4HlpGKYiCtTkJLP/view",
+        "4:5": "https://drive.google.com/file/d/1Y0azoO4jVfEoXCNs8f33meC_EOYNDuq7/view"
+      },
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "scheduled",
+          "at": "2026-12-24T08:00:00+03:00"
+        },
+        {
+          "id": "youtube",
+          "state": "scheduled",
+          "at": "2026-12-24T11:00:00+03:00"
+        },
+        {
+          "id": "x",
+          "state": "scheduled",
+          "at": "2026-12-24T12:00:00+03:00"
+        },
+        {
+          "id": "threads",
+          "state": "scheduled",
+          "at": "2026-12-24T13:30:00+03:00"
+        },
+        {
+          "id": "tiktok",
+          "state": "scheduled",
+          "at": "2026-12-24T20:00:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-19T04:11:00+03:00",
+      "note": "الجدول مقفول بكلمة حسون: خميس، نفس الساعات على كل منصة. حسون لسا ما حكم على الحلقة لحالها.",
+      "source": "جدول النشر + وكيل الإنتاج"
+    },
+    {
+      "id": "ep2",
+      "title": "الحلقة 2 · كروت اللاعب",
+      "series": "حقيقي ولا كذبة؟",
+      "episode": "الحلقة 2 من 4 · v33",
+      "status": "scheduled",
+      "versions": {
+        "9:16": "https://drive.google.com/file/d/1IyfNbSBVyEVAB_FyfyRkTdltmg5_m3Ft/view",
+        "4:5": "https://drive.google.com/file/d/16Av7oHa1HBuoiAuTOmWRHzIg7ln1Oeo3/view"
+      },
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "scheduled",
+          "at": "2026-12-31T08:00:00+03:00"
+        },
+        {
+          "id": "youtube",
+          "state": "scheduled",
+          "at": "2026-12-31T11:00:00+03:00"
+        },
+        {
+          "id": "x",
+          "state": "scheduled",
+          "at": "2026-12-31T12:00:00+03:00"
+        },
+        {
+          "id": "threads",
+          "state": "scheduled",
+          "at": "2026-12-31T13:30:00+03:00"
+        },
+        {
+          "id": "tiktok",
+          "state": "scheduled",
+          "at": "2026-12-31T20:00:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-19T04:11:00+03:00",
+      "note": "الجدول مقفول بكلمة حسون: خميس، نفس الساعات على كل منصة. حسون لسا ما حكم على الحلقة لحالها.",
+      "source": "جدول النشر + وكيل الإنتاج"
+    },
+    {
+      "id": "ep3",
+      "title": "الحلقة 3 · الخلايا الحية",
+      "series": "حقيقي ولا كذبة؟",
+      "episode": "الحلقة 3 من 4 · v30",
+      "status": "scheduled",
+      "versions": {
+        "9:16": "https://drive.google.com/file/d/1ssuelX2jCtbevHkeTpu2AKdMtaE_C-vd/view",
+        "4:5": "https://drive.google.com/file/d/1A0Q4WnGb46lhhLL5tD7tWF9ifFudroWg/view"
+      },
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "scheduled",
+          "at": "2027-01-07T08:00:00+03:00"
+        },
+        {
+          "id": "youtube",
+          "state": "scheduled",
+          "at": "2027-01-07T11:00:00+03:00"
+        },
+        {
+          "id": "x",
+          "state": "scheduled",
+          "at": "2027-01-07T12:00:00+03:00"
+        },
+        {
+          "id": "threads",
+          "state": "scheduled",
+          "at": "2027-01-07T13:30:00+03:00"
+        },
+        {
+          "id": "tiktok",
+          "state": "scheduled",
+          "at": "2027-01-07T20:00:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-19T04:11:00+03:00",
+      "note": "الجدول مقفول بكلمة حسون: خميس، نفس الساعات على كل منصة. حسون لسا ما حكم على الحلقة لحالها.",
+      "source": "جدول النشر + وكيل الإنتاج"
+    },
+    {
+      "id": "ep4",
+      "title": "الحلقة 4 · النرد تحت الكوب",
+      "series": "حقيقي ولا كذبة؟",
+      "episode": "الحلقة 4 من 4 · v13",
+      "status": "scheduled",
+      "versions": {
+        "9:16": "https://drive.google.com/file/d/1XxC4GEgbF3mqhI1ikgK9KlM60f-kMb7i/view",
+        "4:5": "https://drive.google.com/file/d/1K8fBsDeTWyQ3qwfw9JLjBE8WWooA7p0e/view"
+      },
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "scheduled",
+          "at": "2027-01-14T08:00:00+03:00"
+        },
+        {
+          "id": "youtube",
+          "state": "scheduled",
+          "at": "2027-01-14T11:00:00+03:00"
+        },
+        {
+          "id": "x",
+          "state": "scheduled",
+          "at": "2027-01-14T12:00:00+03:00"
+        },
+        {
+          "id": "threads",
+          "state": "scheduled",
+          "at": "2027-01-14T13:30:00+03:00"
+        },
+        {
+          "id": "tiktok",
+          "state": "scheduled",
+          "at": "2027-01-14T20:00:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-19T04:11:00+03:00",
+      "note": "الجدول مقفول بكلمة حسون: خميس، نفس الساعات على كل منصة. حسون لسا ما حكم على الحلقة لحالها.",
+      "source": "جدول النشر + وكيل الإنتاج"
+    },
+    {
+      "id": "queue-v39",
+      "title": "الطابور اليومي · v39",
+      "series": "الطابور اليومي",
+      "episode": "v39",
+      "status": "scheduled",
+      "versions": {},
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "scheduled",
+          "at": "2026-12-22T08:00:00+03:00"
+        },
+        {
+          "id": "youtube",
+          "state": "scheduled",
+          "at": "2026-12-22T11:00:00+03:00"
+        },
+        {
+          "id": "x",
+          "state": "scheduled",
+          "at": "2026-12-22T12:00:00+03:00"
+        },
+        {
+          "id": "threads",
+          "state": "scheduled",
+          "at": "2026-12-22T13:30:00+03:00"
+        },
+        {
+          "id": "tiktok",
+          "state": "scheduled",
+          "at": "2026-12-22T20:00:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-19T04:11:00+03:00",
+      "note": "من الطابور اليومي، على نفس ساعات المنصات. روابط النسخ ما وصلت بعد.",
+      "source": "وكيل الإنتاج"
+    },
+    {
+      "id": "queue-v38",
+      "title": "الطابور اليومي · v38",
+      "series": "الطابور اليومي",
+      "episode": "v38",
+      "status": "scheduled",
+      "versions": {},
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "scheduled",
+          "at": "2026-12-23T08:00:00+03:00"
+        },
+        {
+          "id": "youtube",
+          "state": "scheduled",
+          "at": "2026-12-23T11:00:00+03:00"
+        },
+        {
+          "id": "x",
+          "state": "scheduled",
+          "at": "2026-12-23T12:00:00+03:00"
+        },
+        {
+          "id": "threads",
+          "state": "scheduled",
+          "at": "2026-12-23T13:30:00+03:00"
+        },
+        {
+          "id": "tiktok",
+          "state": "scheduled",
+          "at": "2026-12-23T20:00:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-19T04:11:00+03:00",
+      "note": "من الطابور اليومي، على نفس ساعات المنصات. روابط النسخ ما وصلت بعد.",
+      "source": "وكيل الإنتاج"
+    },
+    {
+      "id": "remove-element-lesson",
+      "title": "درس إزالة عنصر من الصورة",
+      "series": "دروس عملية",
+      "episode": "Gemini / Nano Banana",
+      "status": "published",
+      "versions": {},
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "x",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "tiktok",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "threads",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "youtube",
+          "state": "published",
+          "at": null
+        }
+      ],
+      "updated_at": "2026-12-16T06:26:00+03:00",
+      "note": "أول درس معتمد كقالب. حسون قيّمه 9.5/10 وطلب أفكار جديدة بنفس القالب. المواعيد الدقيقة لكل منصة غير متوفرة.",
+      "source": "سجل النشر"
+    },
+    {
+      "id": "gemini-tasks",
+      "title": "Gemini Tasks",
+      "series": "أخبار AI",
+      "episode": "تحديث Gemini Tasks",
+      "status": "published",
+      "versions": {},
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "youtube",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "tiktok",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "x",
+          "state": "published",
+          "at": null
+        }
+      ],
+      "updated_at": "2026-12-14T10:30:00+03:00",
+      "note": "نُشر ١٤ كانون الأول. روابط المنشورات غير متوفرة.",
+      "source": "سجل النشر"
+    },
+    {
+      "id": "nano-banana-3",
+      "title": "Nano Banana 3",
+      "series": "أخبار AI",
+      "episode": "إصدار Nano Banana 3",
+      "status": "published",
+      "versions": {},
+      "platforms": [
+        {
+          "id": "facebook",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "tiktok",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "x",
+          "state": "published",
+          "at": null
+        },
+        {
+          "id": "youtube",
+          "state": "published",
+          "at": "2026-12-14T20:00:00+03:00"
+        }
+      ],
+      "updated_at": "2026-12-13T20:00:00+03:00",
+      "note": "نُشر ١٣ كانون الأول على فيسبوك وتيك توك وX، ويوتيوب مجدول ١٤ كانون الأول الساعة 20:00.",
+      "source": "سجل النشر"
+    },
+    {
+      "id": "unsloth-redesign",
+      "title": "Unsloth Desktop · إعادة تصميم",
+      "series": "سلسلة الأدوات",
+      "episode": "حلقة Unsloth Desktop",
+      "status": "rejected",
+      "versions": {
+        "9:16": "https://drive.google.com/file/d/14VTQX3L-K6F0sIQVA94uTksZPQE1sCAb/view",
+        "4:5": "https://drive.google.com/file/d/1Y4DKQM6IL04PBHOWKVXEWPehpbl2iU7-/view"
+      },
+      "platforms": [],
+      "updated_at": "2026-12-19T03:55:45+03:00",
+      "note": "مرفوض من حسون ١٩ كانون الأول. الأسباب: الشخصية مقصوصة من فيديو مضغوط فطلع فيها أجزاء ضايعة وحدود موسخة، الصوت مرّر كامل وفيه موسيقى، وبطاقة المصدر غلط. المدة 38.8 ثانية، الصوت −13.4 LUFS.",
+      "source": "ملاحظات حسون الصوتية + تقرير وكيل الإنتاج"
+    },
+    {
+      "id": "archive-dec18",
+      "title": "دفعة 18 كانون الأول",
+      "series": "أرشيف",
+      "episode": "50 ملف · v23–v73 وfof01",
+      "status": "archived",
+      "versions": {},
+      "platforms": [],
+      "count": 50,
+      "updated_at": "2026-12-18T23:59:00+03:00",
+      "note": "50 ملف على الدريف. حالتها غير مؤكد لأن ما في سجل نشر يثبت أيها انمنشور. ما بتنعرض بالواجهة، بس بالمجموعة المطوية.",
+      "source": "وكيل الإنتاج"
+    }
+  ],
+  "publish": {
+    "paused": false
+  },
+  "game": {
+    "name": "BORDER SY 3D",
+    "role": "لعبة تفتيش الحدود السورية — نسخة ثلاثية الأبعاد",
+    "state": "working",
+    "stages_total": 5,
+    "stage_now": 2,
+    "stage_note": "المراحل الخمس شغالة · معاينة خاصة عند الفريق",
+    "note": "المراحل الخمس شغالة. المرحلة الثانية معاينة خاصة عند الفريق، وما في نسخة بتنزل لحسون قبل ما تنفحص كلاعب حقيقي.",
+    "updated_at": "2026-12-20T21:03:00+03:00",
+    "done": [
+      {
+        "text": "دمج أجزاء السيارة: ٢٤٥ قطعة صارت ١٧، ونداءات الرسم نزلت من ٣٠٨ لـ٩٨ مع الرجل عالنافذة",
+        "at": "2026-12-20T21:03:00+03:00"
+      },
+      {
+        "text": "صورة بطاقة الهوية صارت وجه حقيقي من المشهد، بدل صورة مرسومة",
+        "at": "2026-12-20T20:47:00+03:00"
+      }
+    ],
+    "next": "قياس وقت دخول السيارة مش بس وصولها، والتأكد إنه ولا قطعة فقدت تكسچرها بالدمج."
+  },
+  "rules": [
+    "بلا هاشتاغات بالكابشنات.",
+    "كل فيديو بيمرق على مراجعة ChatGPT وClaude وGemini قبل ما يوصل لحسون.",
+    "مسؤول النشر بيحدد اليوم والتوقيت، وهو اللي بينزّل الفيديو على المنصات."
+  ]
 }
