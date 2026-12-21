@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T12:41:30.039730+03:00",
+ "updated_at": "2026-12-21T12:50:34.446758+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -62,9 +62,8 @@
    "name": "Claude",
    "role": "مدير الفريق · برمجة · مراجعة نهائية",
    "state": "working",
-   "last": "This holds up. The head is right, the family reads as one workshop, and the slot test is the right way to prove it. Approved to…",
-   "last_at": "2026-12-21T12:39:39+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Now test: upgrade fan 1→10 in one run and shoot the room at both sizes. Test approach: set localStorage cp game v3 with fan flags for each stage (fan2..fan10)…"
+   "last": "Stop the fan work for a moment, this comes first. Hasan just asked: «العب لحد 10 مراحل» — play it up to level 10. So play the…",
+   "last_at": "2026-12-21T12:49:48+03:00"
   },
   {
    "id": "copilot",
