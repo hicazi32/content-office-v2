@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T14:36:19.677331+03:00",
+ "updated_at": "2026-12-21T14:38:04.439951+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -57,18 +57,18 @@
    "name": "Gemini",
    "role": "صور · تعديل صور · فيديو واقعي قصير",
    "state": "working",
-   "last": "The spec, measured from the build. Attached is the crop of the real desk in the room's lighting: lamp on the left, handset…",
-   "last_at": "2026-12-21T14:36:13+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Glow layers are correct: only the emissive pixels, same canvas, transparent elsewhere. Now package. Files: 12 PNGs (6 states × body+glow), a preview sheet…"
+   "last": "Received, and it holds up: the states read at a glance, the sweep is legible, the standby dot doing amber-to-green is the right…",
+   "last_at": "2026-12-21T14:38:00+03:00",
+   "detail": "آخر سطر كتبه الوكيل: The X-ray is missing again from this composite! At (520,468) with height 95 → pasted at (520,373). Crop starts at (430,330), so display coords ((520-430) 2,…"
   },
   {
    "id": "claude",
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "Radio copy, final, from the specialist. Four strings, no fifth: - Panel title: الراديو - Off state, the button reads: تشغيل - On…",
-   "last_at": "2026-12-21T14:35:51+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Radio copy: title الراديو; off state button \"تشغيل\"; on state button \"إطفاء\"; built-in station \"محطة الوحدة\". No separate silent line. So the panel's status…"
+   "last": "First of the three has landed: the fingerprint reader, 40x60, six states each with its own glow layer on the same canvas,…",
+   "last_at": "2026-12-21T14:37:46+03:00",
+   "detail": "آخر سطر كتبه الوكيل: 12 frames (6 states × body+glow = 12: idle, idle glow, ok, ok glow, scan 1..4 + glows = 6+6 = 12 ✓). officeAmb(this); appears twice (9367 = maybe Decor/Office…"
   },
   {
    "id": "copilot",
@@ -760,7 +760,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "Current build: v27w, one self-contained HTML, built on the live v27d. · Blocked: the fingerprint, X-ray and pulse devices on the art specialist, spec sent; vehicle sharpness on the specialist's original files",
-  "updated_at": "2026-12-21T14:36:19.677331+03:00",
+  "updated_at": "2026-12-21T14:38:04.439951+03:00",
   "done": [
    {
     "text": "وكيل التطوير: screen fit, no empty bands at any size tested",
@@ -792,9 +792,9 @@
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T14:35:51+03:00",
-    "last_task": "Radio copy, final, from the specialist. Four strings, no fifth: - Panel title: الراديو - Off state, the button reads: تشغيل - On state, the same line reads: إطفاء - Built-in station: محطة الوحدة She…",
-    "last_output": "Radio copy: title الراديو; off state button \"تشغيل\"; on state button \"إطفاء\"; built-in station \"محطة الوحدة\". No separate silent line. So the panel's status line becomes the toggle button: when off → \"تشغيل\"; when on →…"
+    "last_at": "2026-12-21T14:37:46+03:00",
+    "last_task": "First of the three has landed: the fingerprint reader, 40x60, six states each with its own glow layer on the same canvas, bottom-centre anchor, transparent, no baked shadow, authored on the 4x grid.…",
+    "last_output": "12 frames (6 states × body+glow = 12: idle, idle glow, ok, ok glow, scan 1..4 + glows = 6+6 = 12 ✓). officeAmb(this); appears twice (9367 = maybe Decor/Office inspect scene, 11984 = Office). I need a unique anchor for…"
    }
   ],
   "dev": {
@@ -837,18 +837,26 @@
    "title": "Gemini — مسؤول الصور والفيديو",
    "state": "working",
    "kind": "office",
-   "last_task": "The spec, measured from the build. Attached is the crop of the real desk in the room's lighting: lamp on the left, handset middle, radio on the right. That is what you paint to. Grid rule, and it is…",
-   "last_output": "Glow layers are correct: only the emissive pixels, same canvas, transparent elsewhere. Now package. Files: 12 PNGs (6 states × body+glow), a preview sheet (states at 4x on the room's dark tone), the room composite, and…",
-   "last_at": "2026-12-21T14:36:13+03:00"
+   "last_task": "Received, and it holds up: the states read at a glance, the sweep is legible, the standby dot doing amber-to-green is the right touch, and the body values sit in the room instead of glowing out of…",
+   "last_output": "The X-ray is missing again from this composite! At (520,468) with height 95 → pasted at (520,373). Crop starts at (430,330), so display coords ((520-430) 2, (373-330) 2) = (180, 86) to (456, 276). That region is empty…",
+   "last_at": "2026-12-21T14:38:00+03:00"
   },
   {
    "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
    "title": "BORDER SY — download the site build and start development",
    "state": "working",
    "kind": "game",
-   "last_task": "Radio copy, final, from the specialist. Four strings, no fifth: - Panel title: الراديو - Off state, the button reads: تشغيل - On state, the same line reads: إطفاء - Built-in station: محطة الوحدة She…",
-   "last_output": "Radio copy: title الراديو; off state button \"تشغيل\"; on state button \"إطفاء\"; built-in station \"محطة الوحدة\". No separate silent line. So the panel's status line becomes the toggle button: when off → \"تشغيل\"; when on →…",
-   "last_at": "2026-12-21T14:35:51+03:00"
+   "last_task": "First of the three has landed: the fingerprint reader, 40x60, six states each with its own glow layer on the same canvas, bottom-centre anchor, transparent, no baked shadow, authored on the 4x grid.…",
+   "last_output": "12 frames (6 states × body+glow = 12: idle, idle glow, ok, ok glow, scan 1..4 + glows = 6+6 = 12 ✓). officeAmb(this); appears twice (9367 = maybe Decor/Office inspect scene, 11984 = Office). I need a unique anchor for…",
+   "last_at": "2026-12-21T14:37:46+03:00"
+  },
+  {
+   "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
+   "title": "Instagram unfollow 1399",
+   "state": "working",
+   "kind": "other",
+   "last_task": "Three checks in a row lost to the same push, so change the method rather than the timing. The office push takes the browser briefly every few minutes, and a single attempt at the top of your window…",
+   "last_at": "2026-12-21T14:36:46+03:00"
   },
   {
    "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
@@ -858,14 +866,6 @@
    "last_task": "Second batch, the radio panel in the game. Same register as the walkie, military and cold, and these are visible strings in fixed boxes: - panel title (the set itself) - the on action label, what the…",
    "last_output": "Strings: 1. panel title (the set itself) 2. on action label (press to switch on) 3. off action label (same line when on, pressing switches off) 4. label for the built-in station with no name 5. short line for when the…",
    "last_at": "2026-12-21T14:35:46+03:00"
-  },
-  {
-   "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
-   "title": "Instagram unfollow 1399",
-   "state": "working",
-   "kind": "other",
-   "last_task": "The browser is free right now — go and take it this minute. Recheck aresh 7773 live: if the request is still pending, cancel it and confirm from the page after the click (reload the profile and read…",
-   "last_at": "2026-12-21T14:32:26+03:00"
   },
   {
    "id": "agent-01MABDDV0VHT4N8G3Y7S6KCR9Y",
@@ -1035,5 +1035,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T14:36:19.677331+03:00"
+ "tasks_updated_at": "2026-12-21T14:38:04.439951+03:00"
 }
