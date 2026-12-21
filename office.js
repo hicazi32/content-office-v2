@@ -1,5 +1,5 @@
 /* build 2026-12-21T11:40Z low-walls-360-live */
-/* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
+/* الوكالة — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
 
@@ -390,6 +390,29 @@
      deepseek indigo, kling cyan) collapses into one shade on a small screen, so each
      of those keeps its hue and takes its own step on the lightness ladder */
   var DEEP_F = { perplexity:0.30, gemini:0.42, copilot:0.62, deepseek:0.85, kling:1.0, manus:0.62 };
+
+  /* a desk colour for any agent, including one that appears for the first time:
+     a hash of the id picks a stable hue, so the same agent always gets the same desk */
+  function idHash(str){
+    var h = 2166136261;
+    str = String(str || "");
+    for (var i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function autoColour(id){
+    var h = idHash(id);
+    var hue = (h % 360) / 360;
+    var c = new T.Color(); c.setHSL(hue, 0.55, 0.52);
+    return c.getHex();
+  }
+  function deskColour(id){
+    if (DESKCOLS[id] != null) return DESKCOLS[id];
+    return autoColour(id);
+  }
+  function deskShape(id){
+    if (id === "manus") return 5;
+    return idHash(id) % 5;
+  }
   var CHAIRCOL = [0x2b2f38, 0x3a2a2a, 0x2a3a34, 0x3a3428, 0x2c2a3a, 0x33363c, 0x402f2f, 0x2a3438, 0x38322c, 0x2e3038];
 
   /* screen textures: mipmapped and anisotropic so the small canvas stops shimmering at shallow angles.
@@ -398,8 +421,8 @@
 
   function makeDesk(i, agent){
     /* the eleventh desk (Manus AI) gets the sixth shape: a round table on one column */
-    var v = (agent && agent.id === "manus") ? 5 : i % 5;
-    var topCol = (agent && DESKCOLS[agent.id] != null) ? DESKCOLS[agent.id] : TOPCOLS[i % TOPCOLS.length];
+    var v = deskShape(agent && agent.id);
+    var topCol = (agent && agent.id != null) ? deskColour(agent.id) : TOPCOLS[i % TOPCOLS.length];
     var g = new T.Group();
     /* the brand colour has to survive the room's dim warm light, so the slab carries a
        little of its own colour and the edge keeps the hue instead of fading to white */
@@ -754,7 +777,7 @@
     var signTex = cv(1024,256,function(x,w,h){
       x.clearRect(0,0,w,h);
       x.fillStyle = "#f4f4f6"; x.font = "700 132px Tahoma, Arial"; x.textAlign = "center"; x.textBaseline = "middle";
-      x.fillText("مكتب المحتوى", w/2, h/2 - 8);
+      x.fillText("الوكالة", w/2, h/2 - 8);
       x.fillStyle = "#e01b2b"; x.fillRect(w/2 - 150, h/2 + 62, 300, 9);
     });
     var sign = new T.Mesh(new T.PlaneGeometry(2.5, 0.62), new T.MeshBasicMaterial({map:signTex, transparent:true, toneMapped:false}));
@@ -921,16 +944,27 @@
     /* ten desks, and the room re-flows by screen shape: a wide screen gets two rows
        of five, a phone gets four-three-three, because five across is too wide to read
        in portrait. Same agents, same order, so nobody moves between devices. */
-    var SLOTS = narrowRoom ? [
-      [-2.75, -4.8, Math.PI], [0, -4.8, Math.PI], [2.75, -4.8, Math.PI],
-      [-2.75, -1.9, 0], [0, -1.9, 0], [2.75, -1.9, 0],
-      [-2.75, 1.0, Math.PI], [0, 1.0, Math.PI], [2.75, 1.0, Math.PI],
-      [-1.45, 3.7, Math.PI], [1.45, 3.7, Math.PI]
-    ] : [
-      [-7.2, -3.5, Math.PI], [-4.35, -3.5, Math.PI], [-1.45, -3.5, Math.PI], [1.45, -3.5, Math.PI], [4.35, -3.5, Math.PI], [7.2, -3.5, Math.PI],
-      [-6.4, 1.7, 0], [-3.2, 1.7, 0], [0, 1.7, 0], [3.2, 1.7, 0], [6.4, 1.7, 0]
-    ];
     var agents = opt.agents || [];
+    /* the floor is not a fixed list of seats: it lays itself out for however many agents
+       are at work, so a brand-new task appears on its own with its own desk */
+    var COLS = narrowRoom ? 2 : (agents.length <= 12 ? 3 : 4);
+    var SLOTS = (function(){
+      var n = Math.max(1, Math.min(agents.length, 16));
+      var rows = Math.ceil(n / COLS);
+      var xGap = narrowRoom ? 3.4 : (COLS <= 3 ? 5.2 : 4.05);
+      var zGap = narrowRoom ? 3.2 : 3.0;
+      var out = [];
+      for (var r = 0; r < rows; r++){
+        var inRow = Math.min(COLS, n - r * COLS);
+        var z = (r - (rows - 1) / 2) * zGap;
+        var face = (r % 2 === 0) ? Math.PI : 0;
+        for (var c2 = 0; c2 < inRow; c2++){
+          out.push([(c2 - (inRow - 1) / 2) * xGap, z, face]);
+        }
+      }
+      return out;
+    })();
+    var floorRows = Math.ceil(Math.max(1, Math.min(agents.length, 16)) / COLS);
     var desks = [], labelsEl = opt.labels, selectedId = null, introLabels = false;
     var lampPos = [];
     PERSON_KINDS = {}; MAT_BUCKETS = null;
@@ -1039,7 +1073,8 @@
     /* phone framing: pulled back far enough to hold the whole floor. The walls no longer
        double on a phone, so portrait no longer needs the old deep-room preset. */
     var PHONE = { r: 17.5, pol: 0.98, az: 0.06, fov: 52, ty: 1.15, tx: 0, tz: 0 };
-    var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.06, radius = narrow ? PHONE.r : 15.6;
+    var extraRows = Math.max(0, (floorRows || 2) - 2);
+    var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.01, radius = (narrow ? PHONE.r : 15.6) + extraRows * 2.7;
     /* a full turn, and a pitch that never puts the camera under the floor or inside the ceiling */
     var azMin = -Math.PI, azMax = Math.PI, polMin = 0.26, polMax = 1.30, rMin = 6.0, rMax = 26;
     var azT = az, polT = pol, rT = radius;
@@ -1170,7 +1205,7 @@
       var nn = (w / h) < 0.85;
       if (nn !== narrow){
         narrow = nn;
-        azT = narrow ? PHONE.az : 0.40; polT = narrow ? PHONE.pol : 1.06; rT = narrow ? PHONE.r : 15.6;
+        azT = narrow ? PHONE.az : 0.40; polT = narrow ? PHONE.pol : 1.01; rT = (narrow ? PHONE.r : 15.6) + extraRows * 2.7;
         tgtT.set(narrow ? PHONE.tx : 0.25, narrow ? PHONE.ty : 1.30, narrow ? PHONE.tz : -0.15);
         homeAz = azT; homePol = polT; homeR = rT; homeTgt.copy(tgtT);
       }
@@ -1420,7 +1455,7 @@
       var t = now/1000;
       if (autoSpin){
         /* a slow drift around the framing this device started on, never a full lap */
-        var bAz = narrow ? PHONE.az : 0.40, bPol = narrow ? PHONE.pol : 1.06;
+        var bAz = narrow ? PHONE.az : 0.40, bPol = narrow ? PHONE.pol : 1.01;
         azT = wrapAz(bAz + 0.12*Math.sin(now/11000));
         polT = Math.max(polMin, Math.min(polMax, bPol + 0.02*Math.sin(now/12000)));
       }

@@ -6,8 +6,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07070a">
-<meta name="description" content="مكتب المحتوى: مكتب ثلاثي الأبعاد لفريق ذكاء اصطناعي مع حسن">
-<title>مكتب المحتوى</title>
+<meta name="description" content="الوكالة: مكتب ثلاثي الأبعاد لكل الوكلاء وكل المهام، بإدارة حسون">
+<title>الوكالة</title>
 <style>
   :root{
     --bg:#07070a;
@@ -176,6 +176,7 @@
   }
   .badge.working{color:#ff8b95;border-color:rgba(224,27,43,.55);background:var(--redsoft)}
   .badge.stopped{color:#b9b9c2}
+  .badge.done{color:#c9f0d0;border-color:rgba(70,180,110,.55);background:rgba(40,140,80,.18)}
   .badge.published{color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
   .badge.scheduled{color:#ff9aa3;border-color:rgba(224,27,43,.4)}
   .badge.rejected{color:#ff6a76;border-color:rgba(224,27,43,.65);background:rgba(224,27,43,.18)}
@@ -284,8 +285,8 @@
   <div class="topinner">
     <div class="logo">◆</div>
     <div class="brand grow">
-      <h1>مكتب المحتوى</h1>
-      <p>فريق «ذكاء اصطناعي مع حسن»</p>
+      <h1>الوكالة</h1>
+      <p>كل الوكلاء · كل المهام · الرئيس التنفيذي حسون</p>
     </div>
     <button class="iconbtn" id="refresh" type="button">تحديث</button>
   </div>
@@ -313,6 +314,13 @@
     <div id="rulesList"></div>
   </section>
 
+  <!-- ================= TASKS ================= -->
+  <section id="view-tasks" class="hide">
+    <div class="summary" id="taskSummary"></div>
+    <div class="sec"><h2>المهام المفتوحة</h2><span id="tasksCount"></span></div>
+    <div id="taskList"></div>
+  </section>
+
   <!-- ================= VIDEOS ================= -->
   <section id="view-videos" class="hide">
     <div class="summary" id="videoSummary"></div>
@@ -334,7 +342,7 @@
 
   <footer>
     اللمبة فوق كل مكتب بتضي لما الوكيل يشتغل على مهمة، وبتنطفي لما يكون فاضي.<br>
-    البيانات تُقرأ من ملف <code>data.json</code> كل ١٥ ثانية، وبتنكتب من سجل شغل الوكلاء الحقيقي.
+    كل وكيل وكل مهمة على هالصفحة بينقروا من سجل الشغل الحقيقي، والصفحة بتقرا الملف كل ١٥ ثانية.
     اللمبة الحمرا بتضي بس لما في شغل فعلي مسجّل؛ و«غير معروف» بتعني إنه ما في إشارة حقيقية لهالوكيل بهالدورة.
   </footer>
 </main>
@@ -342,7 +350,8 @@
 <nav class="tabs">
   <div class="tabsinner">
     <button class="tab on" data-view="agents" type="button">المكتب <span class="n" id="tabNAgents"></span></button>
-    <button class="tab" data-view="videos" type="button">الفيديوهات <span class="n" id="tabNVideos"></span></button>
+    <button class="tab" data-view="tasks" type="button">المهام <span class="n" id="tabNTasks"></span></button>
+    <button class="tab" data-view="videos" type="button">المحتوى <span class="n" id="tabNVideos"></span></button>
     <button class="tab" data-view="game" type="button">اللعبة <span class="n" id="tabNGame"></span></button>
   </div>
 </nav>
@@ -362,6 +371,7 @@
   var AGENT_STATE = {
     working:{label:"يعمل الآن", cls:"working"},
     idle:{label:"لا شغل جاري", cls:""},
+    finished:{label:"خلّص", cls:"done"},
     stopped:{label:"متوقف", cls:"stopped"},
     unknown:{label:"غير معروف", cls:""}
   };
@@ -505,10 +515,12 @@
     var d = new Date(state.data.updated_at);
     var mins = (Date.now() - d.getTime()) / 60000;
     var stale = !isFinite(mins) || mins > 20;
-    var agents = rows(state.data.agents);
-    var working = agents.filter(function(a){ return a && a.state === "working"; }).length;
+    var working = rows(state.data.agents).filter(function(a){ return a && a.state === "working"; }).length
+      + rows(state.data.tasks).filter(function(t){ return t && t.kind === "game" && t.state === "working"; }).length;
     dot.className = "dot" + (state.source === "cache" ? " bad" : (stale ? " stale" : ""));
-    var label = (working ? working + " شغالين الآن" : "ما في وكيل شغال الآن") + " · " +
+    var taskCount = rows(state.data.tasks).length;
+    var label = (working ? working + " شغالين الآن" : "ما في وكيل شغال الآن") +
+      (taskCount ? " · " + taskCount + " مهمة مسجّلة" : "") + " · " +
       "بيانات المكتب " + (mins < 1 ? "محدّثة هلق" : relTime(state.data.updated_at));
     if (state.source === "cache") label += " · نسخة محفوظة";
     txt.textContent = label;
@@ -549,6 +561,7 @@
           '<p class="role">' + esc(a.role || "") + '</p>' +
         '</div>' +
       '</div>';
+    if (a.team === "game") html += '<div class="meta">فريق اللعبة</div>';
     if (a.last) html += '<div class="meta">' + esc(a.last) + (a.last_at ? ' · ' + esc(relTime(a.last_at)) : '') + '</div>';
     if (a.detail || a.next || a.note){
       html += '<details><summary>تفاصيل</summary><div class="detail">';
@@ -562,14 +575,14 @@
 
   function renderAgents(){
     var agents = rows(state.data && state.data.agents);
-    var counts = {working:0, idle:0, stopped:0, unknown:0};
+    var counts = {working:0, idle:0, finished:0, stopped:0, unknown:0};
     agents.forEach(function(a){ counts[a.state] = (counts[a.state] || 0) + 1; });
 
     var sumEl = $("agentSummary");
     if (sumEl) sumEl.innerHTML =
       '<div class="stat red"><b>' + counts.working + '</b><span>يعمل الآن</span></div>' +
       '<div class="stat"><b>' + counts.idle + '</b><span>لا شغل جاري</span></div>' +
-      '<div class="stat"><b>' + counts.stopped + '</b><span>متوقف</span></div>';
+      '<div class="stat white"><b>' + counts.finished + '</b><span>خلّص</span></div>';
 
     var cntEl = $("agentsCount");
     if (cntEl) cntEl.textContent = agents.length ? agents.length + " وكلاء" : "";
@@ -609,28 +622,45 @@
       done.innerHTML = ""; next.innerHTML = "";
       return;
     }
-    var total = Math.max(1, Number(g.stages_total) || 5);
-    var now = Math.min(total, Math.max(1, Number(g.stage_now) || 1));
     var st = AGENT_STATE[g.state] || AGENT_STATE.unknown;
+    var team = rows(g.agents);
+    var work = team.filter(function(a){ return a.state === "working"; }).length;
     var list = rows(g.done);
+    /* مرحلة اللعبة: ما في رقم مسجّل، فبتنعرض «غير معروف» وما في شريط تقدّم وهمي */
+    var stage = (g.stage_now != null && g.stages_total != null)
+      ? g.stage_now + " من " + g.stages_total
+      : "غير معروف";
     $("gameName").textContent = g.name || "";
-    $("tabNGame").textContent = now + "/" + total;
+    $("tabNGame").textContent = work ? work : "";
     sum.innerHTML =
-      '<div class="stat red"><b>' + now + '</b><span>المرحلة الحالية</span></div>' +
-      '<div class="stat"><b>' + total + '</b><span>مراحل</span></div>' +
+      '<div class="stat red"><b>' + work + '</b><span>شغالين على اللعبة</span></div>' +
+      '<div class="stat"><b>' + team.length + '</b><span>وكلاء على اللعبة</span></div>' +
       '<div class="stat white"><b>' + list.length + '</b><span>إنجازات مسجّلة</span></div>';
-    var bars = '<div class="steps">';
-    for (var i = 1; i <= total; i++) bars += '<i class="' + (i < now ? "done" : (i === now ? "now" : "")) + '"></i>';
-    bars += '</div>';
+
+    var teamHtml = team.map(function(a){
+      var s2 = AGENT_STATE[a.state] || AGENT_STATE.unknown;
+      return '<div class="card"><div class="row">' +
+        '<div class="avatar">◆</div>' +
+        '<div class="grow">' +
+          '<p class="name">' + esc(a.title) + ' <span class="badge ' + s2.cls + '">' + esc(s2.label) + '</span></p>' +
+          '<p class="role">' + (a.last_at ? esc(relTime(a.last_at)) : 'الوقت: غير معروف') + '</p>' +
+        '</div></div>' +
+        (a.last_task ? '<div class="meta">' + esc(a.last_task) + '</div>' : '') +
+        (a.last_output ? '<details><summary>آخر شي طلع منه</summary><div class="detail">' + esc(a.last_output) + '</div></details>' : '') +
+      '</div>';
+    }).join("");
+
     card.innerHTML = '<div class="card">' +
       '<div class="row" style="align-items:flex-start"><div class="grow">' +
         '<p class="name">' + esc(g.name || "اللعبة") + ' <span class="badge ' + st.cls + '">' + st.label + '</span></p>' +
         '<p class="role">' + esc(g.role || "") + '</p>' +
-      '</div></div>' + bars +
-      '<div class="stageline"><b>المرحلة ' + now + ' من ' + total + '</b>' + (g.stage_note ? ' · ' + esc(g.stage_note) : '') + '</div>' +
+      '</div></div>' +
+      '<div class="stageline"><b>المرحلة: ' + esc(stage) + '</b></div>' +
       '<div class="meta">' + (g.note ? esc(g.note) : "الحالة: غير معروف") +
         (g.updated_at ? ' · ' + esc(relTime(g.updated_at)) : '') + '</div>' +
-    '</div>';
+    '</div>' +
+    (teamHtml ? '<div class="sec"><h2>وكلاء اللعبة</h2></div>' + teamHtml : '');
+
     done.innerHTML = list.length ? list.map(function(d){
       var t = typeof d === "string" ? d : (d && d.text) || "";
       var when = (d && d.at) ? relTime(d.at) : "غير معروف";
@@ -638,7 +668,54 @@
     }).join("") : '<div class="empty">ما في إنجاز مسجّل.</div>';
     next.innerHTML = g.next
       ? '<div class="card"><p class="name">' + esc(g.next) + '</p></div>'
-      : '<div class="empty">غير معروف.</div>';
+      : '<div class="empty">غير معروف — ما في خطوة جاية مسجّلة.</div>';
+  }
+
+  /* ---------- tasks ---------- */
+  /* كل مهمة مسجّلة عندنا: اسمها، حالتها، شو عم تعمل هلق، وآخر شي طلع منها.
+     المجموعة من حقل kind بالبيانات: اللعبة، المكتب، وغيرها. */
+  var KIND = {
+    game:  {label:"فريق اللعبة", cls:"game"},
+    office:{label:"المكتب والمحتوى", cls:"office"},
+    other: {label:"مهام تانية", cls:"other"}
+  };
+
+  function taskRow(t){
+    var st = AGENT_STATE[t.state] || AGENT_STATE.unknown;
+    var html = '<div class="card">' +
+      '<div class="row">' +
+        '<div class="avatar">◆</div>' +
+        '<div class="grow">' +
+          '<p class="name">' + esc(t.title) + ' <span class="badge ' + st.cls + '">' + esc(st.label) + '</span></p>' +
+          '<p class="role">' + (t.last_at ? esc(relTime(t.last_at)) : 'الوقت: غير معروف') + '</p>' +
+        '</div>' +
+      '</div>';
+    if (t.last_task) html += '<div class="meta">' + esc(t.last_task) + '</div>';
+    if (t.last_output) html += '<details><summary>آخر شي طلع منه</summary><div class="detail">' + esc(t.last_output) + '</div></details>';
+    return html + '</div>';
+  }
+
+  function renderTasks(){
+    var tasks = rows(state.data && state.data.tasks);
+    var groups = {game:[], office:[], other:[]};
+    tasks.forEach(function(t){ (groups[t.kind] || groups.other).push(t); });
+    var working = tasks.filter(function(t){ return t.state === 'working'; }).length;
+
+    $("taskSummary").innerHTML =
+      '<div class="stat red"><b>' + working + '</b><span>شغالين الآن</span></div>' +
+      '<div class="stat"><b>' + groups.game.length + '</b><span>مهام اللعبة</span></div>' +
+      '<div class="stat white"><b>' + tasks.length + '</b><span>كل المهام المسجّلة</span></div>';
+    $("tasksCount").textContent = tasks.length ? tasks.length + " مهمة" : "";
+    $("tabNTasks").textContent = tasks.length ? tasks.length : "";
+
+    var order = ["game", "office", "other"], out = "";
+    order.forEach(function(k){
+      var list = groups[k];
+      if (!list.length) return;
+      out += '<div class="sec"><h2>' + KIND[k].label + '</h2><span>' + list.length + '</span></div>';
+      out += list.map(taskRow).join("");
+    });
+    $("taskList").innerHTML = out || '<div class="empty">ما في مهام مسجّلة.</div>';
   }
 
   /* ---------- videos ---------- */
@@ -771,7 +848,23 @@
   /* ---------- 3D office (office.js) ---------- */
   var office = null, noGL = false;
   function renderOffice(){
-    var agents = rows(state.data && state.data.agents);
+    /* the floor carries the desks and, beside them, the agents working on the game:
+       a task that starts on its own gets a desk on its own */
+    var desks = rows(state.data && state.data.agents);
+    var gameTasks = rows(state.data && state.data.tasks).filter(function(t){ return t.kind === "game"; });
+    var floor = desks.slice(0);
+    gameTasks.forEach(function(t){
+      floor.push({
+        id: "task-" + t.id,
+        name: (t.title || '').split('—')[0].trim().slice(0, 22),
+        role: t.title,
+        state: t.state,
+        last: t.last_task,
+        last_at: t.last_at,
+        team: "game"
+      });
+    });
+    var agents = floor.slice(0, 16);
     if (!window.Office3 || noGL) return;
     var sig = JSON.stringify(agents.map(function(a){ return (a && a.id) || ""; }));
     if (office && office.sig !== sig){
@@ -822,6 +915,7 @@
   function render(){
     freshness();
     try { renderAgents(); } catch(e){ console.error("agents", e); }
+    try { renderTasks(); } catch(e){ console.error("tasks", e); }
     try { renderVideos(); } catch(e){ console.error("videos", e); }
     try { renderRules(); } catch(e){ console.error("rules", e); }
     try { renderGame(); } catch(e){ console.error("game", e); }
@@ -831,6 +925,7 @@
   function setView(v){
     state.view = v;
     $("view-agents").classList.toggle("hide", v !== "agents");
+    $("view-tasks").classList.toggle("hide", v !== "tasks");
     $("view-videos").classList.toggle("hide", v !== "videos");
     $("view-game").classList.toggle("hide", v !== "game");
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){
@@ -899,9 +994,10 @@
   syncBarSpace();
   load();
   if (location.hash === "#videos") setView("videos");
+  else if (location.hash === "#tasks") setView("tasks");
   else if (location.hash === "#game") setView("game");
   window.addEventListener("hashchange", function(){
-    setView(location.hash === "#videos" ? "videos" : (location.hash === "#game" ? "game" : "agents"));
+    setView(location.hash === "#videos" ? "videos" : (location.hash === "#game" ? "game" : (location.hash === "#tasks" ? "tasks" : "agents")));
   });
   /* he asked for 15 seconds: the file is fetched fresh each time and the clock above it is
      recomputed every tick, so the office never shows a time it has not checked */
