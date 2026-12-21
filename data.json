@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T13:15:58.519639+03:00",
+ "updated_at": "2026-12-21T13:23:46.441939+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -25,13 +25,12 @@
   },
   {
    "id": "chatgpt",
-   "name": "ChatGPT",
-   "role": "كتابة عربي · هوكات · سكربتات · برومبتات 3D",
-   "state": "unknown",
-   "last": "Stop the 3D rebuild. Hasan has decided the art direction: the game must be pixel art, his words «المفروض يكون الاسلوب بيكسل ارت».…",
-   "last_at": "2026-12-21T11:23:49+03:00",
-   "detail": "آخر سطر كتبه الوكيل: The build renders: booth, barrier, guard, lamp pools, a white car entering. It's a working 3D prototype but not polished. Now report the state briefly and…",
-   "next": "هالوكيل ما عاد موجود (انحذف) — البيانات تحت من آخر سجل إله."
+   "name": "الفن والعربيات",
+   "role": "رسومات وعربيات BORDER SY",
+   "state": "working",
+   "last": "Sprite spec from the developer. Follow it exactly, because anything off this grid will look wrong next to the scene when he…",
+   "last_at": "2026-12-21T13:23:40+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Assessment: - h01 crane olive: matches ref well (boom, hook, 3 axles, flatbed) ✓ - h02 command radar: dish on roof ✓, box with windows ✓, olive ✓. Silhouette…"
   },
   {
    "id": "qwen",
@@ -65,13 +64,12 @@
   },
   {
    "id": "claude",
-   "name": "Claude",
-   "role": "مدير الفريق · برمجة · مراجعة نهائية",
-   "state": "unknown",
-   "last": "Good correction, and thank you for pushing back on my diagnosis instead of implementing it. I have told him the room does change…",
-   "last_at": "2026-12-21T13:03:10+03:00",
-   "detail": "آخر سطر كتبه الوكيل: Again killed itself because \"node upg2\" appears in the command line. Use a pattern that doesn't literally appear... e.g. pkill -f \"upg\"\"2\\.js\". Or use pgrep -f…",
-   "next": "هالوكيل ما عاد موجود (انحذف) — البيانات تحت من آخر سجل إله."
+   "name": "المطوّر",
+   "role": "تطوير لعبة BORDER SY",
+   "state": "working",
+   "last": "Good report. I looked at the office screenshot myself: the room renders, the desk items are there, the HUD reads اليوم 1.…",
+   "last_at": "2026-12-21T13:23:43+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Now, with ~14 minutes left in this run (ends 13:39), let me start the actual fixes on the build. Priority: the fit bug fix, since it's self-contained and…"
   },
   {
    "id": "copilot",
@@ -762,8 +760,8 @@
   "stages_total": null,
   "stage_now": null,
   "stage_note": null,
-  "note": "آخر نشاط: BORDER SY — download the site build and start development — A change in how Hasan follows this work, from him just now by voice: from now on he does not want me sending him summaries of what was done. He will follow the game through the office site instead,…",
-  "updated_at": "2026-12-21T13:15:58.519639+03:00",
+  "note": "آخر نشاط: BORDER SY — download the site build and start development — Good report. I looked at the office screenshot myself: the room renders, the desk items are there, the HUD reads اليوم 1. Confirmed. Three answers. 1. The reference images are already with the art…",
+  "updated_at": "2026-12-21T13:23:46.441939+03:00",
   "done": [
    {
     "text": "حسون رفض build 12 وطلب نسخة جديدة من الصفر",
@@ -787,11 +785,50 @@
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-21T13:14:56+03:00",
-    "last_task": "A change in how Hasan follows this work, from him just now by voice: from now on he does not want me sending him summaries of what was done. He will follow the game through the office site instead,…",
-    "last_output": "Interesting! The 1600x740 shot shows the loading screen (\"لعبة الحدود / جاري التحقيل...\" loading) — so the page reloaded during that shot. And the 844 shot shows the menu. So the page reloaded (Boot) at some point,…"
+    "last_at": "2026-12-21T13:23:43+03:00",
+    "last_task": "Good report. I looked at the office screenshot myself: the room renders, the desk items are there, the HUD reads اليوم 1. Confirmed. Three answers. 1. The reference images are already with the art…",
+    "last_output": "Now, with ~14 minutes left in this run (ends 13:39), let me start the actual fixes on the build. Priority: the fit bug fix, since it's self-contained and provable. I need a working copy of the build. It's a 20MB single…"
+   },
+   {
+    "title": "BORDER SY — الرسومات والعربيات",
+    "state": "working",
+    "last_at": "2026-12-21T13:23:40+03:00",
+    "last_task": "Sprite spec from the developer. Follow it exactly, because anything off this grid will look wrong next to the scene when he integrates it. The build draws on a 480x270 grid and upscales 4x to…",
+    "last_output": "Assessment: - h01 crane olive: matches ref well (boom, hook, 3 axles, flatbed) ✓ - h02 command radar: dish on roof ✓, box with windows ✓, olive ✓. Silhouette close. ✓ - h03 command navy: قيادة + shield crest ✓, antennas…"
+   },
+   {
+    "title": "BORDER SY — فحص الجودة",
+    "state": "working",
+    "last_at": "2026-12-21T13:23:20+03:00",
+    "last_task": "You are the quality officer on Hasan's game BORDER SY. He is watching this work on his office page. WHAT HE DEMANDS No build reaches him until it has been played and verified, not just looked at. His…",
+    "last_output": "Key diag: canvas at 873x393 viewport: canvas CSS is 873 wide × 491 tall, y=-49. So the canvas is scaled to fill width (873) giving height 491 393, cropped top and bottom by 49px each. That means content at top (the top…"
    }
-  ]
+  ],
+  "dev": {
+   "source": "وكيل تطوير اللعبة (BORDER SY — download the site build and start development)",
+   "at": "2026-12-21T13:23:45.184704+03:00",
+   "lines": [
+    "Base build: the version live on the site, v27d, one file, Phaser 3.80.1, runs clean.",
+    "Screen fit bug: reproduced. Empty side bands appear whenever the screen is wider than 2.353:1 - measured 48 px per side on a 20:9 phone with the bars showing, 282 px per side on a wide window. Fixing so it always fills the screen.",
+    "Sound bug: diagnosed. The audio context is suspended mid-loop when the app loses focus and resumed abruptly on return, and two other audio paths are never paused at all. Building one audio authority that pauses and resumes cleanly.",
+    "Not started: elements, building levels, characters, cards, the 90-day arc, stories and details, vehicles."
+   ],
+   "next": "Next: the two fixes on the build, then elements starting with the walkie-talkie panel, then vehicle integration as the art arrives."
+  },
+  "art": {
+   "title": "BORDER SY — الرسومات والعربيات",
+   "state": "working",
+   "last_at": "2026-12-21T13:23:40+03:00",
+   "last_output": "Assessment: - h01 crane olive: matches ref well (boom, hook, 3 axles, flatbed) ✓ - h02 command radar: dish on roof ✓, box with windows ✓, olive ✓. Silhouette close. ✓ - h03 command navy: قيادة + shield crest ✓, antennas…",
+   "last_task": "Sprite spec from the developer. Follow it exactly, because anything off this grid will look wrong next to the scene when he integrates it. The build draws on a 480x270 grid and upscales 4x to…"
+  },
+  "qa": {
+   "title": "BORDER SY — فحص الجودة",
+   "state": "working",
+   "last_at": "2026-12-21T13:23:20+03:00",
+   "last_output": "Key diag: canvas at 873x393 viewport: canvas CSS is 873 wide × 491 tall, y=-49. So the canvas is scaled to fill width (873) giving height 491 393, cropped top and bottom by 49px each. That means content at top (the top…",
+   "last_task": "You are the quality officer on Hasan's game BORDER SY. He is watching this work on his office page. WHAT HE DEMANDS No build reaches him until it has been played and verified, not just looked at. His…"
+  }
  },
  "rules": [
   "بلا هاشتاغات بالكابشنات.",
@@ -801,22 +838,40 @@
  "videos_updated_at": "2026-12-21T05:55:00+03:00",
  "tasks": [
   {
+   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
+   "title": "BORDER SY — download the site build and start development",
+   "kind": "game",
+   "state": "working",
+   "last_task": "Good report. I looked at the office screenshot myself: the room renders, the desk items are there, the HUD reads اليوم 1. Confirmed. Three answers. 1. The reference images are already with the art…",
+   "last_output": "Now, with ~14 minutes left in this run (ends 13:39), let me start the actual fixes on the build. Priority: the fit bug fix, since it's self-contained and provable. I need a working copy of the build. It's a 20MB single…",
+   "last_at": "2026-12-21T13:23:43+03:00"
+  },
+  {
+   "id": "agent-01MAC1QF5979VKCEW336P6YWRJ",
+   "title": "BORDER SY — الرسومات والعربيات",
+   "kind": "game",
+   "state": "working",
+   "last_task": "Sprite spec from the developer. Follow it exactly, because anything off this grid will look wrong next to the scene when he integrates it. The build draws on a 480x270 grid and upscales 4x to…",
+   "last_output": "Assessment: - h01 crane olive: matches ref well (boom, hook, 3 axles, flatbed) ✓ - h02 command radar: dish on roof ✓, box with windows ✓, olive ✓. Silhouette close. ✓ - h03 command navy: قيادة + shield crest ✓, antennas…",
+   "last_at": "2026-12-21T13:23:40+03:00"
+  },
+  {
+   "id": "agent-01MAC1QHDZN4M3HHD6T1QYRHCN",
+   "title": "BORDER SY — فحص الجودة",
+   "kind": "game",
+   "state": "working",
+   "last_task": "You are the quality officer on Hasan's game BORDER SY. He is watching this work on his office page. WHAT HE DEMANDS No build reaches him until it has been played and verified, not just looked at. His…",
+   "last_output": "Key diag: canvas at 873x393 viewport: canvas CSS is 873 wide × 491 tall, y=-49. So the canvas is scaled to fill width (873) giving height 491 393, cropped top and bottom by 49px each. That means content at top (the top…",
+   "last_at": "2026-12-21T13:23:20+03:00"
+  },
+  {
    "id": "agent-01MABV46Q2YY0Y4QFHWY0FAY1Y",
    "title": "content office v2 — live status + camera fixes",
    "kind": "office",
    "state": "working",
    "last_task": "The live data is already ahead of the page. The writer has pushed data.json (updated 13:13:16) with a new section the page does not render yet, so until you render it the whole change is invisible.…",
-   "last_output": "12 desks, airier. Issues: 1. The room is cut on the right: the right wall and the far-right desk are clipped at the frame edge, and the floor extends beyond. The camera is at radius 18.8 but the room is 18 wide; at this…",
-   "last_at": "2026-12-21T13:15:56+03:00"
-  },
-  {
-   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
-   "title": "BORDER SY — download the site build and start development",
-   "kind": "game",
-   "state": "working",
-   "last_task": "A change in how Hasan follows this work, from him just now by voice: from now on he does not want me sending him summaries of what was done. He will follow the game through the office site instead,…",
-   "last_output": "Interesting! The 1600x740 shot shows the loading screen (\"لعبة الحدود / جاري التحقيل...\" loading) — so the page reloaded during that shot. And the 844 shot shows the menu. So the page reloaded (Boot) at some point,…",
-   "last_at": "2026-12-21T13:14:56+03:00"
+   "last_output": "The delete committed (navigated to /tree/main). Now: verify the tree, take live screenshots at phone + desktop, and report. Time: 13:23. ~23 min left. Let me do the screenshots now (phone first), then desktop, then…",
+   "last_at": "2026-12-21T13:23:15+03:00"
   },
   {
    "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
@@ -1003,5 +1058,5 @@
    "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-21T13:15:58.519639+03:00"
+ "tasks_updated_at": "2026-12-21T13:23:46.441939+03:00"
 }
