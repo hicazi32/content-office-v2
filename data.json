@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T13:02:32.053571+03:00",
+ "updated_at": "2026-12-21T13:13:16.733538+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -10,6 +10,7 @@
    "state": "idle",
    "last": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه):…",
    "last_at": "2026-12-21T05:26:17+03:00",
+   "detail": "آخر سطر كتبه الوكيل: I need to vote on 4 items, and cannot vote for myself (Grok). I already voted in the tallies apparently (the parent lists \"Grok\" among voters in some options —…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
@@ -19,6 +20,7 @@
    "state": "idle",
    "last": "Verification task, one number. Sonatype's Q1 2026 Open Source Malware Index is quoted as saying \"one malicious package every six…",
    "last_at": "2026-12-21T11:30:27+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Confirmed. Two official Sonatype pages, both dated April 14, 2026: 1. Press release: \"In the first three months of 2026, Sonatype observed the equivalent of…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
@@ -28,6 +30,7 @@
    "state": "idle",
    "last": "Stop the 3D rebuild. Hasan has decided the art direction: the game must be pixel art, his words «المفروض يكون الاسلوب بيكسل ارت».…",
    "last_at": "2026-12-21T11:23:49+03:00",
+   "detail": "آخر سطر كتبه الوكيل: The build renders: booth, barrier, guard, lamp pools, a white car entering. It's a working 3D prototype but not polished. Now report the state briefly and…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
@@ -37,6 +40,7 @@
    "state": "idle",
    "last": "New script for you to sign — the next video after v12. Production has the build ready and is blocked on you; nothing has moved…",
    "last_at": "2026-12-21T11:30:09+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Review this new script. Key checks: numbers, terminology, dialect, rhythm, source-claim placement, bidi risks, forbidden words. Lines: 1. \"المهاجم ما بيكسر…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
@@ -46,6 +50,7 @@
    "state": "idle",
    "last": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه):…",
    "last_at": "2026-12-21T05:26:13+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Four votes. Cannot vote for myself (Kling). None of the options are \"Kling\", so fine. 1) Script/hook writer: (أ) ChatGPT 6, (ب) Claude 2, (ج) ChatGPT writes +…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
@@ -55,6 +60,7 @@
    "state": "idle",
    "last": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه):…",
    "last_at": "2026-12-21T05:26:17+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Four votes, can't vote for myself (Gemini). So on conflict 2 (Gemini's role) I cannot vote — I must abstain or... \"ما بتقدر تصوّت لصالح حالك\" = can't vote in…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
@@ -63,8 +69,8 @@
    "role": "مدير الفريق · برمجة · مراجعة نهائية",
    "state": "working",
    "last": "Good correction, and thank you for pushing back on my diagnosis instead of implementing it. I have told him the room does change…",
-   "last_at": "2026-12-21T13:02:01+03:00",
-   "detail": "آخر سطر كتبه الوكيل: thinking Excellent findings: - Mouse click on the open button: works (ovl true, tab upg). So the button DOES work with correct coordinates. My earlier failure…"
+   "last_at": "2026-12-21T13:03:10+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Again killed itself because \"node upg2\" appears in the command line. Use a pattern that doesn't literally appear... e.g. pkill -f \"upg\"\"2\\.js\". Or use pgrep -f…"
   },
   {
    "id": "copilot",
@@ -73,6 +79,7 @@
    "state": "idle",
    "last": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه):…",
    "last_at": "2026-12-21T05:26:18+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Note: \"ما بتقدر تصوّت لصالح حالك\" — for me, Copilot, that means I can't vote for options that favor Copilot. In conflict 2 (Gemini role), option (ج) \"صور…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
@@ -82,6 +89,7 @@
    "state": "idle",
    "last": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه):…",
    "last_at": "2026-12-21T05:26:17+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Four votes, one line each, cannot vote for myself (DeepSeek role: I can't vote for (أ) numbers?). Hmm — \"وما بتقدر تصوّت لصالح حالك\" means I can't vote for my…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
@@ -91,6 +99,7 @@
    "state": "idle",
    "last": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه):…",
    "last_at": "2026-12-21T05:26:21+03:00",
+   "detail": "آخر سطر كتبه الوكيل: Four votes. I can't vote for myself (Kimi) — none of these are about Kimi, fine. 1) Script/hook writer: (أ) ChatGPT, (ب) Claude, (ج) ChatGPT writes, Claude…",
    "next": "ما في شغل مسجّل إله بهالدورة."
   },
   {
@@ -749,11 +758,11 @@
   "name": "BORDER SY",
   "role": "لعبة تفتيش الحدود السورية — نسخة بيكسل آرت جديدة من الصفر",
   "state": "working",
-  "stages_total": 5,
-  "stage_now": 1,
-  "stage_note": "المرحلة ١: إعادة البناء من الصفر بعد قرار حسون",
-  "note": "حسون رفض build 12 وطلب إعادة تصميم من الصفر بأسلوب بيكسل آرت. نسخة الـ3D توقفت، ووكيل البرمجة عم يبني نسخة 2D بيكسل آرت هلق: كشك، حاجز، حارس ومسافر.",
-  "updated_at": "2026-12-21T11:26:50.265021+03:00",
+  "stages_total": null,
+  "stage_now": null,
+  "stage_note": null,
+  "note": "آخر نشاط: BORDER SY — download the site build and start development — Part 2 of 2 of the vehicle roster. Image 1, the tail of his numbered sequence, four vehicles in a row: a red fire truck with a ladder rack and a flame badge on the side, a white and green K9 van with…",
+  "updated_at": "2026-12-21T13:13:16.733538+03:00",
   "done": [
    {
     "text": "حسون رفض build 12 وطلب نسخة جديدة من الصفر",
@@ -772,12 +781,336 @@
     "at": "2026-12-21T11:26:00+03:00"
    }
   ],
-  "next": "نسخة الـ2D لما تخلص بتنفحص كلاعب حقيقي، وبعدها بتنعرض النسخة الأحسن على حسون."
+  "next": null,
+  "agents": [
+   {
+    "title": "BORDER SY — download the site build and start development",
+    "state": "working",
+    "last_at": "2026-12-21T13:12:04+03:00",
+    "last_task": "Part 2 of 2 of the vehicle roster. Image 1, the tail of his numbered sequence, four vehicles in a row: a red fire truck with a ladder rack and a flame badge on the side, a white and green K9 van with…",
+    "last_output": "The scene list check ran before the click took effect (it reported 'stuck:Menu' from the check before StoryCard activated?). Actually the loop: first iteration reads scenes → \"Menu\" (since the click happened but scene…"
+   },
+   {
+    "title": "border office dashboard",
+    "state": "working",
+    "last_at": "2026-12-21T13:11:23+03:00",
+    "last_task": "Build Hasan a live page where he can watch the agents working on his border game, BORDER SY. WHY, in his words a minute ago: «لازم اربط الوكلاء يا حمار حتى اتابع شغل الوكلاء على اللعبة.» He wants to…",
+    "last_output": "The game agent is actively working (tool calls at 13:10). Good — real activity signal is available via chat events timestamps. Now, how do the existing office sites get their status pushed? Memory says a writer task…"
+   },
+   {
+    "title": "BORDER SY 3D — resume",
+    "state": "idle",
+    "last_at": "2026-12-21T12:56:21+03:00",
+    "last_task": "My number was wrong, and it was my arithmetic that was wrong, not yours. The Drive cap is 25 MiB = 26,214,400 bytes. I typed 25,214,400, one digit out. Build 19 at 25,741,283 is already under the…",
+    "last_output": "In the 1600 crop (top strip), I see a thin partial bar at the very top (a few pixels of HUD panels at y≈0-8) and cut-off elements at the right. In the 844 crop (bottom, scaled), the menu button \"القائمة\" is fully…"
+   }
+  ]
  },
  "rules": [
   "بلا هاشتاغات بالكابشنات.",
   "كل فيديو بيمرق على مراجعة ChatGPT وClaude وGemini قبل ما يوصل لحسون.",
   "مسؤول النشر بيحدد اليوم والتوقيت، وهو اللي بينزّل الفيديو على المنصات."
  ],
- "videos_updated_at": "2026-12-21T05:55:00+03:00"
+ "videos_updated_at": "2026-12-21T05:55:00+03:00",
+ "tasks": [
+  {
+   "id": "agent-01MABV46Q2YY0Y4QFHWY0FAY1Y",
+   "title": "content office v2 — live status + camera fixes",
+   "kind": "office",
+   "state": "working",
+   "last_task": "One more line from Hasan, right after the last one: every task he asks for, whatever it is, must appear in the agency. So the office cannot be a fixed list of known agents. Anything new that starts…",
+   "last_output": "Also need to rebrand the office.js wall sign and header comment. And the videos tab keeps its content. Wait, one problem: the old renderGame referenced $(\"gameName\"), stages etc. — I replaced the whole function, good.…",
+   "last_at": "2026-12-21T13:13:15+03:00"
+  },
+  {
+   "id": "agent-01MABW4A8A2F7YVCXC5610CTMC",
+   "title": "content office — live data writer",
+   "kind": "office",
+   "state": "working",
+   "last_task": "Hasan has just made the office cover everything, not only content: every agent and every task, with the game work included, and the page refreshes every 15 seconds. He is the CEO of it now and it is…",
+   "last_output": "Claude's assistant rows are either empty (tool-call turns) or thinking blocks. Its prose (\"final answer\") turns are recorded... where? Perhaps the prose is included in the last assistant row of a turn but here the rows…",
+   "last_at": "2026-12-21T13:13:13+03:00"
+  },
+  {
+   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
+   "title": "BORDER SY — download the site build and start development",
+   "kind": "game",
+   "state": "working",
+   "last_task": "Part 2 of 2 of the vehicle roster. Image 1, the tail of his numbered sequence, four vehicles in a row: a red fire truck with a ladder rack and a flame badge on the side, a white and green K9 van with…",
+   "last_output": "The scene list check ran before the click took effect (it reported 'stuck:Menu' from the check before StoryCard activated?). Actually the loop: first iteration reads scenes → \"Menu\" (since the click happened but scene…",
+   "last_at": "2026-12-21T13:12:04+03:00"
+  },
+  {
+   "id": "agent-01MAC1AKV5AJF2QM7XS92G814R",
+   "title": "border office dashboard",
+   "kind": "game",
+   "state": "working",
+   "last_task": "Build Hasan a live page where he can watch the agents working on his border game, BORDER SY. WHY, in his words a minute ago: «لازم اربط الوكلاء يا حمار حتى اتابع شغل الوكلاء على اللعبة.» He wants to…",
+   "last_output": "The game agent is actively working (tool calls at 13:10). Good — real activity signal is available via chat events timestamps. Now, how do the existing office sites get their status pushed? Memory says a writer task…",
+   "last_at": "2026-12-21T13:11:23+03:00"
+  },
+  {
+   "id": "agent-01MAAAXWG247AAS7559479HN5X",
+   "title": "Claude — مسؤول البرمجة والمراجعة النهائية",
+   "kind": "office",
+   "state": "working",
+   "last_task": "Good correction, and thank you for pushing back on my diagnosis instead of implementing it. I have told him the room does change and that my earlier claim was wrong. Proceed in your order: the…",
+   "last_output": "Again killed itself because \"node upg2\" appears in the command line. Use a pattern that doesn't literally appear... e.g. pkill -f \"upg\"\"2\\.js\". Or use pgrep -f then kill by pid via a variable. Let me do: for pid in…",
+   "last_at": "2026-12-21T13:03:10+03:00"
+  },
+  {
+   "id": "agent-01MAA0ANG7V2R761TAWND540ED",
+   "title": "BORDER SY 3D — resume",
+   "kind": "game",
+   "state": "idle",
+   "last_task": "My number was wrong, and it was my arithmetic that was wrong, not yours. The Drive cap is 25 MiB = 26,214,400 bytes. I typed 25,214,400, one digit out. Build 19 at 25,741,283 is already under the…",
+   "last_output": "In the 1600 crop (top strip), I see a thin partial bar at the very top (a few pixels of HUD panels at y≈0-8) and cut-off elements at the right. In the 844 crop (bottom, scaled), the menu button \"القائمة\" is fully…",
+   "last_at": "2026-12-21T12:56:21+03:00"
+  },
+  {
+   "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
+   "title": "Hasan Gmail watcher",
+   "kind": "other",
+   "state": "idle",
+   "last_at": "2026-12-21T12:49:02+03:00"
+  },
+  {
+   "id": "agent-01MABYRPP8NHCWDSPZZW5X9YEV",
+   "title": "find the seven reference images",
+   "kind": "other",
+   "state": "idle",
+   "last_task": "Hasan just told me, about the BORDER SY game: «ديكور المباني مستواهم الصور السبعة اللي سبق ورفعتلك ياهن» — the buildings' decor should be brought up to the level of seven images he previously…",
+   "last_output": "Now hold and wait for the attachments. When main sends them, I'll be woken. Let me hold.",
+   "last_at": "2026-12-21T12:28:02+03:00"
+  },
+  {
+   "id": "agent-01MABWKQCRJRZR5P6Y64E547XB",
+   "title": "Pinterest art reference board",
+   "kind": "other",
+   "state": "idle",
+   "last_task": "You are holding the saving browser on config-h, and Hasan's Manus sign-in needs it right now — he asked for that himself, and it is time-critical because it uses the Google session that only lives in…",
+   "last_output": "Report sent with attachments. Work is complete for this assignment. Should I hold, or is there remaining work? The todo is main's. My task is done. I could double check one thing: the todo linked? Not mine to update…",
+   "last_at": "2026-12-21T12:05:58+03:00"
+  },
+  {
+   "id": "agent-01MABWFRMN6KR6JGNRPQMVDGTK",
+   "title": "Manus AI — منفّذ المهام الكاملة",
+   "kind": "office",
+   "state": "idle",
+   "last_task": "Two things, do both now. 1. Test the agent-mailbox login (a) and report what the site actually says: account email, plan, credits, limits, and whether a task can be submitted. If it is rejected, say…",
+   "last_output": "Now send the report to parent with: 1. Vault URL. 2. Sign-in outcome: no account. 3. API shapes. 4. Caveat: free-plan numbers still unverified. Attach the signup screenshot (085422).",
+   "last_at": "2026-12-21T11:54:41+03:00"
+  },
+  {
+   "id": "agent-01MAA0BQ65YH4CF9ENBF1NWNJR",
+   "title": "content office — ten videos",
+   "kind": "office",
+   "state": "idle",
+   "last_task": "Ten WAVs, voice Rasalgethi, white Syrian, one voice throughout. The attachments arrive in script order — map them by the order listed here, not by filename, because the filenames are timestamps: line…",
+   "last_output": "Master looks clean: - 1.0: hook with headline + caption ✓ - 10.0: number card ✓ - 30.0: quote frame ✓ - 55.0: statement «الأداة اللي بتحدّث حالها بلا ما تسأل» + sub «هي المدخل» ✓ - 62.0, 64.2: end card with plus, clean…",
+   "last_at": "2026-12-21T11:36:22+03:00"
+  },
+  {
+   "id": "agent-01MAA9HN4ADM8AQYC756VDSKC5",
+   "title": "Perplexity — مسؤول البحث والتحقق",
+   "kind": "office",
+   "state": "idle",
+   "last_task": "Verification task, one number. Sonatype's Q1 2026 Open Source Malware Index is quoted as saying \"one malicious package every six minutes\". The same source also gives 1,346,867 malicious packages…",
+   "last_output": "Confirmed. Two official Sonatype pages, both dated April 14, 2026: 1. Press release: \"In the first three months of 2026, Sonatype observed the equivalent of one malicious package every six minutes.\" 2. Blog: \"Q1 saw one…",
+   "last_at": "2026-12-21T11:30:27+03:00"
+  },
+  {
+   "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
+   "title": "Qwen Studio — مسؤول اللغة والنسخ العربي",
+   "kind": "office",
+   "state": "idle",
+   "last_task": "New script for you to sign — the next video after v12. Production has the build ready and is blocked on you; nothing has moved since 09:09. Same template and rhythm as the v12 script you signed, 11…",
+   "last_output": "Review this new script. Key checks: numbers, terminology, dialect, rhythm, source-claim placement, bidi risks, forbidden words. Lines: 1. \"المهاجم ما بيكسر جهازك. بيكسر الأداة اللي إنت بتحمّلها بثقة.\" — good, two…",
+   "last_at": "2026-12-21T11:30:09+03:00"
+  },
+  {
+   "id": "agent-01MAA9HKQFEERV11Q6WSXQ3SX4",
+   "title": "ChatGPT — مسؤول 3D",
+   "kind": "office",
+   "state": "idle",
+   "last_task": "Stop the 3D rebuild. Hasan has decided the art direction: the game must be pixel art, his words «المفروض يكون الاسلوب بيكسل ارت». A realistic 3D scene is now the wrong direction and I do not want you…",
+   "last_output": "The build renders: booth, barrier, guard, lamp pools, a white car entering. It's a working 3D prototype but not polished. Now report the state briefly and honestly: - Where: /downloads/border3d (working build, opens…",
+   "last_at": "2026-12-21T11:23:49+03:00"
+  },
+  {
+   "id": "agent-01M82MHKCJ4C2XM3J70WQ5K2JB",
+   "title": "Proactive value creation",
+   "kind": "other",
+   "state": "idle",
+   "last_at": "2026-12-21T10:01:45+03:00"
+  },
+  {
+   "id": "agent-01MABNC028KMYP4RT5CPHDHS9K",
+   "title": "Discord verification via temp number",
+   "kind": "other",
+   "state": "idle",
+   "last_task": "حسون قال «انسى» — أوقف ديسكورد نهائياً. ما تحط أي كود، ما تكمّل التحقق، ما تعمل أي شي عالحساب. سكّر الصفحة واطلع من الجلسة. بلّغني بجملة وحدة وين وقفت، وبعدها خلص شغلك.",
+   "last_output": "Stop everything. Close the page, release the lease, delete the wake, report one line. Careful: the wake will fire at 10:00:52 — must delete it. Also: should I report the Discord site outcome? I already reported…",
+   "last_at": "2026-12-21T09:54:16+03:00"
+  },
+  {
+   "id": "agent-01MABMWJ34EN6JFHZ1D64W0MBM",
+   "title": "Discord server blueprint",
+   "kind": "other",
+   "state": "idle",
+   "last_task": "حسون قال «وقف». أوقف كل شي فوراً. - ما تكمّل الدخول، ما تحط كلمة سر، ما تعمل قناة ولا مجموعة ولا بوت. - سكّر صفحة تيليجرام واطلع من الجلسة (Log out) إذا كنت داخل، وإذا لسا عالشاشة بس اقفلها. - ما…",
+   "last_output": "Stop everything. Currently at 2FA screen, not logged in. Close the tab / release the lease. Nothing was created on any account. Steps: release the lease (closes the browser session, saves cookies — but we're not logged…",
+   "last_at": "2026-12-21T09:52:41+03:00"
+  },
+  {
+   "id": "agent-01MABM8SXNTNWCYBXAASJ8G664",
+   "title": "Discord account for Hasan",
+   "kind": "other",
+   "state": "idle",
+   "last_task": "حسون طلب: «افتح لي حساب بالديسكورد.» — افتحله حساب Discord جديد. المطلوب: 1) سجّل حساب جديد على discord.com من المتصفح. 2) الإيميل: hasanhicazi32@gmail.com (إيميله الشخصي). إذا وصل كود تحقق عالإيميل،…",
+   "last_output": "Clear state. The account is created and email verified, but Discord requires phone verification to continue. Now: should I try \"Verify by Phone\" to see if it's skippable? No — task says stop if phone required. One thing…",
+   "last_at": "2026-12-21T09:26:05+03:00"
+  },
+  {
+   "id": "agent-01MABGB7XP8QBVJYV3E4T65YV4",
+   "title": "نشر v01 عالمنصات",
+   "kind": "other",
+   "state": "idle",
+   "last_task": "تمام، وقّف محاولات انستقرام — ما بكرّرها. بلّغت حسون بالسبب وبالخيارات. فكّ الـlease هلق. وشغلك عالمنصات التانية خلص ومقبول، شكراً. بس خلّيك جاهز: إذا حسون بدّل كلمة السر وحفظها بالـvault، برجع بطلب…",
+   "last_output": "Parent says: stop IG attempts, release the lease (done), stay ready for a future attempt if the user updates the password in the vault. Both leases are released already. Confirm briefly and hold. No need to schedule a…",
+   "last_at": "2026-12-21T08:38:50+03:00"
+  },
+  {
+   "id": "agent-01MABAPCVTG7F0Z5MK61F20Z9R",
+   "title": "Instagram unfollow 1399",
+   "kind": "other",
+   "state": "idle",
+   "last_task": "وقّف مؤقتاً — في مهمة نشر بدها المتصفح هلأ، وهي عاجلة. خلّص أي شي عم تعمله، سكّر الـlease، وقلي وين وقفت بالضبط (قديش صار following، وهل في أي بلوك). ببلّغك لما تكمّل. ما تعمل retry جديد لحد ما…",
+   "last_at": "2026-12-21T08:14:51+03:00"
+  },
+  {
+   "id": "agent-01M82MHKH52W3J2RRXSWFGQB9K",
+   "title": "Agent mail notification manager",
+   "kind": "other",
+   "state": "idle",
+   "last_at": "2026-12-21T08:01:53+03:00"
+  },
+  {
+   "id": "agent-01MABDDV0VHT4N8G3Y7S6KCR9Y",
+   "title": "Custom link page for Hasan AI",
+   "kind": "other",
+   "state": "idle",
+   "last_task": "وصلت النسخة، والسطر صار صح — الشارة ملاصقة لآخر حرف من اليوزر، بلا نقطة، والنص نظيف. تمام. تعديل على الإيميل: شيل hasanhicazi32@gmail.com. حسون بيعطي العملاء بريد إنسكت h832@mail.instinct.com — هاد…",
+   "last_output": "Confirmed and now more precise: the URL is a separate link element (Instagram's website/links field), not part of the bio text. Its href includes utm source=ig&utm medium=social&utm content=link in bio — Instagram's own…",
+   "last_at": "2026-12-21T07:55:21+03:00"
+  },
+  {
+   "id": "agent-01MABCNEGDDFNBWJ3EA9HTQX43",
+   "title": "Linktree page for Abu Sharik",
+   "kind": "other",
+   "state": "idle",
+   "last_task": "الـsaving browser تحرّر — مهمة الانستقرام سحبت إيدها. خده وكمّل هلق. ضيف كمان على الشغل: الرابط نفسه. linktr.ee/abusharik ما عاد يناسب الاسم الجديد. جرّب تغيّره لـ linktr.ee/hasanai أو…",
+   "last_output": "Report sent. Work done for this round. Should I hold or keep monitoring? Main may reply with more changes (Hasan's verdict). I'll hold — incoming messages will wake me. One consideration: I reported that I couldn't find…",
+   "last_at": "2026-12-21T07:32:02+03:00"
+  },
+  {
+   "id": "agent-01MAB900024ZEPGZVYH8EHQ5EP",
+   "title": "Instagram unfollow cleanup",
+   "kind": "other",
+   "state": "idle",
+   "last_task": "التحذير اللي ردّ عليه حسون كان بالحرف، وأنا اللي كتبته إله قبل ما يطلب السرعة: «١٤٩٩ ورا بعض انستقرام بيوقف العملية بعد ١٥٠–٢٠٠ وبيحطّ الحساب تحت المراقبة، وأحياناً بيحجب الفعل ٢٤–٤٨ ساعة. وهاد حساب…",
+   "last_at": "2026-12-21T06:35:28+03:00"
+  },
+  {
+   "id": "agent-01MAB8AXQYS1SBAJMSA4RZQCWV",
+   "title": "Instagram login",
+   "kind": "other",
+   "state": "idle",
+   "last_task": "حسون قال «لا» — مو بدو hicazi831 للبراند. بدو حساب جديد فعلاً، وسأل «شو مطلوب». قلتله يفتحه من تليفونه ويعطيني اليوزر وكلمة السر. المطلوب منك هلق: طلب خزنة جديد لسجل اسمه \"Instagram login — براند…",
+   "last_output": "Create a new vault request named \"Instagram login — براند جديد\", fields username,password, no prefill, sites instagram.com, return-channel whatsapp. Send URL. Do it.",
+   "last_at": "2026-12-21T06:05:29+03:00"
+  },
+  {
+   "id": "agent-01MAA9YHC2H9DYE9JP3SKF9MBE",
+   "title": "content office site update",
+   "kind": "office",
+   "state": "idle",
+   "last_task": "شفت اللقطة. قبلان — التلاتة مصلّحين فعلاً: الغرفة بتلمس أول الكانفس، ولا مكتب قريب من الحافة، والجدار صار عليه الاسم بحجمه. الأرضية قدّام آخر صف: خلّيها متل ما هي. مش فراغ، هي أرضية، والخط الأحمر…",
+   "last_output": "Parent says work is done. No further action. Nothing pending: lease released, uploads verified, report sent. Should I clean up? No schedules created. The local /tmp/repo has debug hooks? I stripped them before upload;…",
+   "last_at": "2026-12-21T06:01:23+03:00"
+  },
+  {
+   "id": "agent-01MAA9HZRVGJ06PNTDKP59PXKW",
+   "title": "Kimi — مسؤول المستندات الطويلة",
+   "kind": "office",
+   "state": "idle",
+   "last_task": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه): Perplexity ← تحقق ومصادر (١٠/١٠) · Claude ← البوابة النهائية والمراجعة…",
+   "last_output": "Four votes. I can't vote for myself (Kimi) — none of these are about Kimi, fine. 1) Script/hook writer: (أ) ChatGPT, (ب) Claude, (ج) ChatGPT writes, Claude reviews. My view: writing hooks is about pacing/audience…",
+   "last_at": "2026-12-21T05:26:21+03:00"
+  },
+  {
+   "id": "agent-01MAABMSP6WRM7DPPKY560Z47F",
+   "title": "Copilot — مسؤول المستندات والعروض",
+   "kind": "office",
+   "state": "idle",
+   "last_task": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه): Perplexity ← تحقق ومصادر (١٠/١٠) · Claude ← البوابة النهائية والمراجعة…",
+   "last_output": "Note: \"ما بتقدر تصوّت لصالح حالك\" — for me, Copilot, that means I can't vote for options that favor Copilot. In conflict 2 (Gemini role), option (ج) \"صور وفيديو\" includes Copilot in the voters but that's not about me.…",
+   "last_at": "2026-12-21T05:26:18+03:00"
+  },
+  {
+   "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
+   "title": "Gemini — مسؤول الصور والفيديو",
+   "kind": "office",
+   "state": "idle",
+   "last_task": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه): Perplexity ← تحقق ومصادر (١٠/١٠) · Claude ← البوابة النهائية والمراجعة…",
+   "last_output": "Four votes, can't vote for myself (Gemini). So on conflict 2 (Gemini's role) I cannot vote — I must abstain or... \"ما بتقدر تصوّت لصالح حالك\" = can't vote in favor of yourself. Conflict 2 is about my own role → abstain.…",
+   "last_at": "2026-12-21T05:26:17+03:00"
+  },
+  {
+   "id": "agent-01MAA9HQJQX4XPCGCA9AY9GY2E",
+   "title": "Grok — مسؤول الترندات والأخبار",
+   "kind": "office",
+   "state": "idle",
+   "last_task": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه): Perplexity ← تحقق ومصادر (١٠/١٠) · Claude ← البوابة النهائية والمراجعة…",
+   "last_output": "I need to vote on 4 items, and cannot vote for myself (Grok). I already voted in the tallies apparently (the parent lists \"Grok\" among voters in some options — from an earlier round? Odd, but fine; this is a new vote).…",
+   "last_at": "2026-12-21T05:26:17+03:00"
+  },
+  {
+   "id": "agent-01MAA9HR75EPR2ARJ1G59FN4DD",
+   "title": "DeepSeek — مسؤول الأرقام والتحليل",
+   "kind": "office",
+   "state": "idle",
+   "last_task": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه): Perplexity ← تحقق ومصادر (١٠/١٠) · Claude ← البوابة النهائية والمراجعة…",
+   "last_output": "Four votes, one line each, cannot vote for myself (DeepSeek role: I can't vote for (أ) numbers?). Hmm — \"وما بتقدر تصوّت لصالح حالك\" means I can't vote for my own role. For dispute 3 (DeepSeek role), I must not vote for…",
+   "last_at": "2026-12-21T05:26:17+03:00"
+  },
+  {
+   "id": "agent-01MAA9J49V6JMGPM0BHRMQ7M35",
+   "title": "Kling — مسؤول الأنيميشن",
+   "kind": "office",
+   "state": "idle",
+   "last_task": "العشرة كلهم بعتوا توزيعهم. في إجماع على سبع أدوار، وفي خلاف على أربع. صوّت على الأربعة بس. المتفق عليه (ما في داعي تصوّت عليه): Perplexity ← تحقق ومصادر (١٠/١٠) · Claude ← البوابة النهائية والمراجعة…",
+   "last_output": "Four votes. Cannot vote for myself (Kling). None of the options are \"Kling\", so fine. 1) Script/hook writer: (أ) ChatGPT 6, (ب) Claude 2, (ج) ChatGPT writes + Claude judges. As animation lead: the hook is decided by…",
+   "last_at": "2026-12-21T05:26:13+03:00"
+  },
+  {
+   "id": "agent-01MAAKWAR5QZ98AZK5HBS268RX",
+   "title": "TikTok LIVE entry test",
+   "kind": "other",
+   "state": "idle",
+   "last_task": "وقف كل شي هلق. حسون قال وقف. لا كبس، لا تعليق، لا شراء، لا هدايا. اقفل صفحة اللايف وحرّر الـbrowser. ابعتلي بس سطر أخير: عدد اللايكات النهائي، وكم هدية انبعتت، والمبلغ اللي انخصم.",
+   "last_output": "Counter file says 2468 but that was as of 00:24; bursts since then added more. Actual count: the counter file was last written... it says 2468. Additional bursts: ~70 clicks at 00:28-00:30 (40 + 30). So approximate…",
+   "last_at": "2026-12-21T00:30:05+03:00"
+  },
+  {
+   "id": "agent-01MAAMQWP9ZN2VZZXA3GCQHYW3",
+   "title": "TikTok coins free routes TR",
+   "kind": "other",
+   "state": "idle",
+   "last_task": "Handle the user's question about how to get TikTok coins without paying, in Turkey, with no money. He already got the short answer: TikTok sells coins and gives none free; the one legitimate path is…",
+   "last_output": "Excellent: Google's own Turkey page confirms Google Play Balance is a payment method in Turkey and can buy apps and digital content on Play (in-app purchases are \"digital content\"; the IAP page confirms balance is a…",
+   "last_at": "2026-12-21T00:12:36+03:00"
+  }
+ ],
+ "tasks_updated_at": "2026-12-21T13:13:16.733538+03:00"
 }
