@@ -1,4 +1,4 @@
-<!-- build 2026-12-21T05:34Z brand-colours -->
+<!-- build 2026-12-21T11:40Z low-walls-360-live -->
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -108,12 +108,21 @@
   .lbl.unk{border-color:rgba(255,197,49,.55);opacity:.85}
   .lbl.unk .ld{background:#ffc531;box-shadow:0 0 7px rgba(255,197,49,.7)}
   .hint{
-    position:absolute;z-index:3;bottom:calc(10px + var(--barH));inset-inline-start:50%;transform:translateX(50%);
+    position:absolute;z-index:3;top:14px;inset-inline-start:50%;transform:translateX(50%);
     font-size:10.5px;color:#c9c9d1;background:rgba(8,8,11,.7);
     border:1px solid var(--line);border-radius:999px;padding:5px 11px;
     transition:opacity .5s;pointer-events:none;
   }
   .hint.gone{opacity:0}
+  /* camera controls: pinch and wheel both work, these make the zoom obvious on a phone */
+  .stageui{position:absolute;z-index:3;inset-inline-end:10px;top:12px;display:flex;gap:6px}
+  .zbtn{
+    width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(10,10,14,.74);color:#f3f3f5;font-size:19px;line-height:1;font-family:inherit;
+    display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);padding:0;
+  }
+  .zbtn:active{background:rgba(224,27,43,.24);border-color:rgba(224,27,43,.55)}
+  .zbtn.wide{width:auto;padding:0 12px;font-size:12px;font-weight:700}
   .agentlist{margin:14px 0 0;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:10px 14px;background:rgba(255,255,255,.02)}
   .agentlist summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:4px 0}
   .stage .nogl{
@@ -291,7 +300,12 @@
     <div class="stage" id="stage">
       <canvas id="scene"></canvas>
       <div class="labels" id="labels"></div>
-      <div class="hint" id="hint">اسحب بإصبعك للف المكتب</div>
+      <div class="hint" id="hint">اسحب للف المكتب ٣٦٠° · قرّب بإصبعين</div>
+      <div class="stageui">
+        <button class="zbtn" id="zoomIn" type="button" aria-label="تكبير">+</button>
+        <button class="zbtn" id="zoomOut" type="button" aria-label="تصغير">−</button>
+        <button class="zbtn wide" id="zoomReset" type="button" aria-label="إرجاع الكاميرا">إرجاع</button>
+      </div>
     </div>
     <details class="agentlist hide" id="agentListBox"><summary>قائمة الوكلاء</summary><div id="agentList"></div></details>
 
@@ -320,7 +334,8 @@
 
   <footer>
     اللمبة فوق كل مكتب بتضي لما الوكيل يشتغل على مهمة، وبتنطفي لما يكون فاضي.<br>
-    البيانات تُقرأ من ملف <code>data.json</code>. «غير متوفر» تعني إنه الملف أو الرقم مش موجود فعلاً، و«غير معروف» تعني إنه الحقل ناقص بالبيانات.
+    البيانات تُقرأ من ملف <code>data.json</code> كل ١٥ ثانية، وبتنكتب من سجل شغل الوكلاء الحقيقي.
+    اللمبة الحمرا بتضي بس لما في شغل فعلي مسجّل؛ و«غير معروف» بتعني إنه ما في إشارة حقيقية لهالوكيل بهالدورة.
   </footer>
 </main>
 
@@ -333,7 +348,7 @@
 </nav>
 
 <script src="three.min.js?v=2026-12-20T10:05Z"></script>
-<script src="office.js?v=2026-12-20T21:25Z"></script>
+<script src="office.js?v=2026-12-21T11:40Z"></script>
 <script>
 (function(){
   "use strict";
@@ -475,6 +490,10 @@
     } else if (kind === "error"){
       b.className = "banner show";
       b.textContent = "تعذّر تحميل بيانات المكتب. جرّب زر «تحديث».";
+    } else if (kind === "stale"){
+      b.className = "banner show";
+      b.textContent = "بيانات المكتب قديمة: آخر تحديث " + relTime(state.data && state.data.updated_at) +
+        ". اللي مكتوب تحت هو آخر شي مسجّل، مو بالضرورة شو عم يصير هلق.";
     } else b.textContent = "";
   }
 
@@ -484,14 +503,16 @@
       dot.className = "dot bad"; txt.textContent = "ما في بيانات"; return;
     }
     var d = new Date(state.data.updated_at);
-    var hours = (Date.now() - d.getTime()) / 3600000;
-    var stale = !isFinite(hours) || hours > STALE_HOURS;
+    var mins = (Date.now() - d.getTime()) / 60000;
+    var stale = !isFinite(mins) || mins > 20;
+    var agents = rows(state.data.agents);
+    var working = agents.filter(function(a){ return a && a.state === "working"; }).length;
     dot.className = "dot" + (state.source === "cache" ? " bad" : (stale ? " stale" : ""));
-    var label = "آخر تحديث للبيانات: " + relTime(state.data.updated_at);
+    var label = (working ? working + " شغالين الآن" : "ما في وكيل شغال الآن") + " · " +
+      "بيانات المكتب " + (mins < 1 ? "محدّثة هلق" : relTime(state.data.updated_at));
     if (state.source === "cache") label += " · نسخة محفوظة";
-    else if (stale) label += " · البيانات قديمة";
     txt.textContent = label;
-    setBanner(state.source === "cache" ? "cache" : null);
+    setBanner(state.source === "cache" ? "cache" : (stale ? "stale" : null));
     publishNote();
   }
 
@@ -720,7 +741,9 @@
       '<div class="stat white"><b>' + counts.published + '</b><span>منشور</span></div>' +
       '<div class="stat"><b>' + counts.rejected + '</b><span>مرفوض</span></div>';
 
-    $("videosCount").textContent = vids.length ? vids.length + " فيديو" : "";
+    $("videosCount").textContent = vids.length
+      ? vids.length + " فيديو" + (state.data.videos_updated_at ? " · آخر تحديث " + relTime(state.data.videos_updated_at) : "")
+      : "";
     $("tabNVideos").textContent = vids.length ? vids.length : "";
 
     var filters = [["all","الكل"],["working","قيد العمل"],["rejected","مرفوض"],["scheduled","مجدول"],["published","منشور"]];
@@ -829,6 +852,12 @@
     renderVideos();
   });
 
+  function officeEvt(name, detail){ document.dispatchEvent(new CustomEvent(name, {detail: detail})); }
+  var zi = $("zoomIn"), zo = $("zoomOut"), zr = $("zoomReset");
+  if (zi) zi.addEventListener("click", function(){ officeEvt("officezoom", 1); });
+  if (zo) zo.addEventListener("click", function(){ officeEvt("officezoom", -1); });
+  if (zr) zr.addEventListener("click", function(){ officeEvt("officereset"); });
+
   $("refresh").addEventListener("click", function(){
     $("freshText").textContent = "جارٍ التحديث…";
     load();
@@ -874,7 +903,9 @@
   window.addEventListener("hashchange", function(){
     setView(location.hash === "#videos" ? "videos" : (location.hash === "#game" ? "game" : "agents"));
   });
-  setInterval(function(){ if (!document.hidden) load(); }, 60000);
+  /* he asked for 15 seconds: the file is fetched fresh each time and the clock above it is
+     recomputed every tick, so the office never shows a time it has not checked */
+  setInterval(function(){ if (!document.hidden) load(); }, 15000);
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) load(); });
   window.addEventListener("online", load);
 })();

@@ -1,4 +1,4 @@
-/* build 2026-12-21T05:59Z phone-fill-2 */
+/* build 2026-12-21T11:40Z low-walls-360-live */
 /* مكتب المحتوى — مشهد ثلاثي الأبعاد (office.js) */
 (function(){
   "use strict";
@@ -669,11 +669,12 @@
 
   function buildRoom(scene, narrow){
     var g = new T.Group(); scene.add(g);
-    var W = 18, D = 12.4, H = 3.3;
-    /* a portrait camera sits high above the room and looks down, so it sees over the
-       back wall into nothing: the walls go up on a phone, and the floor runs forward
-       past the frame, so the room fills the screen instead of floating in black. */
-    var wallH = narrow ? H + 6.6 : H;
+    var W = 18, D = 12.4, H = 2.5;
+    /* dollhouse room: the walls stop at H. On a phone they used to double in height, which
+       turned the office into a deep pit with the desks down at the bottom of it. Each wall
+       now lives in its own group and hides the moment the camera crosses to its outside,
+       so no wall can ever stand between the camera and a desk, from any angle. */
+    var wallH = H;
 
     var ft = floorTex(); ft.wrapS = ft.wrapT = T.RepeatWrapping; ft.repeat.set(5,4);
     var floor = new T.Mesh(new T.PlaneGeometry(W, narrow ? D + 9 : D), std(0xf2f3f6, 0.9, 0.03, {map:ft}));
@@ -682,15 +683,11 @@
     var ceil = new T.Mesh(new T.PlaneGeometry(W,D), std(0x24252d, 0.95, 0.04));
     ceil.rotation.x = Math.PI/2; ceil.position.y = H; g.add(ceil);
 
-    var lampMat = new T.MeshBasicMaterial({color:0xffe4c8, toneMapped:false});
+    /* warm pools of light baked on the floor. The ceiling fixtures are gone: with the room
+       open at the top they read as planks floating in the dark. */
     var roomGlow = glowTex();
     for (var px = -1; px <= 1; px += 2){
       for (var pz = 0; pz < 2; pz++){
-        var pan = new T.Mesh(new T.BoxGeometry(1.7, 0.04, 0.26), lampMat);
-        pan.position.set(px*3.6, H - 0.06, -3.4 + pz*6.2); g.add(pan);
-        var frame = new T.Mesh(new T.BoxGeometry(1.9, 0.035, 0.4), std(0x22232a, 0.6, 0.4));
-        frame.position.set(px*3.6, H - 0.035, -3.4 + pz*6.2); g.add(frame);
-        /* baked pool of warm light on the floor, standing in for the removed downlight */
         var pl = new T.Mesh(new T.PlaneGeometry(3.6, 3.6), new T.MeshBasicMaterial({map:roomGlow, color:0xffd9b8, transparent:true, opacity:0.20, depthWrite:false, blending:T.AdditiveBlending}));
         pl.rotation.x = -Math.PI/2; pl.position.set(px*3.6, 0.016, -3.4 + pz*6.2); g.add(pl);
       }
@@ -698,37 +695,42 @@
 
     var wallMat = std(0x191a20, 0.9, 0.04);
     var wallMat2 = std(0x14151a, 0.92, 0.04);
-    function wall(w,h,d,x,y,z,mat){
-      var m = new T.Mesh(new T.BoxGeometry(w,h,d), mat || wallMat);
-      m.position.set(x,y,z); m.receiveShadow = true; g.add(m); return m;
-    }
-    /* back wall with window 9 wide, 0.9..2.6 */
-    wall(4.5, wallH, 0.28, -6.75, wallH/2, -D/2, wallMat);
-    wall(4.5, wallH, 0.28, 6.75, wallH/2, -D/2, wallMat);
-    wall(9.0, 0.9, 0.28, 0, 0.45, -D/2, wallMat2);
-    wall(9.0, wallH-2.6, 0.28, 0, (wallH+2.6)/2, -D/2, wallMat2);
-    /* side walls */
-    wall(0.28, wallH, D, -W/2, wallH/2, 0, wallMat);
-    wall(0.28, wallH, D, W/2, wallH/2, 0, wallMat);
-    /* skirting: grounds the walls against the floor */
     var skirtMat = std(0x2b2d36, 0.6, 0.15);
-    wall(W - 0.1, 0.16, 0.05, 0, 0.08, -D/2 + 0.165, skirtMat);
-    wall(0.05, 0.16, D - 0.1, -W/2 + 0.165, 0.08, 0, skirtMat);
-    wall(0.05, 0.16, D - 0.1, W/2 - 0.165, 0.08, 0, skirtMat);
 
-    var city = new T.Mesh(new T.PlaneGeometry(8.9, 1.7), new T.MeshBasicMaterial({map:cityTex(), toneMapped:false}));
-    city.position.set(0, 1.75, -D/2 + 0.15); g.add(city);
-    var glass = new T.Mesh(new T.PlaneGeometry(9.0, 1.72), new T.MeshBasicMaterial({color:0x9fc4e0, transparent:true, opacity:0.06}));
-    glass.position.set(0, 1.75, -D/2 + 0.19); g.add(glass);
-    for (var mx = -2; mx <= 2; mx++){
-      var mull = new T.Mesh(new T.BoxGeometry(0.05, 1.75, 0.09), std(0x24252b, 0.5, 0.6));
-      mull.position.set(mx*1.78, 1.75, -D/2 + 0.18); g.add(mull);
+    function wgroup(){ var wg = new T.Group(); g.add(wg); return wg; }
+    function wbox(root, w,h,d, x,y,z, mat){
+      var m = new T.Mesh(new T.BoxGeometry(w,h,d), mat || wallMat);
+      m.position.set(x,y,z); m.receiveShadow = true; root.add(m); return m;
     }
-    wall(9.0, 0.07, 0.32, 0, 0.9, -D/2 + 0.02, std(0x2c2d34, 0.6, 0.3));
-    wall(9.0, 0.06, 0.3, 0, 2.61, -D/2 + 0.02, std(0x2c2d34, 0.6, 0.3));
+    var backG = wgroup(), leftG = wgroup(), rightG = wgroup();
+
+    /* back wall with a window 0.85..1.75, kept inside the new height */
+    var winB = 0.85, winT = 1.75, winH = winT - winB, winY = (winB + winT)/2;
+    wbox(backG, 4.5, wallH, 0.28, -6.75, wallH/2, -D/2, wallMat);
+    wbox(backG, 4.5, wallH, 0.28, 6.75, wallH/2, -D/2, wallMat);
+    wbox(backG, 9.0, winB, 0.28, 0, winB/2, -D/2, wallMat2);
+    wbox(backG, 9.0, wallH - winT, 0.28, 0, (wallH + winT)/2, -D/2, wallMat2);
+    /* side walls */
+    wbox(leftG, 0.28, wallH, D, -W/2, wallH/2, 0, wallMat);
+    wbox(rightG, 0.28, wallH, D, W/2, wallH/2, 0, wallMat);
+    /* skirting: grounds the walls against the floor */
+    wbox(backG, W - 0.1, 0.16, 0.05, 0, 0.08, -D/2 + 0.165, skirtMat);
+    wbox(leftG, 0.05, 0.16, D - 0.1, -W/2 + 0.165, 0.08, 0, skirtMat);
+    wbox(rightG, 0.05, 0.16, D - 0.1, W/2 - 0.165, 0.08, 0, skirtMat);
+
+    var city = new T.Mesh(new T.PlaneGeometry(8.9, winH - 0.04), new T.MeshBasicMaterial({map:cityTex(), toneMapped:false}));
+    city.position.set(0, winY, -D/2 + 0.15); backG.add(city);
+    var glass = new T.Mesh(new T.PlaneGeometry(9.0, winH), new T.MeshBasicMaterial({color:0x9fc4e0, transparent:true, opacity:0.06}));
+    glass.position.set(0, winY, -D/2 + 0.19); backG.add(glass);
+    for (var mx = -2; mx <= 2; mx++){
+      var mull = new T.Mesh(new T.BoxGeometry(0.05, winH, 0.09), std(0x24252b, 0.5, 0.6));
+      mull.position.set(mx*1.78, winY, -D/2 + 0.18); backG.add(mull);
+    }
+    wbox(backG, 9.0, 0.07, 0.32, 0, winB, -D/2 + 0.02, std(0x2c2d34, 0.6, 0.3));
+    wbox(backG, 9.0, 0.06, 0.3, 0, winT, -D/2 + 0.02, std(0x2c2d34, 0.6, 0.3));
 
     var led = new T.MeshBasicMaterial({color:0xc8152a, toneMapped:false});
-    var l1 = new T.Mesh(new T.BoxGeometry(9.0, 0.04, 0.04), led); l1.position.set(0, 2.7, -D/2 + 0.17); g.add(l1);
+    var l1 = new T.Mesh(new T.BoxGeometry(9.0, 0.04, 0.04), led); l1.position.set(0, 1.84, -D/2 + 0.17); backG.add(l1);
     /* single red accent above the window; the room-wide neon frame read as a racetrack */
 
     var signTex = cv(1024,256,function(x,w,h){
@@ -737,61 +739,47 @@
       x.fillText("مكتب المحتوى", w/2, h/2 - 8);
       x.fillStyle = "#e01b2b"; x.fillRect(w/2 - 150, h/2 + 62, 300, 9);
     });
-    var sign = new T.Mesh(new T.PlaneGeometry(2.9, 0.72), new T.MeshBasicMaterial({map:signTex, transparent:true, toneMapped:false}));
-    sign.position.set(0, 2.95, -D/2 + 0.17); g.add(sign);
-    /* one sign, not two: on a phone the big one above carries the name */
-    if (narrow) sign.visible = false;
-    /* the phone camera looks down over the back wall, so the wall runs higher there and
-       carries a second, bigger sign: an empty grey slab reads as a mistake */
-    if (narrow){
-      var bigTex = cv(1024,256,function(x,w,h){
-        x.clearRect(0,0,w,h);
-        x.fillStyle = "#f4f4f6"; x.font = "800 160px Tahoma, Arial"; x.textAlign = "center"; x.textBaseline = "middle";
-        x.fillText("مكتب المحتوى", w/2, h/2 - 12);
-        x.fillStyle = "#e01b2b"; x.fillRect(w/2 - 250, h/2 + 74, 500, 12);
-      });
-      var bigSign = new T.Mesh(new T.PlaneGeometry(6.4, 1.6), new T.MeshBasicMaterial({map:bigTex, transparent:true, toneMapped:false}));
-      bigSign.position.set(0, 5.1, -D/2 + 0.17); g.add(bigSign);
-    }
+    var sign = new T.Mesh(new T.PlaneGeometry(2.5, 0.62), new T.MeshBasicMaterial({map:signTex, transparent:true, toneMapped:false}));
+    sign.position.set(0, 2.16, -D/2 + 0.17); backG.add(sign);
 
-    /* left wall: shelves, whiteboard, poster */
+    /* left wall: shelves, whiteboard, poster, clock */
     var shelfMat = std(0x27282f, 0.7, 0.25);
     function shelfRow(y, z0, len){
       var sh = new T.Mesh(new T.BoxGeometry(0.34, 0.06, len), shelfMat);
-      sh.position.set(-W/2 + 0.22, y, z0); sh.castShadow = true; g.add(sh);
+      sh.position.set(-W/2 + 0.22, y, z0); sh.castShadow = true; leftG.add(sh);
       var n = Math.floor(len / 0.28);
       for (var i=0;i<n;i++){
         var bh = 0.18 + (i%3)*0.04;
         var bk = new T.Mesh(new T.BoxGeometry(0.2, bh, 0.2), std([0x8c1a24,0x3a3a44,0x6b6b74,0x9a7b3a][i%4], 0.85, 0.03));
         bk.position.set(-W/2 + 0.24, y + 0.03 + bh/2, z0 - len/2 + 0.2 + i*0.28);
-        bk.castShadow = true; g.add(bk);
+        bk.castShadow = true; leftG.add(bk);
       }
     }
-    shelfRow(1.7, -4.6, 3.0);
-    shelfRow(2.35, -4.6, 3.0);
-    shelfRow(1.7, -0.9, 1.8);
+    shelfRow(1.12, -4.6, 3.0);
+    shelfRow(1.60, -4.6, 3.0);
+    shelfRow(1.12, -0.9, 1.8);
 
-    var wbf = new T.Mesh(new T.BoxGeometry(0.08, 1.2, 2.1), std(0x27282f, 0.6, 0.4));
-    wbf.position.set(-W/2 + 0.17, 1.65, 3.0); g.add(wbf);
-    var wb = new T.Mesh(new T.BoxGeometry(0.04, 1.08, 1.98), std(0xc7cad2, 0.92, 0.02));
-    wb.position.set(-W/2 + 0.22, 1.65, 3.0); g.add(wb);
+    var wbf = new T.Mesh(new T.BoxGeometry(0.08, 1.02, 2.1), std(0x27282f, 0.6, 0.4));
+    wbf.position.set(-W/2 + 0.17, 1.28, 3.0); leftG.add(wbf);
+    var wb = new T.Mesh(new T.BoxGeometry(0.04, 0.92, 1.98), std(0xc7cad2, 0.92, 0.02));
+    wb.position.set(-W/2 + 0.22, 1.28, 3.0); leftG.add(wb);
     for (var li=0; li<5; li++){
-      var line = new T.Mesh(new T.BoxGeometry(0.012, 0.04, 1.35 - li*0.14), new T.MeshBasicMaterial({color: li===0?0xd0202f:0x8f9098, toneMapped:false}));
-      line.position.set(-W/2 + 0.245, 2.05 - li*0.2, 3.0 + (li%2 ? 0.14 : -0.05));
-      g.add(line);
+      var line = new T.Mesh(new T.BoxGeometry(0.012, 0.035, 1.35 - li*0.14), new T.MeshBasicMaterial({color: li===0?0xd0202f:0x8f9098, toneMapped:false}));
+      line.position.set(-W/2 + 0.245, 1.62 - li*0.16, 3.0 + (li%2 ? 0.14 : -0.05));
+      leftG.add(line);
     }
-    var poster = new T.Mesh(new T.PlaneGeometry(0.85, 1.28), new T.MeshBasicMaterial({map:posterTex(), toneMapped:false}));
-    poster.rotation.y = Math.PI/2; poster.position.set(-W/2 + 0.18, 1.9, 0.9); g.add(poster);
+    var poster = new T.Mesh(new T.PlaneGeometry(0.75, 1.1), new T.MeshBasicMaterial({map:posterTex(), toneMapped:false}));
+    poster.rotation.y = Math.PI/2; poster.position.set(-W/2 + 0.18, 1.32, 0.9); leftG.add(poster);
 
-    var clock = new T.Group(); clock.position.set(-W/2 + 0.19, 2.7, 5.4); clock.rotation.y = Math.PI/2; g.add(clock);
+    var clock = new T.Group(); clock.position.set(-W/2 + 0.19, 2.08, 5.4); clock.rotation.y = Math.PI/2; leftG.add(clock);
     var rim2 = new T.Mesh(new T.CylinderGeometry(0.2,0.2,0.045,24), std(0x27282f, 0.5, 0.5)); rim2.rotation.x = Math.PI/2; clock.add(rim2);
     var face = new T.Mesh(new T.CircleGeometry(0.175, 24), std(0xf0efe9, 0.8, 0)); face.position.z = 0.028; clock.add(face);
     var hh = new T.Mesh(new T.BoxGeometry(0.018, 0.09, 0.01), std(0x111114, 0.6, 0)); hh.position.set(0, 0.04, 0.036); clock.add(hh);
     var mm = new T.Mesh(new T.BoxGeometry(0.013, 0.14, 0.01), std(0xd0202f, 0.6, 0)); mm.position.set(0.025, 0.06, 0.04); mm.rotation.z = -0.9; clock.add(mm);
 
-    /* right wall: art + shelf + plants */
-    var art = new T.Mesh(new T.PlaneGeometry(1.5, 1.0), new T.MeshBasicMaterial({map:posterTex(), toneMapped:false}));
-    art.rotation.y = -Math.PI/2; art.position.set(W/2 - 0.18, 1.95, 2.4); g.add(art);
+    /* right wall: art + plants */
+    var art = new T.Mesh(new T.PlaneGeometry(1.35, 0.9), new T.MeshBasicMaterial({map:posterTex(), toneMapped:false}));
+    art.rotation.y = -Math.PI/2; art.position.set(W/2 - 0.18, 1.42, 2.4); rightG.add(art);
 
     function plant(x, z, s){
       var pg = new T.Group(); pg.position.set(x, 0, z); pg.scale.setScalar(s || 1);
@@ -833,10 +821,16 @@
     var rug = new T.Mesh(new T.PlaneGeometry(13.5, 10.5), new T.MeshStandardMaterial({map:rt, roughness:0.95, metalness:0.0}));
     rug.rotation.x = -Math.PI/2; rug.position.set(0, 0.011, 0.4); rug.receiveShadow = true; g.add(rug);
 
-    mergeStatic(g, function(o){ return o.material.transparent === true || o.material.isMeshBasicMaterial; });
-    return g;
+    /* each wall group is merged on its own and kept out of the room-wide merge, so hiding a
+       wall takes its shelves, window and pictures with it */
+    var skipDeco = function(o){ return o.material.transparent === true || o.material.isMeshBasicMaterial; };
+    [backG, leftG, rightG].forEach(function(wg){
+      mergeStatic(wg, skipDeco);
+      wg.traverse(function(o){ if (o.isMesh) o.userData.wall = true; });
+    });
+    mergeStatic(g, function(o){ return o.userData.wall || skipDeco(o); });
+    return {group:g, walls:{back:backG, left:leftG, right:rightG}, W:W, D:D, H:H};
   }
-
   function setLabel(el, name, on){
     el.className = "lbl" + (on ? " on" : "");
     el.textContent = "";
@@ -904,7 +898,7 @@
     scene.add(key);
 
     var narrowRoom = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
-    buildRoom(scene, narrowRoom);
+    var room = buildRoom(scene, narrowRoom);
 
     /* ten desks, and the room re-flows by screen shape: a wide screen gets two rows
        of five, a phone gets four-three-three, because five across is too wide to read
@@ -945,20 +939,20 @@
       var lamp = new T.Group(); lamp.position.set(slot[0], 0, slot[1]); scene.add(lamp);
       var shadeMat = std(0x2a2b31, 0.5, 0.5, {side:T.DoubleSide});
       var shade = new T.Mesh(new T.ConeGeometry(0.3, 0.24, 24, 1, true), shadeMat);
-      shade.position.y = 2.5; shade.rotation.x = Math.PI; lamp.add(shade);
+      shade.position.y = 2.02; shade.rotation.x = Math.PI; lamp.add(shade);
       var bulbMat = new T.MeshBasicMaterial({color:0x9a8d7e, toneMapped:false});
       var bulb = new T.Mesh(new T.SphereGeometry(0.1, 14, 10), bulbMat);
-      bulb.position.y = 2.4; lamp.add(bulb);
+      bulb.position.y = 1.94; lamp.add(bulb);
       lampPos.push([slot[0], slot[1]]);
       var halo = new T.Sprite(new T.SpriteMaterial({map:glowT, color:0xffffff, transparent:true, opacity:0, depthWrite:false, blending:T.AdditiveBlending}));
       halo.visible = false;
-      halo.scale.set(2.6, 2.6, 1); halo.position.y = 2.34; lamp.add(halo);
+      halo.scale.set(2.6, 2.6, 1); halo.position.y = 1.88; lamp.add(halo);
       var pool = new T.Mesh(new T.PlaneGeometry(2.2, 2.2), new T.MeshBasicMaterial({map:glowT, color:0xff5566, transparent:true, opacity:0, depthWrite:false, blending:T.AdditiveBlending}));
       pool.rotation.x = -Math.PI/2; pool.position.set(0, d.topY + 0.012, 0); pool.visible = false; lamp.add(pool);
       if (!coneGrad) coneGrad = coneTex();
-      var coneH = Math.max(0.9, 2.4 - d.topY);
+      var coneH = Math.max(0.9, 1.94 - d.topY);
       var cone = new T.Mesh(new T.ConeGeometry(0.82, coneH, 24, 1, true), new T.MeshBasicMaterial({map:coneGrad, color:0xff97a0, transparent:true, opacity:0.28, depthWrite:false, blending:T.AdditiveBlending, side:T.DoubleSide, toneMapped:false}));
-      cone.position.y = 2.4 - coneH/2; cone.scale.set(1.42, 1, 0.44); cone.visible = false; cone.renderOrder = 2; lamp.add(cone);
+      cone.position.y = 1.94 - coneH/2; cone.scale.set(1.42, 1, 0.44); cone.visible = false; cone.renderOrder = 2; lamp.add(cone);
 
       var el = document.createElement("div");
       el.setAttribute("data-id", a.id);
@@ -987,8 +981,8 @@
         scene.add(im);
         return im;
       };
-      lampInst(new T.CylinderGeometry(0.008,0.008,1.0,6), std(0x1a1b20,0.7,0.4), 3.1);
-      lampInst(new T.CylinderGeometry(0.3,0.3,0.03,24), std(0x232429,0.6,0.5), 2.62);
+      lampInst(new T.CylinderGeometry(0.02,0.02,0.5,8), std(0x1f2027,0.7,0.4), 2.22);
+      lampInst(new T.CylinderGeometry(0.1,0.1,0.035,16), std(0x2a2b33,0.6,0.5), 2.46);
     }
 
     /* every person in the room shares one instanced mesh per body part */
@@ -1018,29 +1012,49 @@
     updatePeople();
 
     var dustGeo = new T.BufferGeometry(), N = 180, pos = new Float32Array(N*3);
-    for (var k=0;k<N;k++){ pos[k*3]=(Math.random()-0.5)*22; pos[k*3+1]=Math.random()*3.4; pos[k*3+2]=(Math.random()-0.5)*18; }
+    for (var k=0;k<N;k++){ pos[k*3]=(Math.random()-0.5)*22; pos[k*3+1]=Math.random()*2.3; pos[k*3+2]=(Math.random()-0.5)*18; }
     dustGeo.setAttribute("position", new T.BufferAttribute(pos,3));
     var dust = new T.Points(dustGeo, new T.PointsMaterial({color:0xffd8c8, size:0.028, transparent:true, opacity:0.3, depthWrite:false, blending:T.AdditiveBlending}));
     scene.add(dust);
 
     var narrow = (window.innerWidth / Math.max(1, window.innerHeight)) < 0.85;
-    /* phone framing: pulled back far enough to hold the wall sign and both desk rows.
-       pol 0.92 is the polar angle the phone view actually settled at before this pass (it used to
-       start at 0.83 and drift up to the 0.92 clamp), so the shipped framing is kept and the drift is gone. */
-    var PHONE = { r: 18.8, pol: 1.05, az: 0.06, fov: 52, ty: 1.4, tx: 0, tz: 0 };
-    var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.14, radius = narrow ? PHONE.r : 14.2;
-    var azMin = -0.6, azMax = 1.3, polMin = Math.min(0.92, PHONE.pol), polMax = 1.2, rMin = 6, rMax = 19;
-    var azT = az, polT = pol, rT = radius, rHome = radius;
-    var target = new T.Vector3(narrow ? PHONE.tx : 0.25, narrow ? PHONE.ty : 1.45, narrow ? PHONE.tz : -0.15), tgtT = target.clone();
+    /* phone framing: pulled back far enough to hold the whole floor. The walls no longer
+       double on a phone, so portrait no longer needs the old deep-room preset. */
+    var PHONE = { r: 17.5, pol: 0.98, az: 0.06, fov: 52, ty: 1.15, tx: 0, tz: 0 };
+    var az = narrow ? PHONE.az : 0.40, pol = narrow ? PHONE.pol : 1.06, radius = narrow ? PHONE.r : 15.6;
+    /* a full turn, and a pitch that never puts the camera under the floor or inside the ceiling */
+    var azMin = -Math.PI, azMax = Math.PI, polMin = 0.26, polMax = 1.30, rMin = 6.0, rMax = 26;
+    var azT = az, polT = pol, rT = radius;
+    var target = new T.Vector3(narrow ? PHONE.tx : 0.25, narrow ? PHONE.ty : 1.30, narrow ? PHONE.tz : -0.15), tgtT = target.clone();
+    var homeAz = az, homePol = pol, homeR = radius, homeTgt = target.clone();
     var autoSpin = true;
-    var pointers = {}, lastX = 0, lastY = 0, pinchStart = 0, rStart = 0, dragged = false, pinched = false, downX = 0, downY = 0;
+    var pointers = {}, lastX = 0, lastY = 0, pinchStart = 0, rStart = 0, dragged = false, pinched = false, downX = 0, downY = 0, lastTapAt = 0;
+    var WALLW = room ? room.W : 18, WALLD = room ? room.D : 12.4, walls = room ? room.walls : null;
 
+    function wrapAz(a){
+      while (a > Math.PI) a -= Math.PI*2;
+      while (a < -Math.PI) a += Math.PI*2;
+      return a;
+    }
+    function zoomBy(f){
+      rT = Math.max(rMin, Math.min(rMax, rT * f));
+      autoSpin = false; needsRender = true;
+      if (opt.hint) opt.hint.classList.add("gone");
+    }
     function applyCamera(){
       camera.position.set(
         target.x + radius*Math.sin(pol)*Math.sin(az),
         target.y + radius*Math.cos(pol),
         target.z + radius*Math.sin(pol)*Math.cos(az));
       camera.lookAt(target);
+      /* dollhouse: a wall hides the moment the camera is on its outside, so nothing ever
+         stands between the camera and a desk, whichever way the office is turned */
+      if (walls){
+        var cx = camera.position.x, cz = camera.position.z;
+        walls.left.visible = cx > -WALLW/2 + 0.3;
+        walls.right.visible = cx < WALLW/2 - 0.3;
+        walls.back.visible = cz > -WALLD/2 + 0.3;
+      }
     }
     function onDown(e){
       pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
@@ -1065,18 +1079,41 @@
         var dx = e.clientX-lastX, dy = e.clientY-lastY;
         lastX = e.clientX; lastY = e.clientY;
         if (Math.abs(dx)+Math.abs(dy) > 2) dragged = true;
-        azT = Math.max(azMin, Math.min(azMax, azT - dx*0.006));
+        /* endless turn: the angle wraps instead of stopping at a wall */
+        azT = wrapAz(azT - dx*0.0065);
         polT = Math.max(polMin, Math.min(polMax, polT + dy*0.005));
       }
       if (dragged){ autoSpin = false; if (opt.hint) opt.hint.classList.add("gone"); }
+    }
+    function resetView(){
+      azT = homeAz; polT = homePol; rT = homeR; tgtT.copy(homeTgt); autoSpin = true;
+      needsRender = true;
+      if (opt.hint) opt.hint.classList.remove("gone");
     }
     function onUp(e){
       var tap = (!pinched && Object.keys(pointers).length === 1 && Math.hypot(e.clientX-downX, e.clientY-downY) < 10);
       var x = e.clientX, y = e.clientY;
       delete pointers[e.pointerId];
       if (Object.keys(pointers).length === 0) pinchStart = 0;
-      if (tap) pick(x, y);
+      if (tap){
+        /* a second tap on the same spot puts the camera back where it started */
+        var now2 = (window.performance && performance.now()) ? performance.now() : Date.now();
+        if (now2 - lastTapAt < 320){ lastTapAt = 0; resetView(); return; }
+        lastTapAt = now2;
+        pick(x, y);
+      }
     }
+    /* wheel and the on-screen buttons drive the same zoom as a pinch */
+    function onWheel(e){
+      e.preventDefault();
+      var d = e.deltaY;
+      if (e.deltaMode === 1) d *= 16; else if (e.deltaMode === 2) d *= 400;
+      zoomBy(Math.pow(1.0018, d));
+    }
+    function onZoomEvt(e){ zoomBy(e.detail > 0 ? 0.8 : 1.25); }
+    function onResetEvt(){ resetView(); }
+    document.addEventListener("officezoom", onZoomEvt);
+    document.addEventListener("officereset", onResetEvt);
     var ray = new T.Raycaster();
     function pick(cx, cy){
       var rect = canvas.getBoundingClientRect();
@@ -1096,6 +1133,7 @@
       pinched = false; dragged = false;
     }
     canvas.addEventListener("pointercancel", onCancel, {passive:true});
+    canvas.addEventListener("wheel", onWheel, {passive:false});
     function onCtxLost(e){ e.preventDefault(); running = false; }
     function onCtxRestored(){ if (disposed) return; makeEnv(); renderer.shadowMap.needsUpdate = true; running = true; needsRender = true; rafId = requestAnimationFrame(tick); }
     canvas.addEventListener("webglcontextlost", onCtxLost, false);
@@ -1114,8 +1152,9 @@
       var nn = (w / h) < 0.85;
       if (nn !== narrow){
         narrow = nn;
-        azT = narrow ? PHONE.az : 0.40; polT = narrow ? PHONE.pol : 1.14; rT = narrow ? PHONE.r : 14.2;
-        tgtT.set(narrow ? PHONE.tx : 0.25, narrow ? PHONE.ty : 1.45, narrow ? PHONE.tz : -0.15);
+        azT = narrow ? PHONE.az : 0.40; polT = narrow ? PHONE.pol : 1.06; rT = narrow ? PHONE.r : 15.6;
+        tgtT.set(narrow ? PHONE.tx : 0.25, narrow ? PHONE.ty : 1.30, narrow ? PHONE.tz : -0.15);
+        homeAz = azT; homePol = polT; homeR = rT; homeTgt.copy(tgtT);
       }
       /* device class and pixel ratio can change on rotation or when a window is resized */
       var smallNow = Math.min(w, h) < 560;
@@ -1362,12 +1401,15 @@
       if (gap > 0 && gap < 500) { frameSum += gap; frameSamples++; }
       var t = now/1000;
       if (autoSpin){
-        /* drift around whichever framing this device started on */
-        var bAz = narrow ? PHONE.az : 0.40, bPol = narrow ? PHONE.pol : 1.14;
-        azT = Math.max(azMin, Math.min(azMax, bAz + 0.08*Math.sin(now/9000)));
+        /* a slow drift around the framing this device started on, never a full lap */
+        var bAz = narrow ? PHONE.az : 0.40, bPol = narrow ? PHONE.pol : 1.06;
+        azT = wrapAz(bAz + 0.12*Math.sin(now/11000));
         polT = Math.max(polMin, Math.min(polMax, bPol + 0.02*Math.sin(now/12000)));
       }
-      az += (azT-az)*0.12; pol += (polT-pol)*0.12; radius += (rT-radius)*0.12;
+      /* ease the short way round, so wrapping at ±180 never spins the long way back */
+      var dAz = wrapAz(azT - az);
+      az = wrapAz(az + dAz*0.12);
+      pol += (polT-pol)*0.12; radius += (rT-radius)*0.12;
       target.lerp(tgtT, 0.1);
       animatePeople(t);
       updatePeople();
@@ -1472,6 +1514,9 @@
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);
       canvas.removeEventListener("pointercancel", onCancel);
+      canvas.removeEventListener("wheel", onWheel);
+      document.removeEventListener("officezoom", onZoomEvt);
+      document.removeEventListener("officereset", onResetEvt);
       canvas.removeEventListener("webglcontextlost", onCtxLost);
       canvas.removeEventListener("webglcontextrestored", onCtxRestored);
       if (ro && ro.disconnect) ro.disconnect();
