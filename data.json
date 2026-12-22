@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T11:08:20.395734+03:00",
+ "updated_at": "2026-12-22T12:07:31.393286+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -68,9 +68,9 @@
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "الباقي من الأسطول، بنفس القاعدة — عرض الملف هو المقاس بلا تصغير: - apc 6x6.png ٢٨٩×١١٦ - pickup.png ٢٣٢×٨٢ - wrecker mil.png…",
-   "last_at": "2026-12-22T11:08:13+03:00",
-   "detail": "Now the test: force the current vehicle to a fleet van (51), barrier closed, measure boxes and screenshot; then open and screenshot. The current vehicle is chosen by cur.car ? carAt(vx,vy,1,cur.idx) → pick(\"car\", ci) → CARS ci % len . idx 0 → \"01\". To force a fleet van, set cur.idx to the index of \"51\" = 10. Let me…"
+   "last": "الكرت النهائي من المدير الفني: أربع صور ٤٧٨×٢٥٢ (full base + full talk1/2/3)، الجنرال بمكان العسكري الأخضر بنفس التأطير،…",
+   "last_at": "2026-12-22T12:06:21+03:00",
+   "detail": "The images are fully opaque (alpha 255 at corners) — so the card image has its own background. Fine: \"الكرت كامل هو اللي بيتبدّل\". Now verify the card renders correctly with the full image, then ship + handover. One run: boot → card → screenshot. ~35 s. Time 12:06. Go."
   },
   {
    "id": "copilot",
@@ -761,7 +761,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "v29c — v29b مع رفع خط الأرض على مقاس التلفون. · Blocked: التركيب ما بلّش فعلياً — التسع باكات مفكوكة والريغ مكتوب، بس ولا باك موصول بالبناء. وعربية حمرا بآخر الشاشة عاليمين مقصوصة على 873×330، المطوّر عم يحددها بالإسم مش بالتخمين.",
-  "updated_at": "2026-12-22T11:08:20.395734+03:00",
+  "updated_at": "2026-12-22T12:07:31.393286+03:00",
   "done": [
    {
     "text": "وكيل التطوير: إطار التلفون انصلح برفع خط الأرض فوق شريط الواجهة، مش بالتكبير. على 873×330 أقدام الطابور الأربعة والكلب والحرس اليمين كلهم داخل الكادر.",
@@ -791,25 +791,25 @@
   "next": "Next: كومبوزيتور على شخصية وحدة أول، بعدها العربية، بعدها الربط، وبعدها صورتين على 873×330 و780×360.",
   "agents": [
    {
-    "title": "BORDER SY — download the site build and start development",
-    "state": "working",
-    "last_at": "2026-12-22T11:08:13+03:00",
-    "last_task": "الباقي من الأسطول، بنفس القاعدة — عرض الملف هو المقاس بلا تصغير: - apc 6x6.png ٢٨٩×١١٦ - pickup.png ٢٣٢×٨٢ - wrecker mil.png ٣٤١×١٣٩ - crane mil.png ٣٤١×١٤٢ - recovery blue.png ٤٤٠×١٧٢ الأسطول صار…",
-    "last_output": "Now the test: force the current vehicle to a fleet van (51), barrier closed, measure boxes and screenshot; then open and screenshot. The current vehicle is chosen by cur.car ? carAt(vx,vy,1,cur.idx) → pick(\"car\", ci) →…"
-   },
-   {
     "title": "المدير الفني — BORDER SY",
     "state": "working",
-    "last_at": "2026-12-22T11:07:26+03:00",
-    "last_task": "لاحظت تعارض بالأرقام: قبل شوي قلت الفان ٢٢٣ والحافلة ٤٩٥ والإسعاف ٤٥٤ والرافعة ٣٥١ والبيك أب ٢٣٩. هلق بتقول ٢١٦ و٤٨٠ و٤٤٠ و٣٤١ و٢٣٢. الفرق ٣٪ بيناتهن — يعني في رقمين مختلفين لنفس المركبة، وهاد بيلخبط…",
-    "last_output": "Sent. Now update the state file with the new delivery rule (no numbers; file size is the size; 1:1 sprites) — this is a standing instruction from Main I must not forget. Then hold."
+    "last_at": "2026-12-22T12:07:25+03:00",
+    "last_task": "كمّل من وين وقفت. ابدأ ببند واحد بس: كي آرت المنيو — الشخصية القاعدة عالطاولة تصير الجنرال بنفس المكان والوضعية والقص، وما تغيّر ولا إشي تاني بالرسمة. ابعتلي الصورة أول ما تخلص، وبعدها منروح عالنسر.…",
+    "last_output": "Now the general fills the officer position with a navy uniform, aiguillette, medals, peaked cap with a 3:2 flag badge, holding the passport up at the right, and the stamp hand at the bottom left is now covered by his…"
+   },
+   {
+    "title": "BORDER SY — download the site build and start development",
+    "state": "working",
+    "last_at": "2026-12-22T12:06:21+03:00",
+    "last_task": "الكرت النهائي من المدير الفني: أربع صور ٤٧٨×٢٥٢ (full base + full talk1/2/3)، الجنرال بمكان العسكري الأخضر بنفس التأطير، والشاراتين مستطيل ٣:٢ بثلاث نجوم. ركّبه بدل صورة العسكري بكرت الترقية، والفم…",
+    "last_output": "The images are fully opaque (alpha 255 at corners) — so the card image has its own background. Fine: \"الكرت كامل هو اللي بيتبدّل\". Now verify the card renders correctly with the full image, then ship + handover. One…"
    },
    {
     "title": "APK packaging + Drive delivery — BORDER SY",
-    "state": "working",
-    "last_at": "2026-12-22T10:59:02+03:00",
-    "last_task": "شغل ممتاز، وخط الإنتاج بستة ثواني هاد مكسب كبير. سألت حسون عن المفتاح والأيقونة، وناطره يرد. لبين ما يرد: ١) المفتاح: ما تبني ولا ترفع نسخة نهائية بالمفتاح المؤقت. جهّز كل شي حوالين المفتاح تا يصير…",
-    "last_output": "I've sent the report. Now I should hold and wait for main's messages (dev build, key decision, icon approval). No wake needed — messages will wake me. Before holding: is there anything else productive within the run…"
+    "state": "idle",
+    "last_at": "2026-12-22T11:45:06+03:00",
+    "last_task": "قرار حسن على مفتاح التوقيع: مفتاح جديد من عندنا. حرفياً: «ما بس رح اخسر تقدمي، ما رح تفرق معي» — يعني ما بهمّه يمسح التطبيق ويعيد تركيبه. اعمل مفتاح جديد نملكه، احفظه بأمان عندك (وملفه بالـvault إذا…",
+    "last_output": "Delivered. Now hold and wait for main's response (maybe QA result on v51zy7, or a request to rebuild with the exact hash, or the icon approval). Should I schedule a wake? No — main will message me. One consideration:…"
    }
   ],
   "dev": {
@@ -851,27 +851,18 @@
    "title": "QA — تدقيق تجربة اللعب",
    "state": "working",
    "kind": "office",
-   "last_task": "المطوّر نفّذ شغلتين ومحتاج تحقّق منك، لأنه بيئة اختباره ما بتطلّق مؤقّتات Phaser: ١) كروت البداية التلقائية: الكود صار يقدّم الكرت لحاله بعد ٦.٥ ثانية (وزر «التالي» بيضل شغال). جرّبها مرتين وما…",
-   "last_output": "Confirmed the diagnosis precisely: - At Menu (t≈19.4s): audioKeys: — the audio cache is EMPTY. So hasFile(\"music main\") = false → startAmbient() created nothing. existsMain:false, sounds empty, context running. - 3…",
-   "last_at": "2026-12-22T11:08:16+03:00"
-  },
-  {
-   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
-   "title": "BORDER SY — download the site build and start development",
-   "state": "working",
-   "kind": "game",
-   "last_task": "الباقي من الأسطول، بنفس القاعدة — عرض الملف هو المقاس بلا تصغير: - apc 6x6.png ٢٨٩×١١٦ - pickup.png ٢٣٢×٨٢ - wrecker mil.png ٣٤١×١٣٩ - crane mil.png ٣٤١×١٤٢ - recovery blue.png ٤٤٠×١٧٢ الأسطول صار…",
-   "last_output": "Now the test: force the current vehicle to a fleet van (51), barrier closed, measure boxes and screenshot; then open and screenshot. The current vehicle is chosen by cur.car ? carAt(vx,vy,1,cur.idx) → pick(\"car\", ci) →…",
-   "last_at": "2026-12-22T11:08:13+03:00"
+   "last_task": "الرابط اللي عم تفحصو قديم وميت من زمان. الرابط الحي هلأ هو: https://abstract-signature-adelaide-temperatures.trycloudflare.com/v51zy6.html أنا تأكدت منو قبل شوي: ٢٠٠ و٢٢٬٤٠٧٬٠٤٧ بايت — نفس البناء…",
+   "last_output": "Day 1 has 5 travellers, none with truck or car. The truck/car flags are rarer (variety data: trucks counted in stats.truck). Need a day/seed where a traveller arrives by vehicle. Options: iterate days 2..12 and check.…",
+   "last_at": "2026-12-22T12:07:25+03:00"
   },
   {
    "id": "agent-01MAE5YZHFJMHEFHZ4YBNQX76G",
    "title": "المدير الفني — BORDER SY",
    "state": "working",
    "kind": "game",
-   "last_task": "لاحظت تعارض بالأرقام: قبل شوي قلت الفان ٢٢٣ والحافلة ٤٩٥ والإسعاف ٤٥٤ والرافعة ٣٥١ والبيك أب ٢٣٩. هلق بتقول ٢١٦ و٤٨٠ و٤٤٠ و٣٤١ و٢٣٢. الفرق ٣٪ بيناتهن — يعني في رقمين مختلفين لنفس المركبة، وهاد بيلخبط…",
-   "last_output": "Sent. Now update the state file with the new delivery rule (no numbers; file size is the size; 1:1 sprites) — this is a standing instruction from Main I must not forget. Then hold.",
-   "last_at": "2026-12-22T11:07:26+03:00"
+   "last_task": "كمّل من وين وقفت. ابدأ ببند واحد بس: كي آرت المنيو — الشخصية القاعدة عالطاولة تصير الجنرال بنفس المكان والوضعية والقص، وما تغيّر ولا إشي تاني بالرسمة. ابعتلي الصورة أول ما تخلص، وبعدها منروح عالنسر.…",
+   "last_output": "Now the general fills the officer position with a navy uniform, aiguillette, medals, peaked cap with a 3:2 flag badge, holding the passport up at the right, and the stamp hand at the bottom left is now covered by his…",
+   "last_at": "2026-12-22T12:07:25+03:00"
   },
   {
    "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
@@ -879,17 +870,26 @@
    "state": "working",
    "kind": "office",
    "last_task": "تمام، وقفت بمحلها. إنستغرام من الويب مقفول عندنا نهائياً — لا محاولة رابعة ولا أي تعامل تاني مع إنستغرام من المتصفح. إشعار الدخول اللي شفتو هو منّا: حسن وافق على الجهاز الساعة 08:08 وإحنا اللي دخلنا.…",
-   "last_output": "The lease reminder: my next steps (X 12:00, TikTok 13:00, etc.) will need browser. But lease lifetime is limited; and holding it locks the saving browser for other agents. The lease is config-h with no-save-cookies, so…",
-   "last_at": "2026-12-22T11:01:40+03:00"
+   "last_output": "Progress is slower now (6%, 9%, 1%??). \"1%\" looks like a re-encode or the percent matched a different element (maybe the video player?). Slower network now. At this rate (3%/32s) → 100% in ~15 min → ~12:20, past the run…",
+   "last_at": "2026-12-22T12:06:55+03:00"
+  },
+  {
+   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
+   "title": "BORDER SY — download the site build and start development",
+   "state": "working",
+   "kind": "game",
+   "last_task": "الكرت النهائي من المدير الفني: أربع صور ٤٧٨×٢٥٢ (full base + full talk1/2/3)، الجنرال بمكان العسكري الأخضر بنفس التأطير، والشاراتين مستطيل ٣:٢ بثلاث نجوم. ركّبه بدل صورة العسكري بكرت الترقية، والفم…",
+   "last_output": "The images are fully opaque (alpha 255 at corners) — so the card image has its own background. Fine: \"الكرت كامل هو اللي بيتبدّل\". Now verify the card renders correctly with the full image, then ship + handover. One…",
+   "last_at": "2026-12-22T12:06:21+03:00"
   },
   {
    "id": "agent-01MAEBD8W05K1SS36R0S7TZEB6",
    "title": "APK packaging + Drive delivery — BORDER SY",
-   "state": "working",
+   "state": "idle",
    "kind": "game",
-   "last_task": "شغل ممتاز، وخط الإنتاج بستة ثواني هاد مكسب كبير. سألت حسون عن المفتاح والأيقونة، وناطره يرد. لبين ما يرد: ١) المفتاح: ما تبني ولا ترفع نسخة نهائية بالمفتاح المؤقت. جهّز كل شي حوالين المفتاح تا يصير…",
-   "last_output": "I've sent the report. Now I should hold and wait for main's messages (dev build, key decision, icon approval). No wake needed — messages will wake me. Before holding: is there anything else productive within the run…",
-   "last_at": "2026-12-22T10:59:02+03:00"
+   "last_task": "قرار حسن على مفتاح التوقيع: مفتاح جديد من عندنا. حرفياً: «ما بس رح اخسر تقدمي، ما رح تفرق معي» — يعني ما بهمّه يمسح التطبيق ويعيد تركيبه. اعمل مفتاح جديد نملكه، احفظه بأمان عندك (وملفه بالـvault إذا…",
+   "last_output": "Delivered. Now hold and wait for main's response (maybe QA result on v51zy7, or a request to rebuild with the exact hash, or the icon approval). Should I schedule a wake? No — main will message me. One consideration:…",
+   "last_at": "2026-12-22T11:45:06+03:00"
   },
   {
    "id": "agent-01MAE7M4BYRD3G5WB8YSJJF90F",
@@ -897,8 +897,8 @@
    "state": "idle",
    "kind": "other",
    "last_task": "مهمة: نكمّل إلغاء متابعة حسابات على حساب إنستقرام الشخصي hicazi831. الخلفية: حسون طلب إنو hicazi831 يوقف يتابع كل اللي هو متابعهم. وافق على المخاطرة بالحجب وطلب تسريع. ما نلمس الـ136 متابع ولا…",
-   "last_output": "30 unfollows done. Now refresh profile counts, report, release, update timestamp.",
-   "last_at": "2026-12-22T10:52:23+03:00"
+   "last_output": "11:34. Last batch ended 10:52 → 42 min. Guard passes (≥40). Run batch 3: acquire, verify, 30 unfollows, counts, report, release.",
+   "last_at": "2026-12-22T11:38:01+03:00"
   },
   {
    "id": "agent-01M82MHKCJ4C2XM3J70WQ5K2JB",
@@ -1051,6 +1051,6 @@
    "last_at": "2026-12-17T22:26:54+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-22T11:08:20.395734+03:00",
+ "tasks_updated_at": "2026-12-22T12:07:31.393286+03:00",
  "videos_note": "الدفعة موقوفة على رأي حسون بالقالب الجديد — v12 و v13 بانتظار ردّه"
 }
