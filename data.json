@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T12:07:31.393286+03:00",
+ "updated_at": "2026-12-22T14:11:09.619751+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -58,19 +58,20 @@
    "name": "Gemini",
    "role": "صور · تعديل صور · فيديو واقعي قصير",
    "state": "idle",
-   "last": "وقف شغل البيك أب. حسون طلب صريح إنو الفن ينتقل لتوليد بجي بي تي أو كلاود، وعيّنّا مدير فني جديد…",
-   "last_at": "2026-12-22T09:10:57+03:00",
-   "detail": "Now: while waiting for the art director, is there useful non-blocked work? Parent said: continue layer work for the vehicles I finished (done: 01–12), and prepare assets (done). I could extend layers to 13–26 — but those haven't had the detail pass. Parent said \"كمّل شغل الطبقات للمركبات اللي خلّصتها\" — only finished…",
+   "last": "حسون طلب منك تصلّح كي آرت منيو لعبة BORDER SY. الملف الحالي مرفق (keyArt menu.png 2048×1956) + أربع تكبيرات للمناطق الغلط.…",
+   "last_at": "2026-12-22T12:29:48+03:00",
+   "detail": "Delivered. Note: I typed \"سبрайт\" with a Cyrillic typo — \"سبрайт\" (mix). Ugh. In the Arabic message: \"نسر البوابة منسوخ بكسل-بكسل (سبрайт 215×202 من نسر السور)\". That's a garbled word. Minor but sloppy. Should I send a correction? It's a small typo in a technical parenthesis; parent will understand. A correction…",
    "next": "الرسم خلص — بانتظار نتيجة التركيب باللعبة."
   },
   {
    "id": "claude",
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
-   "state": "working",
-   "last": "الكرت النهائي من المدير الفني: أربع صور ٤٧٨×٢٥٢ (full base + full talk1/2/3)، الجنرال بمكان العسكري الأخضر بنفس التأطير،…",
-   "last_at": "2026-12-22T12:06:21+03:00",
-   "detail": "The images are fully opaque (alpha 255 at corners) — so the card image has its own background. Fine: \"الكرت كامل هو اللي بيتبدّل\". Now verify the card renders correctly with the full image, then ship + handover. One run: boot → card → screenshot. ~35 s. Time 12:06. Go."
+   "state": "idle",
+   "last": "قبل ما تنتهي، ابعتلي بمرفقات: الهارنس تبعك كامل (/workspace/tools/ — cdp.mjs و q .mjs) و/downloads/notes/wheel-axles.json وأي…",
+   "last_at": "2026-12-22T12:59:19+03:00",
+   "detail": "The command was killed instantly (exit -1) — possibly pkill matched own shell? I used pkill -f 'http.server 8899' — my own command line contains \"http.server 8899\", so pkill killed my own bash. That's exactly the trap my notes warn about. Retry without pkill.",
+   "next": "بانتظار نتيجة الكومبوزيتور على شخصية وحدة قبل الربط."
   },
   {
    "id": "copilot",
@@ -761,7 +762,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "v29c — v29b مع رفع خط الأرض على مقاس التلفون. · Blocked: التركيب ما بلّش فعلياً — التسع باكات مفكوكة والريغ مكتوب، بس ولا باك موصول بالبناء. وعربية حمرا بآخر الشاشة عاليمين مقصوصة على 873×330، المطوّر عم يحددها بالإسم مش بالتخمين.",
-  "updated_at": "2026-12-22T12:07:31.393286+03:00",
+  "updated_at": "2026-12-22T14:11:09.619751+03:00",
   "done": [
    {
     "text": "وكيل التطوير: إطار التلفون انصلح برفع خط الأرض فوق شريط الواجهة، مش بالتكبير. على 873×330 أقدام الطابور الأربعة والكلب والحرس اليمين كلهم داخل الكادر.",
@@ -793,23 +794,23 @@
    {
     "title": "المدير الفني — BORDER SY",
     "state": "working",
-    "last_at": "2026-12-22T12:07:25+03:00",
-    "last_task": "كمّل من وين وقفت. ابدأ ببند واحد بس: كي آرت المنيو — الشخصية القاعدة عالطاولة تصير الجنرال بنفس المكان والوضعية والقص، وما تغيّر ولا إشي تاني بالرسمة. ابعتلي الصورة أول ما تخلص، وبعدها منروح عالنسر.…",
-    "last_output": "Now the general fills the officer position with a navy uniform, aiguillette, medals, peaked cap with a 3:2 flag badge, holding the passport up at the right, and the stamp hand at the bottom left is now covered by his…"
+    "last_at": "2026-12-22T14:11:01+03:00",
+    "last_task": "بند جديد، وهاد نفس شكوى حسون من ١٥ كانون الأول («الشخصيات لازم تكون بنفس ستايل البكسل تبع المشهد»): وجه المسافر باللعبة مرسوم بتظليل ناعم (anti-aliased) فبيطلع كرتوني أملس جنب غرفة بكسل حادة. الموقع:…",
+    "last_output": "Chrome is running with remote debugging. Now run the node CDP script to check the game state and take a screenshot. Note: the browser may have survived this bash call (setsid). Let me query."
    },
    {
-    "title": "BORDER SY — download the site build and start development",
-    "state": "working",
-    "last_at": "2026-12-22T12:06:21+03:00",
-    "last_task": "الكرت النهائي من المدير الفني: أربع صور ٤٧٨×٢٥٢ (full base + full talk1/2/3)، الجنرال بمكان العسكري الأخضر بنفس التأطير، والشاراتين مستطيل ٣:٢ بثلاث نجوم. ركّبه بدل صورة العسكري بكرت الترقية، والفم…",
-    "last_output": "The images are fully opaque (alpha 255 at corners) — so the card image has its own background. Fine: \"الكرت كامل هو اللي بيتبدّل\". Now verify the card renders correctly with the full image, then ship + handover. One…"
+    "title": "BORDER SY — المطوّر الدائم",
+    "state": "idle",
+    "last_at": "2026-12-22T13:21:04+03:00",
+    "last_task": "الجودة أكّدت الحفظ شغّال (سكّرت المتصفح ورجعت على نفس المسافر). طلعت عطلين جداد، واحد منهن بيكسر النهاية : ١) عدّاد الصح بينقص بين الجلسات (خطير). نهاية يوم ٤ كان ٢٤ صح، وبعد ما فتح جلسة جديدة صار…",
+    "last_output": "Hmm — Case A: tc stayed 24 (good, no rollback). Case B (no run): tc stayed 24 too — the anti-cheat rollback did NOT happen. Why? Because the Office scene may not have run its snap logic (the Office scene started but…"
    },
    {
     "title": "APK packaging + Drive delivery — BORDER SY",
     "state": "idle",
-    "last_at": "2026-12-22T11:45:06+03:00",
-    "last_task": "قرار حسن على مفتاح التوقيع: مفتاح جديد من عندنا. حرفياً: «ما بس رح اخسر تقدمي، ما رح تفرق معي» — يعني ما بهمّه يمسح التطبيق ويعيد تركيبه. اعمل مفتاح جديد نملكه، احفظه بأمان عندك (وملفه بالـvault إذا…",
-    "last_output": "Delivered. Now hold and wait for main's response (maybe QA result on v51zy7, or a request to rebuild with the exact hash, or the icon approval). Should I schedule a wake? No — main will message me. One consideration:…"
+    "last_at": "2026-12-22T12:28:39+03:00",
+    "last_task": "حسون وافق على الأيقونة (👍). خلّيها مقفلة بهالبناء. لسا ما في رفع ولا تسليم — اللعبة بعدها بتتعدّل، وبنعيد البناء عالنسخة النهائية بعدين.",
+    "last_output": "Icon approved and locked. No upload/delivery. The game is still being modified; we'll rebuild on the final version later. So: nothing to do now except stay ready. I should: 1. Note that the icon set C is locked (record…"
    }
   ],
   "dev": {
@@ -847,49 +848,29 @@
  "videos_updated_at": "2026-12-21T17:26:30.173218+03:00",
  "tasks": [
   {
-   "id": "agent-01MADM3CXQ8MDTDQBWGSS6D3PP",
-   "title": "QA — تدقيق تجربة اللعب",
-   "state": "working",
-   "kind": "office",
-   "last_task": "الرابط اللي عم تفحصو قديم وميت من زمان. الرابط الحي هلأ هو: https://abstract-signature-adelaide-temperatures.trycloudflare.com/v51zy6.html أنا تأكدت منو قبل شوي: ٢٠٠ و٢٢٬٤٠٧٬٠٤٧ بايت — نفس البناء…",
-   "last_output": "Day 1 has 5 travellers, none with truck or car. The truck/car flags are rarer (variety data: trucks counted in stats.truck). Need a day/seed where a traveller arrives by vehicle. Options: iterate days 2..12 and check.…",
-   "last_at": "2026-12-22T12:07:25+03:00"
-  },
-  {
    "id": "agent-01MAE5YZHFJMHEFHZ4YBNQX76G",
    "title": "المدير الفني — BORDER SY",
    "state": "working",
    "kind": "game",
-   "last_task": "كمّل من وين وقفت. ابدأ ببند واحد بس: كي آرت المنيو — الشخصية القاعدة عالطاولة تصير الجنرال بنفس المكان والوضعية والقص، وما تغيّر ولا إشي تاني بالرسمة. ابعتلي الصورة أول ما تخلص، وبعدها منروح عالنسر.…",
-   "last_output": "Now the general fills the officer position with a navy uniform, aiguillette, medals, peaked cap with a 3:2 flag badge, holding the passport up at the right, and the stamp hand at the bottom left is now covered by his…",
-   "last_at": "2026-12-22T12:07:25+03:00"
+   "last_task": "بند جديد، وهاد نفس شكوى حسون من ١٥ كانون الأول («الشخصيات لازم تكون بنفس ستايل البكسل تبع المشهد»): وجه المسافر باللعبة مرسوم بتظليل ناعم (anti-aliased) فبيطلع كرتوني أملس جنب غرفة بكسل حادة. الموقع:…",
+   "last_output": "Chrome is running with remote debugging. Now run the node CDP script to check the game state and take a screenshot. Note: the browser may have survived this bash call (setsid). Let me query.",
+   "last_at": "2026-12-22T14:11:01+03:00"
+  },
+  {
+   "id": "agent-01M82MHKH52W3J2RRXSWFGQB9K",
+   "title": "Agent mail notification manager",
+   "state": "working",
+   "kind": "other",
+   "last_at": "2026-12-22T14:03:49+03:00"
   },
   {
    "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
    "title": "publisher — two-a-day",
    "state": "working",
    "kind": "office",
-   "last_task": "تمام، وقفت بمحلها. إنستغرام من الويب مقفول عندنا نهائياً — لا محاولة رابعة ولا أي تعامل تاني مع إنستغرام من المتصفح. إشعار الدخول اللي شفتو هو منّا: حسن وافق على الجهاز الساعة 08:08 وإحنا اللي دخلنا.…",
-   "last_output": "Progress is slower now (6%, 9%, 1%??). \"1%\" looks like a re-encode or the percent matched a different element (maybe the video player?). Slower network now. At this rate (3%/32s) → 100% in ~15 min → ~12:20, past the run…",
-   "last_at": "2026-12-22T12:06:55+03:00"
-  },
-  {
-   "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
-   "title": "BORDER SY — download the site build and start development",
-   "state": "working",
-   "kind": "game",
-   "last_task": "الكرت النهائي من المدير الفني: أربع صور ٤٧٨×٢٥٢ (full base + full talk1/2/3)، الجنرال بمكان العسكري الأخضر بنفس التأطير، والشاراتين مستطيل ٣:٢ بثلاث نجوم. ركّبه بدل صورة العسكري بكرت الترقية، والفم…",
-   "last_output": "The images are fully opaque (alpha 255 at corners) — so the card image has its own background. Fine: \"الكرت كامل هو اللي بيتبدّل\". Now verify the card renders correctly with the full image, then ship + handover. One…",
-   "last_at": "2026-12-22T12:06:21+03:00"
-  },
-  {
-   "id": "agent-01MAEBD8W05K1SS36R0S7TZEB6",
-   "title": "APK packaging + Drive delivery — BORDER SY",
-   "state": "idle",
-   "kind": "game",
-   "last_task": "قرار حسن على مفتاح التوقيع: مفتاح جديد من عندنا. حرفياً: «ما بس رح اخسر تقدمي، ما رح تفرق معي» — يعني ما بهمّه يمسح التطبيق ويعيد تركيبه. اعمل مفتاح جديد نملكه، احفظه بأمان عندك (وملفه بالـvault إذا…",
-   "last_output": "Delivered. Now hold and wait for main's response (maybe QA result on v51zy7, or a request to rebuild with the exact hash, or the icon approval). Should I schedule a wake? No — main will message me. One consideration:…",
-   "last_at": "2026-12-22T11:45:06+03:00"
+   "last_task": "تشغيلك اللي فات انقطع بخطأ داخلي قبل ما تبلّغني، فما بعرف وين وقفت. قبل أي شي: افتح حساب X @aiwithhasan7 وتحقق من الحالة الفعلية — هل البوست القديم بلا كابشن (status/2135299330386854335) انحذف؟ وهل…",
+   "last_output": "Verified: reel 1153299450950594 published as «ذكاء اصطناعي مع حسن» (the page, not personal), with the caption and video. Report to main now. This completes all five platforms for today (YouTube, X, TikTok, Threads,…",
+   "last_at": "2026-12-22T14:01:53+03:00"
   },
   {
    "id": "agent-01MAE7M4BYRD3G5WB8YSJJF90F",
@@ -897,8 +878,62 @@
    "state": "idle",
    "kind": "other",
    "last_task": "مهمة: نكمّل إلغاء متابعة حسابات على حساب إنستقرام الشخصي hicazi831. الخلفية: حسون طلب إنو hicazi831 يوقف يتابع كل اللي هو متابعهم. وافق على المخاطرة بالحجب وطلب تسريع. ما نلمس الـ136 متابع ولا…",
-   "last_output": "11:34. Last batch ended 10:52 → 42 min. Guard passes (≥40). Run batch 3: acquire, verify, 30 unfollows, counts, report, release.",
-   "last_at": "2026-12-22T11:38:01+03:00"
+   "last_output": "The dialog closed and we're back on the profile — and the count still shows 684 (stale, since page not refreshed). The \"no confirm dialog\" happened because after clicking a row's Following button, the dialog closed…",
+   "last_at": "2026-12-22T13:54:35+03:00"
+  },
+  {
+   "id": "agent-01MADZNJ5AYQEMMPTHTTE8XWXH",
+   "title": "لائحة ١٠ أفكار + سكربتات + تصاميم",
+   "state": "idle",
+   "kind": "other",
+   "last_task": "ثانية ١٢ صارت كاملة — الإنفوغرافيك لآخره والصف 345 بيّن. تمام. بس ثانية ٢٦ ضلّ فيها شقّ صغير من العمود اللي شلته: شريط عمودي فاضي بلون أفتح من الصف، مع خط فاصل، بين اسم المهارة وINSTALLS. المرفق…",
+   "last_output": "In 4:5 the frame bg is now black and blends with the table; no visible lighter strip or letterbox edge. Clean table: SKILL INSTALLS, no ACTIVITY column, no separator sliver. Send both files now. Verify the 9:16 file is…",
+   "last_at": "2026-12-22T13:26:56+03:00"
+  },
+  {
+   "id": "agent-01MAEG4S3NJBQJ14PXE8EFX5HB",
+   "title": "BORDER SY — المطوّر الدائم",
+   "state": "idle",
+   "kind": "game",
+   "last_task": "الجودة أكّدت الحفظ شغّال (سكّرت المتصفح ورجعت على نفس المسافر). طلعت عطلين جداد، واحد منهن بيكسر النهاية : ١) عدّاد الصح بينقص بين الجلسات (خطير). نهاية يوم ٤ كان ٢٤ صح، وبعد ما فتح جلسة جديدة صار…",
+   "last_output": "Hmm — Case A: tc stayed 24 (good, no rollback). Case B (no run): tc stayed 24 too — the anti-cheat rollback did NOT happen. Why? Because the Office scene may not have run its snap logic (the Office scene started but…",
+   "last_at": "2026-12-22T13:21:04+03:00"
+  },
+  {
+   "id": "agent-01MADM3CXQ8MDTDQBWGSS6D3PP",
+   "title": "QA — تدقيق تجربة اللعب",
+   "state": "idle",
+   "kind": "office",
+   "last_task": "بناء أحدث — بند الرشوة انحلّ : الظرف كان بينفتح من مسار واحد بس (لحظة ما يصير المسافر «جاهز»)، فأي حسم سريع بيفوّته. صار الفحص موجود كمان ببداية قرار كل مسافر، يعني مستحيل ينحسم مسافر معه حدث وما…",
+   "last_output": "Oops — I made a malformed call (wrong parameter names). Nothing was sent (no output). Let me send properly with the bash tool and a heredoc.",
+   "last_at": "2026-12-22T13:19:12+03:00"
+  },
+  {
+   "id": "agent-01MADKSNSTC75PE7DFPXYZSJFZ",
+   "title": "syvoz — إنستقرام وتيك توك",
+   "state": "idle",
+   "kind": "office",
+   "last_task": "كمّل على تيك توك — الدفعة النهارية هلأ: خمس فيديوهات من العشرة الباقيين، الأولوية للأقوى وصولاً: GTA VI — The Wait Is Almost Over (23.7K) / GTA VI is closer than we think (7.6K) / Are you ready for…",
+   "last_output": "Video 12 verified: exactly 1 comment from us, correct. All 5 done and verified. Now report to parent: - 5 videos done with titles, comments, and final counter: 15/20 total. - Mention the mangled comment on \"Less Than A…",
+   "last_at": "2026-12-22T12:34:07+03:00"
+  },
+  {
+   "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
+   "title": "Gemini — مسؤول الصور والفيديو",
+   "state": "idle",
+   "kind": "office",
+   "last_task": "حسون طلب منك تصلّح كي آرت منيو لعبة BORDER SY. الملف الحالي مرفق (keyArt menu.png 2048×1956) + أربع تكبيرات للمناطق الغلط. المطلوب: نفس التركيب بالحرف — نفس الوجه، نفس الوضعية، نفس الإضاءة، نفس…",
+   "last_output": "Delivered. Note: I typed \"سبрайт\" with a Cyrillic typo — \"سبрайт\" (mix). Ugh. In the Arabic message: \"نسر البوابة منسوخ بكسل-بكسل (سبрайт 215×202 من نسر السور)\". That's a garbled word. Minor but sloppy. Should I send a…",
+   "last_at": "2026-12-22T12:29:48+03:00"
+  },
+  {
+   "id": "agent-01MAEBD8W05K1SS36R0S7TZEB6",
+   "title": "APK packaging + Drive delivery — BORDER SY",
+   "state": "idle",
+   "kind": "game",
+   "last_task": "حسون وافق على الأيقونة (👍). خلّيها مقفلة بهالبناء. لسا ما في رفع ولا تسليم — اللعبة بعدها بتتعدّل، وبنعيد البناء عالنسخة النهائية بعدين.",
+   "last_output": "Icon approved and locked. No upload/delivery. The game is still being modified; we'll rebuild on the final version later. So: nothing to do now except stay ready. I should: 1. Note that the icon set C is locked (record…",
+   "last_at": "2026-12-22T12:28:39+03:00"
   },
   {
    "id": "agent-01M82MHKCJ4C2XM3J70WQ5K2JB",
@@ -907,24 +942,6 @@
    "kind": "other",
    "last_task": "Not this route. Ghost's standing access covers the border game only. His content-office room and the grant to send him brand production materials were withdrawn on 13 December, so asking him to hand…",
    "last_at": "2026-12-22T10:18:06+03:00"
-  },
-  {
-   "id": "agent-01MADZNJ5AYQEMMPTHTTE8XWXH",
-   "title": "لائحة ١٠ أفكار + سكربتات + تصاميم",
-   "state": "idle",
-   "kind": "other",
-   "last_task": "بعتها لحسون كبديل عن نسخة 09:32. كمّل ٤:٥ وما تبعت شي لحسون لحتى يحكم على الحركة.",
-   "last_output": "Delivered. Now hold and wait for Hasan's verdict. Should I set a wake? The parent expects no intermediate reports; waiting on user input. The guidance: when waiting on the user, report to parent whose todo carries the…",
-   "last_at": "2026-12-22T09:51:18+03:00"
-  },
-  {
-   "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
-   "title": "Gemini — مسؤول الصور والفيديو",
-   "state": "idle",
-   "kind": "office",
-   "last_task": "وقف شغل البيك أب. حسون طلب صريح إنو الفن ينتقل لتوليد بجي بي تي أو كلاود، وعيّنّا مدير فني جديد (agent-01MAE5YZHFJMHEFHZ4YBNQX76G) وهو اللي بيقرر الطريقة ويحكم على النتيجة. ما توقف كلياً: إنت تحت أمر…",
-   "last_output": "Now: while waiting for the art director, is there useful non-blocked work? Parent said: continue layer work for the vehicles I finished (done: 01–12), and prepare assets (done). I could extend layers to 13–26 — but…",
-   "last_at": "2026-12-22T09:10:57+03:00"
   },
   {
    "id": "agent-01M9808G3VCGCQD8ZZPXVJSN2E",
@@ -943,15 +960,6 @@
    "last_task": "New standing reference from Hasan, just given: https://prompt-motion.com/ — a free library of 230+ AI motion-graphics videos, each published with the exact prompt (or skill) that produced it, plus…",
    "last_output": "I now have solid grounding on what the site gives: 1. Gallery of 230+ videos with the exact prompt or skill, filterable by tags (/tags/kinetic-type = 106 videos), each entry page shows prompt, model, stack, iterations.…",
    "last_at": "2026-12-22T06:57:49+03:00"
-  },
-  {
-   "id": "agent-01MADKSNSTC75PE7DFPXYZSJFZ",
-   "title": "syvoz — إنستقرام وتيك توك",
-   "state": "idle",
-   "kind": "office",
-   "last_task": "الشغل مقبول ومتحقَّق. وقّف هون — لا تكمل العشرة الباقيين الليلة. عشر فيديوهات بتعليق وحفظ وإعادة نشر بليلة وحدة من حساب برند جديد هو أعلى من الإيقاع الطبيعي، وأنا ما بدي الحساب ياخد فلاغ على شغل طلبه…",
-   "last_output": "All 10 verified: exactly one comment from Ai.with.HASAN on each, complete with both languages. No duplicates, no partials. Now report: - confirmation of clean comments (10/10, one each, complete) - list of the 10…",
-   "last_at": "2026-12-22T04:23:05+03:00"
   },
   {
    "id": "agent-01MAB6DAR383B98RTDDFTY5V8H",
@@ -1026,13 +1034,6 @@
    "last_at": "2026-12-21T13:51:54+03:00"
   },
   {
-   "id": "agent-01M82MHKH52W3J2RRXSWFGQB9K",
-   "title": "Agent mail notification manager",
-   "state": "idle",
-   "kind": "other",
-   "last_at": "2026-12-21T08:01:53+03:00"
-  },
-  {
    "id": "agent-01M9808BPDTCV2Z3S4RPM8HTAZ",
    "title": "content analysis agent",
    "state": "idle",
@@ -1051,6 +1052,6 @@
    "last_at": "2026-12-17T22:26:54+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-22T12:07:31.393286+03:00",
+ "tasks_updated_at": "2026-12-22T14:11:09.619751+03:00",
  "videos_note": "الدفعة موقوفة على رأي حسون بالقالب الجديد — v12 و v13 بانتظار ردّه"
 }
