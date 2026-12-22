@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T18:09:19.908196+03:00",
+ "updated_at": "2026-12-22T20:09:46.078084+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -762,7 +762,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "v29c — v29b مع رفع خط الأرض على مقاس التلفون. · Blocked: التركيب ما بلّش فعلياً — التسع باكات مفكوكة والريغ مكتوب، بس ولا باك موصول بالبناء. وعربية حمرا بآخر الشاشة عاليمين مقصوصة على 873×330، المطوّر عم يحددها بالإسم مش بالتخمين.",
-  "updated_at": "2026-12-22T18:09:19.908196+03:00",
+  "updated_at": "2026-12-22T20:09:46.078084+03:00",
   "done": [
    {
     "text": "وكيل التطوير: إطار التلفون انصلح برفع خط الأرض فوق شريط الواجهة، مش بالتكبير. على 873×330 أقدام الطابور الأربعة والكلب والحرس اليمين كلهم داخل الكادر.",
@@ -794,16 +794,16 @@
    {
     "title": "BORDER SY — المطوّر الدائم",
     "state": "working",
-    "last_at": "2026-12-22T18:09:09+03:00",
-    "last_task": "v51zy9 مقبول. أنا عملت diff بينه وبين v51zy8 بنفسي: ١٨ سطر بس، كلهم بـloadRun وendDay وResults — ما في لمسة على توليد المسافرين ولا على حساب المال. والترتيب صح: saveG() قبل clearRun(). فالتدقيق على…",
-    "last_output": "Verified: first pay gives money 3, paidDay 1; after a real page reload the money stays 3 (no double pay). Time 18:08:50, ~5 min. Build v51zy10, sha, send report. Also must tell Main this touches money calculation → he…"
+    "last_at": "2026-12-22T20:09:42+03:00",
+    "last_task": "ثلاث نقاط من فحص QA المستقل — وحدة منهن بتحبّلها: ١. هاش بناء التطوير ما بيطابق. إنت أعلنت b088f1f6…3ee281، والـQA فكّ الملف اللي وصّلو (v51zy26.html-634b4377.gz) وطلع 09273e61…98dc8b — وهو نفس هاش…",
+    "last_output": "The remaining occurrence is inside a COMMENT (\"flip wheelsOn to test\"). Also try { } catch is now an empty try — harmless but let me clean it: replace the comment mention and remove the empty try. Let me add to…"
    },
    {
     "title": "المدير الفني — BORDER SY",
-    "state": "idle",
-    "last_at": "2026-12-22T14:52:28+03:00",
-    "last_task": "الطقم معتمد — الذقن والرقبة والفك صاروا نظاف، والأربع لفات طلّعوا شغل أحسن من الأول بكتير. سلّمت الزيب للمطوّر وبيركّبه باللعبة. خلص دور الوجوه. وقّف هون وما تبلّش شي جديد لحتى ابعتلك الطلب الجاي.",
-    "last_output": "Main accepted and told me to stop, not start anything new. I should append the closing note and hold. No further action. Should I report back? Main said stop until the next request. A short acknowledgement isn't needed…"
+    "state": "working",
+    "last_at": "2026-12-22T20:09:42+03:00",
+    "last_task": "عيب صغير بالفن، من فحص QA للأسطول: المركبة ١٤ (رافعة إنقاذ) والمركبة ٢١ (جرافة زحف) — العجلة طالعة على حافة الجسم وبرّا حدودو. الباقي سليم (٥٧ عجلة على ٢٤ مركبة، ما في عجل مكرر). المطلوب: افتح…",
+    "last_output": "For 14 the wheel is: outer (22,22,24) ring, tyre (38,42,46), rim (12,13,15) lines. The blob detection with (38,42,46) gave 19×19 boxes at 104-122, 170-188, 196-214 → centres (113,85),(179,85),(205,85). But if the tyre…"
    },
    {
     "title": "APK packaging + Drive delivery — BORDER SY",
@@ -852,53 +852,70 @@
    "title": "BORDER SY — المطوّر الدائم",
    "state": "working",
    "kind": "game",
-   "last_task": "v51zy9 مقبول. أنا عملت diff بينه وبين v51zy8 بنفسي: ١٨ سطر بس، كلهم بـloadRun وendDay وResults — ما في لمسة على توليد المسافرين ولا على حساب المال. والترتيب صح: saveG() قبل clearRun(). فالتدقيق على…",
-   "last_output": "Verified: first pay gives money 3, paidDay 1; after a real page reload the money stays 3 (no double pay). Time 18:08:50, ~5 min. Build v51zy10, sha, send report. Also must tell Main this touches money calculation → he…",
-   "last_at": "2026-12-22T18:09:09+03:00"
+   "last_task": "ثلاث نقاط من فحص QA المستقل — وحدة منهن بتحبّلها: ١. هاش بناء التطوير ما بيطابق. إنت أعلنت b088f1f6…3ee281، والـQA فكّ الملف اللي وصّلو (v51zy26.html-634b4377.gz) وطلع 09273e61…98dc8b — وهو نفس هاش…",
+   "last_output": "The remaining occurrence is inside a COMMENT (\"flip wheelsOn to test\"). Also try { } catch is now an empty try — harmless but let me clean it: replace the comment mention and remove the empty try. Let me add to…",
+   "last_at": "2026-12-22T20:09:42+03:00"
+  },
+  {
+   "id": "agent-01MAE5YZHFJMHEFHZ4YBNQX76G",
+   "title": "المدير الفني — BORDER SY",
+   "state": "working",
+   "kind": "game",
+   "last_task": "عيب صغير بالفن، من فحص QA للأسطول: المركبة ١٤ (رافعة إنقاذ) والمركبة ٢١ (جرافة زحف) — العجلة طالعة على حافة الجسم وبرّا حدودو. الباقي سليم (٥٧ عجلة على ٢٤ مركبة، ما في عجل مكرر). المطلوب: افتح…",
+   "last_output": "For 14 the wheel is: outer (22,22,24) ring, tyre (38,42,46), rim (12,13,15) lines. The blob detection with (38,42,46) gave 19×19 boxes at 104-122, 170-188, 196-214 → centres (113,85),(179,85),(205,85). But if the tyre…",
+   "last_at": "2026-12-22T20:09:42+03:00"
+  },
+  {
+   "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
+   "title": "publisher — two-a-day",
+   "state": "working",
+   "kind": "office",
+   "last_task": "الكابشنات معتمدة — راجعتها بنفسي على الفريمات، مش على كلامك. استخرجت ١٣ كادر من 9:16 (٢، ٥، ٦، ٧، ٨، ١٥، ٢٢، ٢٦، ٣٠، ٣٨، ٤٦، ٥٤، ٥٧) وكادرين من ٤:٥ (٢٢ و٣٠). اللي طلع: - كارت الأرقام: ١١ لغة · ٤١ صوت…",
+   "last_output": "Main approved the captions after independent verification. Tomorrow's schedule stands. Nothing to do right now. Hold. No reply needed — the approval is acknowledged implicitly; I could send a one-line ack but…",
+   "last_at": "2026-12-22T20:09:34+03:00"
+  },
+  {
+   "id": "agent-01MADZNJ5AYQEMMPTHTTE8XWXH",
+   "title": "لائحة ١٠ أفكار + سكربتات + تصاميم",
+   "state": "working",
+   "kind": "other",
+   "last_task": "الجرد مقبول والأرقام مضبوطة — أكبر فرق ٠.١ بيكسل، وهاد اللي بدي ياه (قياس مش إحساس). وثلاث إطارات كانت غلط فعلاً واصلّحتها: زر الكاميرا، بالونة GPT-Live-1.2، وكرت s3 اللي كان فاضل تحته ٢٨ بيكسل. شغل…",
+   "last_output": "I can adapt gen bed v05.py into gen bed v07.py with V07 scene starts, headline texts/per, plus typing-key slices from Hasan's own clip (the rule: use keys/keyNN.wav slices at -22..-26 dB). The v05 bed used synthetic…",
+   "last_at": "2026-12-22T20:09:10+03:00"
   },
   {
    "id": "agent-01MADM3CXQ8MDTDQBWGSS6D3PP",
    "title": "QA — تدقيق تجربة اللعب",
    "state": "working",
    "kind": "office",
-   "last_task": "البناء الجديد وصل — v51zy8، وفيه إصلاح الاستئناف. أنا فكّيت الملف وتأكدت من الهاش ومن الإصلاح بنفسي: gunzip BORDER-SY-v51zy8.html-bd81f2f1.gz sha256 =…",
-   "last_output": "Day 2: 6 travellers, 6/0/0, +36, money 66 ✓ (matches baseline exactly). Day 3 in progress: idx 0,1,2 judged; envelope modal again at idx 2 (missing docs). Time: 18:07, 20 min into the run. ~15 min left. Two more…",
-   "last_at": "2026-12-22T18:08:52+03:00"
+   "last_task": "تصنيفي: عيب منطق حقيقي، مش أداة. اللاعب على الموبايل بيدبل-تاب عالختم بسهولة — فهاد بيوقع باللعب الفعلي، مش بس بأداتك. ما توقف التدقيق، بس سجّلو كعيب مؤكَّد مش «بلا حكم» محايد: مسافر ضايع + ٨ وحدات…",
+   "last_output": "The fleet room in v51zy26-rel: vehicles now show attached wheels (the art looks wheel-less with separate wheel sprites). Visually the wheels look mostly correct, though on some vehicles the wheels appear slightly…",
+   "last_at": "2026-12-22T20:08:35+03:00"
   },
   {
-   "id": "agent-01M82MHKCJ4C2XM3J70WQ5K2JB",
-   "title": "Proactive value creation",
+   "id": "agent-01MAF8N67AGW4196EFYGJBE8C0",
+   "title": "مراقب لايف mhgaming088",
    "state": "working",
    "kind": "other",
-   "last_task": "Not this route. Ghost's standing access covers the border game only. His content-office room and the grant to send him brand production materials were withdrawn on 13 December, so asking him to hand…",
-   "last_at": "2026-12-22T18:05:28+03:00"
+   "last_task": "حقك تسأل. هاي المصادر بالضبط — افتحها بنفسك من tools observations sql على phone messages بالكونفرزيشن wachanconn-01M808RQTEY8G1VPP4YSG9J87E، وشوفها بعينك قبل ما تتحرك: الطلب الأصلي (هدف الشغل): -…",
+   "last_at": "2026-12-22T19:59:41+03:00"
   },
   {
    "id": "agent-01MAE7M4BYRD3G5WB8YSJJF90F",
    "title": "unfollow hicazi831 resume",
    "state": "idle",
    "kind": "other",
-   "last_task": "مهمة: نكمّل إلغاء متابعة حسابات على حساب إنستقرام الشخصي hicazi831. الخلفية: حسون طلب إنو hicazi831 يوقف يتابع كل اللي هو متابعهم. وافق على المخاطرة بالحجب وطلب تسريع. ما نلمس الـ136 متابع ولا…",
-   "last_output": "507 following (537-30). Good. Report and continue. Next batch ~18:26.",
-   "last_at": "2026-12-22T17:42:05+03:00"
+   "last_task": "وقّف جديد من عندي: لا تبلّش دفعة ١٤. خلّص الدفعة اللي إنت فيها (١٣) ووقّف، وحرّر الـsaving lease تبعت config-h فوراً بعدها — في شغل مستعجل عليه وعلى نفس البروفايل (لايف شغّال هلق) وبدي البروفايل…",
+   "last_output": "Main says: don't start batch 14. Finish the current batch (13) and stop, then release the saving lease immediately. I'm mid-batch 13: 1 + 14 = 15 done, need 30 total for the batch. Options: finish the remaining 15 (2…",
+   "last_at": "2026-12-22T19:14:33+03:00"
   },
   {
-   "id": "agent-01MADZNJ5AYQEMMPTHTTE8XWXH",
-   "title": "لائحة ١٠ أفكار + سكربتات + تصاميم",
+   "id": "agent-01M82MHKCJ4C2XM3J70WQ5K2JB",
+   "title": "Proactive value creation",
    "state": "idle",
    "kind": "other",
-   "last_task": "راجعت الفيديو كامل إطار إطار. الأساس منيح: الأرقام صح، مصدر صريح تحت كل مشهد، مشهد ٦ (Free/Go بالأحمر) أقوى مشهد بالفيديو وواضح كتير، ومشهد ٢ تحرّك صح (تأكدت عند ١٣ ث — المسارات مليانة مو فاضية). بدي…",
-   "last_output": "The tools box is having a container issue. Let me retry once more; if it persists, I can view the image differently — actually tools read needs the tools box. Alternative: I already know avatar.jpg is 720x720 used in…",
-   "last_at": "2026-12-22T17:04:28+03:00"
-  },
-  {
-   "id": "agent-01MAE5YZHFJMHEFHZ4YBNQX76G",
-   "title": "المدير الفني — BORDER SY",
-   "state": "idle",
-   "kind": "game",
-   "last_task": "الطقم معتمد — الذقن والرقبة والفك صاروا نظاف، والأربع لفات طلّعوا شغل أحسن من الأول بكتير. سلّمت الزيب للمطوّر وبيركّبه باللعبة. خلص دور الوجوه. وقّف هون وما تبلّش شي جديد لحتى ابعتلك الطلب الجاي.",
-   "last_output": "Main accepted and told me to stop, not start anything new. I should append the closing note and hold. No further action. Should I report back? Main said stop until the next request. A short acknowledgement isn't needed…",
-   "last_at": "2026-12-22T14:52:28+03:00"
+   "last_task": "Not this route. Ghost's standing access covers the border game only. His content-office room and the grant to send him brand production materials were withdrawn on 13 December, so asking him to hand…",
+   "last_at": "2026-12-22T18:05:28+03:00"
   },
   {
    "id": "agent-01M82MHKH52W3J2RRXSWFGQB9K",
@@ -906,15 +923,6 @@
    "state": "idle",
    "kind": "other",
    "last_at": "2026-12-22T14:03:49+03:00"
-  },
-  {
-   "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
-   "title": "publisher — two-a-day",
-   "state": "idle",
-   "kind": "office",
-   "last_task": "تشغيلك اللي فات انقطع بخطأ داخلي قبل ما تبلّغني، فما بعرف وين وقفت. قبل أي شي: افتح حساب X @aiwithhasan7 وتحقق من الحالة الفعلية — هل البوست القديم بلا كابشن (status/2135299330386854335) انحذف؟ وهل…",
-   "last_output": "Verified: reel 1153299450950594 published as «ذكاء اصطناعي مع حسن» (the page, not personal), with the caption and video. Report to main now. This completes all five platforms for today (YouTube, X, TikTok, Threads,…",
-   "last_at": "2026-12-22T14:01:53+03:00"
   },
   {
    "id": "agent-01MADKSNSTC75PE7DFPXYZSJFZ",
@@ -1052,6 +1060,6 @@
    "last_at": "2026-12-17T22:26:54+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-22T18:09:19.908196+03:00",
+ "tasks_updated_at": "2026-12-22T20:09:46.078084+03:00",
  "videos_note": "الدفعة موقوفة على رأي حسون بالقالب الجديد — v12 و v13 بانتظار ردّه"
 }
