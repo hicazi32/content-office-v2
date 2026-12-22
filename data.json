@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T07:12:24.188611+03:00",
+ "updated_at": "2026-12-22T08:09:30.428190+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -67,10 +67,11 @@
    "id": "claude",
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
-   "state": "working",
+   "state": "idle",
    "last": "Two things before I put the build in front of Hasan this morning. 1) Did the 09 pickup get flipped to face left, toward the gate?…",
    "last_at": "2026-12-22T07:02:04+03:00",
-   "detail": "Case C measured: - Evasion fired naturally on the first confront attempt (no Math.random override this time): evaded=true, flash text «تناقض بالأقوال», valid stays false. - Rejecting with reason \"words\" → correct 0→1, wrong 0. So all three cases now have numbers: A) lie + words → correct +1 (4→5), wrong 0. B) valid +…"
+   "detail": "Case C measured: - Evasion fired naturally on the first confront attempt (no Math.random override this time): evaded=true, flash text «تناقض بالأقوال», valid stays false. - Rejecting with reason \"words\" → correct 0→1, wrong 0. So all three cases now have numbers: A) lie + words → correct +1 (4→5), wrong 0. B) valid +…",
+   "next": "بانتظار نتيجة الكومبوزيتور على شخصية وحدة قبل الربط."
   },
   {
    "id": "copilot",
@@ -756,12 +757,12 @@
  "game": {
   "name": "BORDER SY",
   "role": "لعبة تفتيش الحدود السورية — نسخة بيكسل آرت جديدة من الصفر",
-  "state": "working",
+  "state": "idle",
   "stages_total": null,
   "stage_now": null,
   "stage_note": null,
   "note": "v29c — v29b مع رفع خط الأرض على مقاس التلفون. · Blocked: التركيب ما بلّش فعلياً — التسع باكات مفكوكة والريغ مكتوب، بس ولا باك موصول بالبناء. وعربية حمرا بآخر الشاشة عاليمين مقصوصة على 873×330، المطوّر عم يحددها بالإسم مش بالتخمين.",
-  "updated_at": "2026-12-22T07:12:24.188611+03:00",
+  "updated_at": "2026-12-22T08:09:30.428190+03:00",
   "done": [
    {
     "text": "وكيل التطوير: إطار التلفون انصلح برفع خط الأرض فوق شريط الواجهة، مش بالتكبير. على 873×330 أقدام الطابور الأربعة والكلب والحرس اليمين كلهم داخل الكادر.",
@@ -792,7 +793,7 @@
   "agents": [
    {
     "title": "BORDER SY — download the site build and start development",
-    "state": "working",
+    "state": "idle",
     "last_at": "2026-12-22T07:02:04+03:00",
     "last_task": "Two things before I put the build in front of Hasan this morning. 1) Did the 09 pickup get flipped to face left, toward the gate? It was the last thing outstanding after you picked the olive camo…",
     "last_output": "Case C measured: - Evasion fired naturally on the first confront attempt (no Math.random override this time): evaded=true, flash text «تناقض بالأقوال», valid stays false. - Rejecting with reason \"words\" → correct 0→1,…"
@@ -833,27 +834,71 @@
  "videos_updated_at": "2026-12-21T17:26:30.173218+03:00",
  "tasks": [
   {
+   "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
+   "title": "publisher — two-a-day",
+   "state": "working",
+   "kind": "office",
+   "last_task": "Instagram access is restored: @aiwithhasan7 is signed in on the cloud browser as the owner, verified by Edit profile / View archive and a working Create new post screen. The session is saved with…",
+   "last_output": "Noted: Instagram access restored. Do not post yet; waiting on Hasan's time. When it comes, post v38 with 4:5 + IG caption + trending in-app sound under voice. Actions now: acknowledge briefly, and note the two…",
+   "last_at": "2026-12-22T08:08:18+03:00"
+  },
+  {
+   "id": "agent-01MAE1V2VCW3G7PVC9EYV0MS63",
+   "title": "إرجاع الدخول على إنستقرام",
+   "state": "working",
+   "kind": "other",
+   "last_task": "He pressed it — «تم». The confirmation should have landed on the browser. Finish now: confirm the session on @aiwithhasan7, open the profile and the create-post screen, then report whether we can…",
+   "last_output": "The session persisted across release: fresh browser, on the profile as owner (Edit profile present). Report + release this verification lease with report success signed in.",
+   "last_at": "2026-12-22T08:08:11+03:00"
+  },
+  {
+   "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
+   "title": "Hasan Gmail watcher",
+   "state": "working",
+   "kind": "other",
+   "last_task": "الجيميل رجع الساعة ١٨:٤٧ (hasanhicazi32@gmail.com متصل من جديد). ارجع لفحص السبام والبريد العادي، وبلّغني بكل إيميل جديد حسب القاعدة المعتادة (بلا تنبيه لإيميلات حساباتو التانية أو يلي فيها اسمو).",
+   "last_at": "2026-12-22T08:06:20+03:00"
+  },
+  {
+   "id": "agent-01MADZNJ5AYQEMMPTHTTE8XWXH",
+   "title": "لائحة ١٠ أفكار + سكربتات + تصاميم",
+   "state": "working",
+   "kind": "other",
+   "last_task": "Hasan added specific notes. He said to redo the design from scratch and take your time, do not rush anything. His words, and what each one means in the build: 1. «الفيديو تبع الـ ChatGPT المفروض…",
+   "last_output": "Now write the MOTION.md spec (fast) to preserve the plan, then hold. Actually, better than a spec: start the engine file. But time. Let me write MOTION.md with the concrete architecture + V09 beat sheet + timings, so…",
+   "last_at": "2026-12-22T07:55:05+03:00"
+  },
+  {
+   "id": "agent-01MADZWD9VVWP0V55MCPKRMCDK",
+   "title": "تحليل فيديو يوتيوب _bC-cuAHm28",
+   "state": "idle",
+   "kind": "other",
+   "last_task": "Status in one line, right now: what stage are you at, and what is the ETA for the verdict. Hasan is waiting and has asked twice.",
+   "last_output": "Report sent with attachments. Now hold. But wait — should I keep the todo open / do anything else? The parent owns the todo. I've reported. There's one thing: the video file wasn't saved — the parent may want it. I…",
+   "last_at": "2026-12-22T07:37:47+03:00"
+  },
+  {
+   "id": "agent-01M9808G3VCGCQD8ZZPXVJSN2E",
+   "title": "content quality agent",
+   "state": "idle",
+   "kind": "other",
+   "last_task": "Attached: the exact PDF that went to Hasan, ideas-10-7c871407.pdf. That is the file to judge, page by page. Check every claim against the primary source it cites and report back in the compact table…",
+   "last_output": "Epic quote confirmed: \"Game development will never be the same.\" — Daniel Vogel, COO, Epic Games. So the idea's paraphrase \"تطوير الألعاب ما رح يضل متل ما هو\" ✔ is a faithful Arabic rendering of the exact quote.…",
+   "last_at": "2026-12-22T07:27:20+03:00"
+  },
+  {
    "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
    "title": "BORDER SY — download the site build and start development",
-   "state": "working",
+   "state": "idle",
    "kind": "game",
    "last_task": "Two things before I put the build in front of Hasan this morning. 1) Did the 09 pickup get flipped to face left, toward the gate? It was the last thing outstanding after you picked the olive camo…",
    "last_output": "Case C measured: - Evasion fired naturally on the first confront attempt (no Math.random override this time): evaded=true, flash text «تناقض بالأقوال», valid stays false. - Rejecting with reason \"words\" → correct 0→1,…",
    "last_at": "2026-12-22T07:02:04+03:00"
   },
   {
-   "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
-   "title": "publisher — two-a-day",
-   "state": "working",
-   "kind": "office",
-   "last_task": "New rule from Hasan just now, applies from v38 today onwards: on Instagram and TikTok, add a trending in-app sound from the platform's own library — pick an active sound that already has engagement,…",
-   "last_output": "New rule: on Instagram and TikTok, add a trending in-app sound, under the voice. For v38 TikTok at 13:00 today. Earlier attempt (yesterday, v39) failed to add a sound reliably — the panel opened but clicking a track…",
-   "last_at": "2026-12-22T06:59:34+03:00"
-  },
-  {
    "id": "agent-01M9808EWY8A39YVF8A3441SEC",
    "title": "content production agent",
-   "state": "working",
+   "state": "idle",
    "kind": "other",
    "last_task": "New standing reference from Hasan, just given: https://prompt-motion.com/ — a free library of 230+ AI motion-graphics videos, each published with the exact prompt (or skill) that produced it, plus…",
    "last_output": "I now have solid grounding on what the site gives: 1. Gallery of 230+ videos with the exact prompt or skill, filterable by tags (/tags/kinetic-type = 106 videos), each entry page shows prompt, model, stack, iterations.…",
@@ -867,14 +912,6 @@
    "last_task": "v51zq — سقف اليومين ١–٢، مرفق. ١٤٤٩٥٢٤١ بايت مضغوط، الأصل ٢٠٩٩٨٠٥٥. SHA256 للأصل: 5bfe56fba1a725a84a597c4422a2c58488b21e60b53de4113b37d23d22925ed2 القاعدة: min(3, 50٪ من مسافري اليوم, n−2)، والزيادة…",
    "last_output": "v51zq final results: - Day 1: 5 travellers, 2 violators (expired, photo), 3 clean ✓ (≤3) - Played: expired, photo, clean, clean, clean → 5/5 correct, +30, money 230 - Day 2: 6 travellers, 2 violators (dob, name), 4…",
    "last_at": "2026-12-22T06:16:59+03:00"
-  },
-  {
-   "id": "agent-01M87Y3K9Y5G59SR9DGZGTQ7AS",
-   "title": "Hasan Gmail watcher",
-   "state": "idle",
-   "kind": "other",
-   "last_task": "الجيميل رجع الساعة ١٨:٤٧ (hasanhicazi32@gmail.com متصل من جديد). ارجع لفحص السبام والبريد العادي، وبلّغني بكل إيميل جديد حسب القاعدة المعتادة (بلا تنبيه لإيميلات حساباتو التانية أو يلي فيها اسمو).",
-   "last_at": "2026-12-22T06:03:47+03:00"
   },
   {
    "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
@@ -927,15 +964,6 @@
    "last_task": "Third batch, short. In the game's shop, an item the player cannot buy yet is locked behind the building level, and the developer's placeholder line is «يفتح بمستوى المبنى 5». I need one line that…",
    "last_output": "One line for a locked shop item: \"يفتح بمستوى المبنى 5\". Considerations: 1. \"يفتح\" — wrong verb for a shop item. A shop sells/unlocks. Better: \"بيتفتح\" (Syrian passive) or \"متاح\" or \"بيصير متاح\" or \"بينفتح\". In a game,…",
    "last_at": "2026-12-21T14:51:46+03:00"
-  },
-  {
-   "id": "agent-01MABDDV0VHT4N8G3Y7S6KCR9Y",
-   "title": "Custom link page for Hasan AI",
-   "state": "idle",
-   "kind": "other",
-   "last_task": "The zeros question is settled by me, do not wait on him for it: hide the count on any platform sitting at zero rather than printing \"0\", keep the real numbers on the rest. A zero next to X and…",
-   "last_output": "Committed (068af09b) and the live page matches local exactly. Now verify on the live page that X and Threads have no count, others do; and take a fresh live screenshot. Let me run a live check + screenshot.",
-   "last_at": "2026-12-21T14:29:19+03:00"
   },
   {
    "id": "agent-01MAA9HR75EPR2ARJ1G59FN4DD",
@@ -1001,15 +1029,6 @@
    "last_at": "2026-12-21T13:51:54+03:00"
   },
   {
-   "id": "agent-01MABGB7XP8QBVJYV3E4T65YV4",
-   "title": "نشر v01 عالمنصات",
-   "state": "idle",
-   "kind": "other",
-   "last_task": "تمام، وقّف محاولات انستقرام — ما بكرّرها. بلّغت حسون بالسبب وبالخيارات. فكّ الـlease هلق. وشغلك عالمنصات التانية خلص ومقبول، شكراً. بس خلّيك جاهز: إذا حسون بدّل كلمة السر وحفظها بالـvault، برجع بطلب…",
-   "last_output": "Parent says: stop IG attempts, release the lease (done), stay ready for a future attempt if the user updates the password in the vault. Both leases are released already. Confirm briefly and hold. No need to schedule a…",
-   "last_at": "2026-12-21T08:38:50+03:00"
-  },
-  {
    "id": "agent-01M82MHKH52W3J2RRXSWFGQB9K",
    "title": "Agent mail notification manager",
    "state": "idle",
@@ -1033,17 +1052,8 @@
    "last_task": "فحص النشر اليومي (١٧ ديسمبر، نهاية اليوم): ١) أكّد لي: نزل شي اليوم على صفحة الفيسبوك؟ واذا نزل، شو ومن إيمتى. ٢) الأرقام الحقيقية للي نزل اليوم إذا في: مشاهدات، متوسط وقت المشاهدة، الاحتفاظ بالثواني…",
    "last_output": "Confirmed at 22:26: - Newest FB post: 16 Dec 20:06, reel, 0:54. - Views 238, viewers 213, follows 0, reactions 1 (1 like), comments 0, shares 0, watch time 23m15s, avg play 7s, 3-sec views 67. - Queue: empty (\"لا توجد…",
    "last_at": "2026-12-17T22:26:54+03:00"
-  },
-  {
-   "id": "agent-01M9808G3VCGCQD8ZZPXVJSN2E",
-   "title": "content quality agent",
-   "state": "idle",
-   "kind": "other",
-   "last_task": "v4 B4 جاهز لإعادة فحص القطع الوحيد اللي فشل. الإنتاج نقل قطع «thinking» بس، من 10.400 لـ10.567، جوّا الوقفة 10.47–10.68. ما غيّر ولا شي تاني: نفس البكرات، نفس القص، نفس الصوت، نفس الـ11 تبديل إلا…",
-   "last_output": "Perfect evidence: - 1624 frames both, identical count. - Frames differing between B3 and B4: only 5 frames (312–316), exactly the window where the old pose switch happened at 312 and the new one at 317. Everything else…",
-   "last_at": "2026-12-17T00:09:49+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-22T07:12:24.188611+03:00",
+ "tasks_updated_at": "2026-12-22T08:09:30.428190+03:00",
  "videos_note": "الدفعة موقوفة على رأي حسون بالقالب الجديد — v12 و v13 بانتظار ردّه"
 }
