@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T14:11:09.619751+03:00",
+ "updated_at": "2026-12-22T15:02:12.376982+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -762,7 +762,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "v29c — v29b مع رفع خط الأرض على مقاس التلفون. · Blocked: التركيب ما بلّش فعلياً — التسع باكات مفكوكة والريغ مكتوب، بس ولا باك موصول بالبناء. وعربية حمرا بآخر الشاشة عاليمين مقصوصة على 873×330، المطوّر عم يحددها بالإسم مش بالتخمين.",
-  "updated_at": "2026-12-22T14:11:09.619751+03:00",
+  "updated_at": "2026-12-22T15:02:12.376982+03:00",
   "done": [
    {
     "text": "وكيل التطوير: إطار التلفون انصلح برفع خط الأرض فوق شريط الواجهة، مش بالتكبير. على 873×330 أقدام الطابور الأربعة والكلب والحرس اليمين كلهم داخل الكادر.",
@@ -792,18 +792,18 @@
   "next": "Next: كومبوزيتور على شخصية وحدة أول، بعدها العربية، بعدها الربط، وبعدها صورتين على 873×330 و780×360.",
   "agents": [
    {
-    "title": "المدير الفني — BORDER SY",
+    "title": "BORDER SY — المطوّر الدائم",
     "state": "working",
-    "last_at": "2026-12-22T14:11:01+03:00",
-    "last_task": "بند جديد، وهاد نفس شكوى حسون من ١٥ كانون الأول («الشخصيات لازم تكون بنفس ستايل البكسل تبع المشهد»): وجه المسافر باللعبة مرسوم بتظليل ناعم (anti-aliased) فبيطلع كرتوني أملس جنب غرفة بكسل حادة. الموقع:…",
-    "last_output": "Chrome is running with remote debugging. Now run the node CDP script to check the game state and take a screenshot. Note: the browser may have survived this bash call (setsid). Let me query."
+    "last_at": "2026-12-22T15:01:47+03:00",
+    "last_task": "١) تصحيح مني — غلطت بالجواز. رجعت للصورة: الصف الأخير هو «تاريخ الانتهاء 03/10/2028»، مش «تاريخ الإصدار». أنا قريت غلط. يعني ما في باغ تواريخ، ولا في حقل إصدار أصلاً. أوقف التدوير على هالشي — آسف…",
+    "last_output": "Timed out — possibly the page froze when YardLive started (an exception loop?) or the machine is loaded. Memory again? Let me check stray chrome and free memory, then rerun with shorter waits and print progressively…"
    },
    {
-    "title": "BORDER SY — المطوّر الدائم",
-    "state": "idle",
-    "last_at": "2026-12-22T13:21:04+03:00",
-    "last_task": "الجودة أكّدت الحفظ شغّال (سكّرت المتصفح ورجعت على نفس المسافر). طلعت عطلين جداد، واحد منهن بيكسر النهاية : ١) عدّاد الصح بينقص بين الجلسات (خطير). نهاية يوم ٤ كان ٢٤ صح، وبعد ما فتح جلسة جديدة صار…",
-    "last_output": "Hmm — Case A: tc stayed 24 (good, no rollback). Case B (no run): tc stayed 24 too — the anti-cheat rollback did NOT happen. Why? Because the Office scene may not have run its snap logic (the Office scene started but…"
+    "title": "المدير الفني — BORDER SY",
+    "state": "working",
+    "last_at": "2026-12-22T14:52:28+03:00",
+    "last_task": "الطقم معتمد — الذقن والرقبة والفك صاروا نظاف، والأربع لفات طلّعوا شغل أحسن من الأول بكتير. سلّمت الزيب للمطوّر وبيركّبه باللعبة. خلص دور الوجوه. وقّف هون وما تبلّش شي جديد لحتى ابعتلك الطلب الجاي.",
+    "last_output": "Main accepted and told me to stop, not start anything new. I should append the closing note and hold. No further action. Should I report back? Main said stop until the next request. A short acknowledgement isn't needed…"
    },
    {
     "title": "APK packaging + Drive delivery — BORDER SY",
@@ -848,29 +848,31 @@
  "videos_updated_at": "2026-12-21T17:26:30.173218+03:00",
  "tasks": [
   {
+   "id": "agent-01MAEG4S3NJBQJ14PXE8EFX5HB",
+   "title": "BORDER SY — المطوّر الدائم",
+   "state": "working",
+   "kind": "game",
+   "last_task": "١) تصحيح مني — غلطت بالجواز. رجعت للصورة: الصف الأخير هو «تاريخ الانتهاء 03/10/2028»، مش «تاريخ الإصدار». أنا قريت غلط. يعني ما في باغ تواريخ، ولا في حقل إصدار أصلاً. أوقف التدوير على هالشي — آسف…",
+   "last_output": "Timed out — possibly the page froze when YardLive started (an exception loop?) or the machine is loaded. Memory again? Let me check stray chrome and free memory, then rerun with shorter waits and print progressively…",
+   "last_at": "2026-12-22T15:01:47+03:00"
+  },
+  {
+   "id": "agent-01MADM3CXQ8MDTDQBWGSS6D3PP",
+   "title": "QA — تدقيق تجربة اللعب",
+   "state": "working",
+   "kind": "office",
+   "last_task": "كمّل اللعب من اليوم السابع — ما توقّف عند السادس. المطلوب من حسن إنك تلعب الـ٩٠ يوم كاملة من اليوم الأول، تلاقي المشاكل والإضافات اللي بتشدّ اللاعب، وكل شي يتصلح قبل ما يوصل له. كمّل على نفس البناء…",
+   "last_output": "Still YardLive. So it's not the double-tap either: after the shift ends (or when the loop iterates a second time), the game goes to YardLive. Look at the flow: after playing day 6's travellers... the log shows…",
+   "last_at": "2026-12-22T15:01:09+03:00"
+  },
+  {
    "id": "agent-01MAE5YZHFJMHEFHZ4YBNQX76G",
    "title": "المدير الفني — BORDER SY",
    "state": "working",
    "kind": "game",
-   "last_task": "بند جديد، وهاد نفس شكوى حسون من ١٥ كانون الأول («الشخصيات لازم تكون بنفس ستايل البكسل تبع المشهد»): وجه المسافر باللعبة مرسوم بتظليل ناعم (anti-aliased) فبيطلع كرتوني أملس جنب غرفة بكسل حادة. الموقع:…",
-   "last_output": "Chrome is running with remote debugging. Now run the node CDP script to check the game state and take a screenshot. Note: the browser may have survived this bash call (setsid). Let me query.",
-   "last_at": "2026-12-22T14:11:01+03:00"
-  },
-  {
-   "id": "agent-01M82MHKH52W3J2RRXSWFGQB9K",
-   "title": "Agent mail notification manager",
-   "state": "working",
-   "kind": "other",
-   "last_at": "2026-12-22T14:03:49+03:00"
-  },
-  {
-   "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
-   "title": "publisher — two-a-day",
-   "state": "working",
-   "kind": "office",
-   "last_task": "تشغيلك اللي فات انقطع بخطأ داخلي قبل ما تبلّغني، فما بعرف وين وقفت. قبل أي شي: افتح حساب X @aiwithhasan7 وتحقق من الحالة الفعلية — هل البوست القديم بلا كابشن (status/2135299330386854335) انحذف؟ وهل…",
-   "last_output": "Verified: reel 1153299450950594 published as «ذكاء اصطناعي مع حسن» (the page, not personal), with the caption and video. Report to main now. This completes all five platforms for today (YouTube, X, TikTok, Threads,…",
-   "last_at": "2026-12-22T14:01:53+03:00"
+   "last_task": "الطقم معتمد — الذقن والرقبة والفك صاروا نظاف، والأربع لفات طلّعوا شغل أحسن من الأول بكتير. سلّمت الزيب للمطوّر وبيركّبه باللعبة. خلص دور الوجوه. وقّف هون وما تبلّش شي جديد لحتى ابعتلك الطلب الجاي.",
+   "last_output": "Main accepted and told me to stop, not start anything new. I should append the closing note and hold. No further action. Should I report back? Main said stop until the next request. A short acknowledgement isn't needed…",
+   "last_at": "2026-12-22T14:52:28+03:00"
   },
   {
    "id": "agent-01MAE7M4BYRD3G5WB8YSJJF90F",
@@ -878,8 +880,24 @@
    "state": "idle",
    "kind": "other",
    "last_task": "مهمة: نكمّل إلغاء متابعة حسابات على حساب إنستقرام الشخصي hicazi831. الخلفية: حسون طلب إنو hicazi831 يوقف يتابع كل اللي هو متابعهم. وافق على المخاطرة بالحجب وطلب تسريع. ما نلمس الـ136 متابع ولا…",
-   "last_output": "The dialog closed and we're back on the profile — and the count still shows 684 (stale, since page not refreshed). The \"no confirm dialog\" happened because after clicking a row's Following button, the dialog closed…",
-   "last_at": "2026-12-22T13:54:35+03:00"
+   "last_output": "625 following (655 - 30). Good. Update the wake prompt with the recovery tip (reload if an overlay blocks clicks; use query 'following' for the link; use /tmp/unf5.py). Let me update the prompt and report. Actually the…",
+   "last_at": "2026-12-22T14:42:05+03:00"
+  },
+  {
+   "id": "agent-01M82MHKH52W3J2RRXSWFGQB9K",
+   "title": "Agent mail notification manager",
+   "state": "idle",
+   "kind": "other",
+   "last_at": "2026-12-22T14:03:49+03:00"
+  },
+  {
+   "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
+   "title": "publisher — two-a-day",
+   "state": "idle",
+   "kind": "office",
+   "last_task": "تشغيلك اللي فات انقطع بخطأ داخلي قبل ما تبلّغني، فما بعرف وين وقفت. قبل أي شي: افتح حساب X @aiwithhasan7 وتحقق من الحالة الفعلية — هل البوست القديم بلا كابشن (status/2135299330386854335) انحذف؟ وهل…",
+   "last_output": "Verified: reel 1153299450950594 published as «ذكاء اصطناعي مع حسن» (the page, not personal), with the caption and video. Report to main now. This completes all five platforms for today (YouTube, X, TikTok, Threads,…",
+   "last_at": "2026-12-22T14:01:53+03:00"
   },
   {
    "id": "agent-01MADZNJ5AYQEMMPTHTTE8XWXH",
@@ -889,24 +907,6 @@
    "last_task": "ثانية ١٢ صارت كاملة — الإنفوغرافيك لآخره والصف 345 بيّن. تمام. بس ثانية ٢٦ ضلّ فيها شقّ صغير من العمود اللي شلته: شريط عمودي فاضي بلون أفتح من الصف، مع خط فاصل، بين اسم المهارة وINSTALLS. المرفق…",
    "last_output": "In 4:5 the frame bg is now black and blends with the table; no visible lighter strip or letterbox edge. Clean table: SKILL INSTALLS, no ACTIVITY column, no separator sliver. Send both files now. Verify the 9:16 file is…",
    "last_at": "2026-12-22T13:26:56+03:00"
-  },
-  {
-   "id": "agent-01MAEG4S3NJBQJ14PXE8EFX5HB",
-   "title": "BORDER SY — المطوّر الدائم",
-   "state": "idle",
-   "kind": "game",
-   "last_task": "الجودة أكّدت الحفظ شغّال (سكّرت المتصفح ورجعت على نفس المسافر). طلعت عطلين جداد، واحد منهن بيكسر النهاية : ١) عدّاد الصح بينقص بين الجلسات (خطير). نهاية يوم ٤ كان ٢٤ صح، وبعد ما فتح جلسة جديدة صار…",
-   "last_output": "Hmm — Case A: tc stayed 24 (good, no rollback). Case B (no run): tc stayed 24 too — the anti-cheat rollback did NOT happen. Why? Because the Office scene may not have run its snap logic (the Office scene started but…",
-   "last_at": "2026-12-22T13:21:04+03:00"
-  },
-  {
-   "id": "agent-01MADM3CXQ8MDTDQBWGSS6D3PP",
-   "title": "QA — تدقيق تجربة اللعب",
-   "state": "idle",
-   "kind": "office",
-   "last_task": "بناء أحدث — بند الرشوة انحلّ : الظرف كان بينفتح من مسار واحد بس (لحظة ما يصير المسافر «جاهز»)، فأي حسم سريع بيفوّته. صار الفحص موجود كمان ببداية قرار كل مسافر، يعني مستحيل ينحسم مسافر معه حدث وما…",
-   "last_output": "Oops — I made a malformed call (wrong parameter names). Nothing was sent (no output). Let me send properly with the bash tool and a heredoc.",
-   "last_at": "2026-12-22T13:19:12+03:00"
   },
   {
    "id": "agent-01MADKSNSTC75PE7DFPXYZSJFZ",
@@ -1052,6 +1052,6 @@
    "last_at": "2026-12-17T22:26:54+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-22T14:11:09.619751+03:00",
+ "tasks_updated_at": "2026-12-22T15:02:12.376982+03:00",
  "videos_note": "الدفعة موقوفة على رأي حسون بالقالب الجديد — v12 و v13 بانتظار ردّه"
 }
