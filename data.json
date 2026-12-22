@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T10:08:26.898199+03:00",
+ "updated_at": "2026-12-22T11:08:20.395734+03:00",
  "updated_by": "قراءة حيّة من سجل شغل الوكلاء",
  "note": "حالة كل وكيل بتنقرأ من آخر نشاط مسجّل إله فعلياً: «شغّال» إذا آخر حدث إله خلال ١٥ دقيقة، وإلا «ما في شغل جاري» مع وقت آخر نشاط. السطر الأساسي هو آخر مهمة وصلته، والتفصيل آخر سطر كتبه بنفسه.",
  "agents": [
@@ -68,9 +68,9 @@
    "name": "المطوّر",
    "role": "تطوير لعبة BORDER SY",
    "state": "working",
-   "last": "الجودة لقيت نفس السطر بنفسها (3865) واقترحت منحنى تاني: const capDay = 3 + Math.floor((day-1)/5); مع نفس الحدود (50% و n−2) —…",
-   "last_at": "2026-12-22T10:08:19+03:00",
-   "detail": "So valid forces valid2 = true, but scripted can still add a mutation? Line 3598: else if (! mv && (scripted ...)) — with mv true, no mutation from that branch. But isLeader/isGang/isMissing branches come BEFORE and set mutation regardless of mv. Those are excluded in the ceiling's badList (leaderAt, gangAt, missingAt)…"
+   "last": "الباقي من الأسطول، بنفس القاعدة — عرض الملف هو المقاس بلا تصغير: - apc 6x6.png ٢٨٩×١١٦ - pickup.png ٢٣٢×٨٢ - wrecker mil.png…",
+   "last_at": "2026-12-22T11:08:13+03:00",
+   "detail": "Now the test: force the current vehicle to a fleet van (51), barrier closed, measure boxes and screenshot; then open and screenshot. The current vehicle is chosen by cur.car ? carAt(vx,vy,1,cur.idx) → pick(\"car\", ci) → CARS ci % len . idx 0 → \"01\". To force a fleet van, set cur.idx to the index of \"51\" = 10. Let me…"
   },
   {
    "id": "copilot",
@@ -761,7 +761,7 @@
   "stage_now": null,
   "stage_note": null,
   "note": "v29c — v29b مع رفع خط الأرض على مقاس التلفون. · Blocked: التركيب ما بلّش فعلياً — التسع باكات مفكوكة والريغ مكتوب، بس ولا باك موصول بالبناء. وعربية حمرا بآخر الشاشة عاليمين مقصوصة على 873×330، المطوّر عم يحددها بالإسم مش بالتخمين.",
-  "updated_at": "2026-12-22T10:08:26.898199+03:00",
+  "updated_at": "2026-12-22T11:08:20.395734+03:00",
   "done": [
    {
     "text": "وكيل التطوير: إطار التلفون انصلح برفع خط الأرض فوق شريط الواجهة، مش بالتكبير. على 873×330 أقدام الطابور الأربعة والكلب والحرس اليمين كلهم داخل الكادر.",
@@ -793,16 +793,23 @@
    {
     "title": "BORDER SY — download the site build and start development",
     "state": "working",
-    "last_at": "2026-12-22T10:08:19+03:00",
-    "last_task": "الجودة لقيت نفس السطر بنفسها (3865) واقترحت منحنى تاني: const capDay = 3 + Math.floor((day-1)/5); مع نفس الحدود (50% و n−2) — يعني ١–٥ حد ٣، ٦–١٠ حد ٤، ١١–١٥ حد ٥. إنت اقترحت min(floor+1, 60%, n−2).…",
-    "last_output": "So valid forces valid2 = true, but scripted can still add a mutation? Line 3598: else if (! mv && (scripted ...)) — with mv true, no mutation from that branch. But isLeader/isGang/isMissing branches come BEFORE and set…"
+    "last_at": "2026-12-22T11:08:13+03:00",
+    "last_task": "الباقي من الأسطول، بنفس القاعدة — عرض الملف هو المقاس بلا تصغير: - apc 6x6.png ٢٨٩×١١٦ - pickup.png ٢٣٢×٨٢ - wrecker mil.png ٣٤١×١٣٩ - crane mil.png ٣٤١×١٤٢ - recovery blue.png ٤٤٠×١٧٢ الأسطول صار…",
+    "last_output": "Now the test: force the current vehicle to a fleet van (51), barrier closed, measure boxes and screenshot; then open and screenshot. The current vehicle is chosen by cur.car ? carAt(vx,vy,1,cur.idx) → pick(\"car\", ci) →…"
    },
    {
     "title": "المدير الفني — BORDER SY",
     "state": "working",
-    "last_at": "2026-12-22T10:08:17+03:00",
-    "last_task": "وقف. هاد مش الأساس — هاد تدهور. قارن: البيك أب والسيدان إلهم أقواس عجلات منحنية، حواف أبواب، تظليل على الرفرف، عجلات فيها أذرع وسطي. الخمسة اللي فوق: عجلات دايرة رمادية بلا أذرع، زجاج مسطّح بخط أبيض…",
-    "last_output": "Excellent! This is a much better van: curved arches, door seams, handles, spoked rims, glass with diagonal highlight, green stripe, bumpers, lights, mirror. It's the pickup's style (same look as the reference pickup).…"
+    "last_at": "2026-12-22T11:07:26+03:00",
+    "last_task": "لاحظت تعارض بالأرقام: قبل شوي قلت الفان ٢٢٣ والحافلة ٤٩٥ والإسعاف ٤٥٤ والرافعة ٣٥١ والبيك أب ٢٣٩. هلق بتقول ٢١٦ و٤٨٠ و٤٤٠ و٣٤١ و٢٣٢. الفرق ٣٪ بيناتهن — يعني في رقمين مختلفين لنفس المركبة، وهاد بيلخبط…",
+    "last_output": "Sent. Now update the state file with the new delivery rule (no numbers; file size is the size; 1:1 sprites) — this is a standing instruction from Main I must not forget. Then hold."
+   },
+   {
+    "title": "APK packaging + Drive delivery — BORDER SY",
+    "state": "working",
+    "last_at": "2026-12-22T10:59:02+03:00",
+    "last_task": "شغل ممتاز، وخط الإنتاج بستة ثواني هاد مكسب كبير. سألت حسون عن المفتاح والأيقونة، وناطره يرد. لبين ما يرد: ١) المفتاح: ما تبني ولا ترفع نسخة نهائية بالمفتاح المؤقت. جهّز كل شي حوالين المفتاح تا يصير…",
+    "last_output": "I've sent the report. Now I should hold and wait for main's messages (dev build, key decision, icon approval). No wake needed — messages will wake me. Before holding: is there anything else productive within the run…"
    }
   ],
   "dev": {
@@ -840,39 +847,66 @@
  "videos_updated_at": "2026-12-21T17:26:30.173218+03:00",
  "tasks": [
   {
+   "id": "agent-01MADM3CXQ8MDTDQBWGSS6D3PP",
+   "title": "QA — تدقيق تجربة اللعب",
+   "state": "working",
+   "kind": "office",
+   "last_task": "المطوّر نفّذ شغلتين ومحتاج تحقّق منك، لأنه بيئة اختباره ما بتطلّق مؤقّتات Phaser: ١) كروت البداية التلقائية: الكود صار يقدّم الكرت لحاله بعد ٦.٥ ثانية (وزر «التالي» بيضل شغال). جرّبها مرتين وما…",
+   "last_output": "Confirmed the diagnosis precisely: - At Menu (t≈19.4s): audioKeys: — the audio cache is EMPTY. So hasFile(\"music main\") = false → startAmbient() created nothing. existsMain:false, sounds empty, context running. - 3…",
+   "last_at": "2026-12-22T11:08:16+03:00"
+  },
+  {
    "id": "agent-01MAC0Z7K6Q9SHXZSJ957J1WW1",
    "title": "BORDER SY — download the site build and start development",
    "state": "working",
    "kind": "game",
-   "last_task": "الجودة لقيت نفس السطر بنفسها (3865) واقترحت منحنى تاني: const capDay = 3 + Math.floor((day-1)/5); مع نفس الحدود (50% و n−2) — يعني ١–٥ حد ٣، ٦–١٠ حد ٤، ١١–١٥ حد ٥. إنت اقترحت min(floor+1, 60%, n−2).…",
-   "last_output": "So valid forces valid2 = true, but scripted can still add a mutation? Line 3598: else if (! mv && (scripted ...)) — with mv true, no mutation from that branch. But isLeader/isGang/isMissing branches come BEFORE and set…",
-   "last_at": "2026-12-22T10:08:19+03:00"
+   "last_task": "الباقي من الأسطول، بنفس القاعدة — عرض الملف هو المقاس بلا تصغير: - apc 6x6.png ٢٨٩×١١٦ - pickup.png ٢٣٢×٨٢ - wrecker mil.png ٣٤١×١٣٩ - crane mil.png ٣٤١×١٤٢ - recovery blue.png ٤٤٠×١٧٢ الأسطول صار…",
+   "last_output": "Now the test: force the current vehicle to a fleet van (51), barrier closed, measure boxes and screenshot; then open and screenshot. The current vehicle is chosen by cur.car ? carAt(vx,vy,1,cur.idx) → pick(\"car\", ci) →…",
+   "last_at": "2026-12-22T11:08:13+03:00"
   },
   {
    "id": "agent-01MAE5YZHFJMHEFHZ4YBNQX76G",
    "title": "المدير الفني — BORDER SY",
    "state": "working",
    "kind": "game",
-   "last_task": "وقف. هاد مش الأساس — هاد تدهور. قارن: البيك أب والسيدان إلهم أقواس عجلات منحنية، حواف أبواب، تظليل على الرفرف، عجلات فيها أذرع وسطي. الخمسة اللي فوق: عجلات دايرة رمادية بلا أذرع، زجاج مسطّح بخط أبيض…",
-   "last_output": "Excellent! This is a much better van: curved arches, door seams, handles, spoked rims, glass with diagonal highlight, green stripe, bumpers, lights, mirror. It's the pickup's style (same look as the reference pickup).…",
-   "last_at": "2026-12-22T10:08:17+03:00"
+   "last_task": "لاحظت تعارض بالأرقام: قبل شوي قلت الفان ٢٢٣ والحافلة ٤٩٥ والإسعاف ٤٥٤ والرافعة ٣٥١ والبيك أب ٢٣٩. هلق بتقول ٢١٦ و٤٨٠ و٤٤٠ و٣٤١ و٢٣٢. الفرق ٣٪ بيناتهن — يعني في رقمين مختلفين لنفس المركبة، وهاد بيلخبط…",
+   "last_output": "Sent. Now update the state file with the new delivery rule (no numbers; file size is the size; 1:1 sprites) — this is a standing instruction from Main I must not forget. Then hold.",
+   "last_at": "2026-12-22T11:07:26+03:00"
   },
   {
-   "id": "agent-01MADM3CXQ8MDTDQBWGSS6D3PP",
-   "title": "QA — تدقيق تجربة اللعب",
+   "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
+   "title": "publisher — two-a-day",
    "state": "working",
    "kind": "office",
-   "last_task": "كاسة الأقلام: خلص، مقفولة — ما فيها خلل. ملاحظتك التجميلية عن الظل الداخلي سجّلتها، بس مش أولوية هلق. ملف v51zy ما عندي — المطوّر ما رفعه كمرفق. فخلّيك عالرابط الحي، هو نفسه الملف. سقف المخالفين:…",
-   "last_output": "Day 4 results: 8 travellers, 8 correct, 0 wrong, +48 pay, money 348, deferred deduction 0, with a note «تم خصم 0 من الأجر المتبقي» — fine, no bug. Money went 300 → 348 (+48 = 8×6? wage=6+chapter... day 4 → chapter maybe…",
-   "last_at": "2026-12-22T10:07:12+03:00"
+   "last_task": "تمام، وقفت بمحلها. إنستغرام من الويب مقفول عندنا نهائياً — لا محاولة رابعة ولا أي تعامل تاني مع إنستغرام من المتصفح. إشعار الدخول اللي شفتو هو منّا: حسن وافق على الجهاز الساعة 08:08 وإحنا اللي دخلنا.…",
+   "last_output": "The lease reminder: my next steps (X 12:00, TikTok 13:00, etc.) will need browser. But lease lifetime is limited; and holding it locks the saving browser for other agents. The lease is config-h with no-save-cookies, so…",
+   "last_at": "2026-12-22T11:01:40+03:00"
+  },
+  {
+   "id": "agent-01MAEBD8W05K1SS36R0S7TZEB6",
+   "title": "APK packaging + Drive delivery — BORDER SY",
+   "state": "working",
+   "kind": "game",
+   "last_task": "شغل ممتاز، وخط الإنتاج بستة ثواني هاد مكسب كبير. سألت حسون عن المفتاح والأيقونة، وناطره يرد. لبين ما يرد: ١) المفتاح: ما تبني ولا ترفع نسخة نهائية بالمفتاح المؤقت. جهّز كل شي حوالين المفتاح تا يصير…",
+   "last_output": "I've sent the report. Now I should hold and wait for main's messages (dev build, key decision, icon approval). No wake needed — messages will wake me. Before holding: is there anything else productive within the run…",
+   "last_at": "2026-12-22T10:59:02+03:00"
+  },
+  {
+   "id": "agent-01MAE7M4BYRD3G5WB8YSJJF90F",
+   "title": "unfollow hicazi831 resume",
+   "state": "idle",
+   "kind": "other",
+   "last_task": "مهمة: نكمّل إلغاء متابعة حسابات على حساب إنستقرام الشخصي hicazi831. الخلفية: حسون طلب إنو hicazi831 يوقف يتابع كل اللي هو متابعهم. وافق على المخاطرة بالحجب وطلب تسريع. ما نلمس الـ136 متابع ولا…",
+   "last_output": "30 unfollows done. Now refresh profile counts, report, release, update timestamp.",
+   "last_at": "2026-12-22T10:52:23+03:00"
   },
   {
    "id": "agent-01M82MHKCJ4C2XM3J70WQ5K2JB",
    "title": "Proactive value creation",
-   "state": "working",
+   "state": "idle",
    "kind": "other",
    "last_task": "Not this route. Ghost's standing access covers the border game only. His content-office room and the grant to send him brand production materials were withdrawn on 13 December, so asking him to hand…",
-   "last_at": "2026-12-22T10:06:45+03:00"
+   "last_at": "2026-12-22T10:18:06+03:00"
   },
   {
    "id": "agent-01MADZNJ5AYQEMMPTHTTE8XWXH",
@@ -884,15 +918,6 @@
    "last_at": "2026-12-22T09:51:18+03:00"
   },
   {
-   "id": "agent-01MAE7M4BYRD3G5WB8YSJJF90F",
-   "title": "unfollow hicazi831 resume",
-   "state": "idle",
-   "kind": "other",
-   "last_task": "مهمة: نكمّل إلغاء متابعة حسابات على حساب إنستقرام الشخصي hicazi831. الخلفية: حسون طلب إنو hicazi831 يوقف يتابع كل اللي هو متابعهم. وافق على المخاطرة بالحجب وطلب تسريع. ما نلمس الـ136 متابع ولا…",
-   "last_output": "Everything set. Current state: - 804 following / 136 followers (from 841/136; 37 unfollowed today) - Brand session restored as second account - Wake every 45 min with pacing guard and working window Now hold. But before…",
-   "last_at": "2026-12-22T09:49:11+03:00"
-  },
-  {
    "id": "agent-01MAA9HME5A9KBFKCRHE3W82GW",
    "title": "Gemini — مسؤول الصور والفيديو",
    "state": "idle",
@@ -900,15 +925,6 @@
    "last_task": "وقف شغل البيك أب. حسون طلب صريح إنو الفن ينتقل لتوليد بجي بي تي أو كلاود، وعيّنّا مدير فني جديد (agent-01MAE5YZHFJMHEFHZ4YBNQX76G) وهو اللي بيقرر الطريقة ويحكم على النتيجة. ما توقف كلياً: إنت تحت أمر…",
    "last_output": "Now: while waiting for the art director, is there useful non-blocked work? Parent said: continue layer work for the vehicles I finished (done: 01–12), and prepare assets (done). I could extend layers to 13–26 — but…",
    "last_at": "2026-12-22T09:10:57+03:00"
-  },
-  {
-   "id": "agent-01M9QXTWKYJD03A4Q4ZNQ9T8MQ",
-   "title": "publisher — two-a-day",
-   "state": "idle",
-   "kind": "office",
-   "last_task": "تمام، وقفت بمحلها. إنستغرام من الويب مقفول عندنا نهائياً — لا محاولة رابعة ولا أي تعامل تاني مع إنستغرام من المتصفح. إشعار الدخول اللي شفتو هو منّا: حسن وافق على الجهاز الساعة 08:08 وإحنا اللي دخلنا.…",
-   "last_output": "This wake is stale — the IG question was answered (option 1 → tried, then option 2 → tried, all failed), the decision is made (IG is app-only now), and the lease is released. Delete this obsolete wake (it's a one-shot,…",
-   "last_at": "2026-12-22T08:37:30+03:00"
   },
   {
    "id": "agent-01M9808G3VCGCQD8ZZPXVJSN2E",
@@ -1035,6 +1051,6 @@
    "last_at": "2026-12-17T22:26:54+03:00"
   }
  ],
- "tasks_updated_at": "2026-12-22T10:08:26.898199+03:00",
+ "tasks_updated_at": "2026-12-22T11:08:20.395734+03:00",
  "videos_note": "الدفعة موقوفة على رأي حسون بالقالب الجديد — v12 و v13 بانتظار ردّه"
 }
